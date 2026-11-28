@@ -8,4 +8,4 @@
 3. 입력한 세팅은 그 브라우저에 저장됩니다. 다른 PC로 옮길 때는 '백업' 탭에서 백업 파일을 저장해 불러오세요.
 
 ## 업데이트 내역
-[CHANGELOG.md](./CHANGELOG.md)에 버전별로 정리되어 있습니다.
+[CHANGELOG.md](./CHANGELOG.md)에 버전별로 정리되어 있습니다. 버전별 파일은 [Releases](../../releases)에서 `GerCal-v버전.html`로 받을 수 있습니다(받은 뒤 이름은 자유롭게 바꿔도 됩니다).
