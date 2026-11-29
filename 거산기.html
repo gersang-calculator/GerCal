@@ -239,8 +239,9 @@ details.sub > .inner { padding: 4px 12px 12px; display: flex; flex-direction: co
 .sctl2 input { height: 36px; min-width: 0; width: 100%; text-align: center; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; font-weight: 700; padding: 0 4px; }
 .opt { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; border: 1px solid var(--accent); background: var(--accent-soft); border-radius: 8px; padding: 8px 10px; margin-top: 8px; font-size: 13px; }
 .arow { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; } .arow .up { color: var(--good); }
-.scards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
-.scard { border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+.scards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.scard .sctl2 .btn.sm { padding: 0 8px; }
+.scard { border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 6px 8px; display: flex; flex-direction: column; gap: 6px; }
 .scard .sl { font-size: 13px; color: var(--muted); text-align: center; }
 .sctl { display: grid; grid-template-columns: 30px 30px minmax(0, 1fr) 30px 30px; gap: 4px; align-items: center; }
 .sctl input { height: 34px; min-width: 0; width: 100%; text-align: center; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; font-weight: 700; padding: 0 4px; -moz-appearance: textfield; }
@@ -259,6 +260,9 @@ details.help[open] { padding-bottom: 8px; }
 .costline { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-size: 13px; color: var(--muted); }
 .costline b { color: var(--fg); font-size: 15px; } .costline .tr b { color: var(--good); } .costline .sk b { color: var(--warn); }
 .costparts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .costparts span { font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; color: var(--muted); }
+.totop { position: fixed; right: 18px; bottom: 24px; z-index: 6; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-size: 20px; line-height: 1; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+.totop:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 1100px) { .totop { width: 38px; height: 38px; font-size: 17px; right: 12px; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom, 0px)); z-index: 7; background: var(--surface); border: 1px solid var(--accent); border-radius: 10px; padding: 10px 14px; display: flex; gap: 12px; align-items: center; box-shadow: 0 6px 20px rgba(0,0,0,.45); max-width: calc(100vw - 32px); }
 .toast[hidden] { display: none; }
 .rbar2 { position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 5; display: none; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--accent); color: var(--fg); text-decoration: none; box-shadow: 0 4px 18px rgba(0,0,0,.45); }
@@ -292,7 +296,7 @@ details.help[open] { padding-bottom: 8px; }
 .trow .tn { font-weight: 700; font-size: 14px; }
 .tbadge { font-size: 11px; color: var(--warn); border: 1px solid var(--warn); border-radius: 999px; padding: 0 7px; margin-left: 6px; font-weight: 500; white-space: nowrap; }
 .trow .tgt { max-width: 140px; margin-top: 4px; }
-.tgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; align-items: start; }
+.tgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; align-items: start; }
 .tlv { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; }
 .tlv button { min-height: 36px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; font-size: 11px; line-height: 1.2; padding: 1px; cursor: pointer; }
 .tlv button b { display: block; font-size: 13px; }
@@ -309,6 +313,9 @@ details.help[open] { padding-bottom: 8px; }
 .mtl button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .mtl button[aria-pressed="true"] small { color: inherit; }
 .mtl button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.mtl.mtl6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.dbadge { display: inline-block; font-size: 10px; background: var(--warn); color: #000; border-radius: 4px; padding: 0 4px; margin-left: 4px; vertical-align: middle; }
+.mwtabs button.mwdef { border-color: var(--warn); }
 .mbadge { position: absolute; top: -6px; right: -2px; font-size: 10px; background: var(--warn); color: #000; border-radius: 4px; padding: 0 4px; }
 .stown { text-align: center; font-size: 12px; color: var(--muted); margin-top: 2px; }
 .addlink { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; margin-top: 8px; border: 1px dashed var(--accent); border-radius: 8px; background: color-mix(in srgb, var(--accent) 10%, transparent); }
@@ -342,6 +349,7 @@ tr.gopen > td { border-bottom: 0; }
     <div class="steps" id="setup"></div>
     <a class="rbar2" href="#results" id="fab" aria-label="결과로 이동"><span class="l">환산 점수</span><b id="fb_score">-</b><span class="l" id="fb_deal"></span><span class="dl" id="fb_delta"></span><span class="go">결과 ▸</span></a>
     <div class="toast" id="toast" role="status" hidden></div>
+    <button class="totop" id="totop" type="button" aria-label="맨 위로" title="맨 위로" hidden>↑</button>
     <aside class="results" id="results" aria-label="계산 결과"><div class="col" id="r1"></div><div class="col" id="r2"></div><div id="rgoal"></div></aside>
   </div>
   <section class="mgr" id="itemsview" hidden aria-label="스펙업 요소 관리"></section>
@@ -352,8 +360,8 @@ tr.gopen > td { border-bottom: 0; }
 </div>
 
 <script>
-const __APP_VERSION__ = '1.5.0';
-const __GERSANG_DATA__ = {"monsters": {"_meta": {"설명": "사냥 몬스터. res=저항, sp=속성값 요구치, king=천왕별 목록", "상태": "user_provided", "확인일": "2026-11-25", "서버": "미지정(사용자 서버 시세 기준, 화면에서 수정 가능)", "저항": "res는 그 천왕이 상대하는 저항: 각광목 몬스터는 타격저항, 나머지는 마법저항. 각증장 몬스터는 공중"}, "list": [{"id": "geomgwi", "name": "검귀궁", "res": 405, "sp": 280, "king": "jiguk"}, {"id": "heodok", "name": "허독", "res": 400, "sp": 250, "king": "jiguk"}, {"id": "hyungmaek", "name": "흉맥궁", "res": 375, "sp": 240, "king": "jiguk"}, {"id": "dosapil", "name": "도사필", "res": 360, "sp": 120, "king": "jiguk"}, {"id": "dosasam", "name": "도사삼", "res": 335, "sp": 90, "king": "jiguk"}, {"id": "gujimo", "name": "구지모장로", "res": 300, "sp": 20, "king": "jiguk"}, {"id": "dosaseong", "name": "도사성", "res": 345, "sp": 120, "king": "damun"}, {"id": "dosagwi", "name": "도사귀", "res": 320, "sp": 90, "king": "damun"}, {"id": "nachal", "name": "나찰궁", "res": 405, "sp": 280, "king": "damun"}, {"id": "mihu", "name": "미후궁", "res": 375, "sp": 240, "king": "damun"}, {"id": "ommun", "name": "화포장 오문", "res": 285, "sp": 20, "king": "damun"}, {"id": "mobmx04pjid", "name": "현진 장로", "res": 400, "sp": 250, "king": "damun"}, {"id": "dosayeo", "name": "도사여", "res": 350, "sp": 120, "king": "jeungjang"}, {"id": "dosaheo", "name": "도사허", "res": 320, "sp": 90, "king": "jeungjang"}, {"id": "gyoryong", "name": "교룡궁", "res": 375, "sp": 240, "king": "jeungjang"}, {"id": "akseon", "name": "악선궁", "res": 405, "sp": 280, "king": "jeungjang"}, {"id": "jinmu", "name": "제사장 진무", "res": 400, "sp": 250, "king": "jeungjang"}, {"id": "geondalba", "name": "건달바", "res": 295, "sp": 20, "king": "jeungjang"}, {"id": "dosajeo", "name": "도사저", "res": 360, "sp": 120, "king": "gwangmok"}, {"id": "dosagak", "name": "도사각", "res": 335, "sp": 90, "king": "gwangmok"}, {"id": "dalyeong", "name": "공작원 다령", "res": 400, "sp": 250, "king": "gwangmok"}, {"id": "sasu", "name": "사수궁", "res": 405, "sp": 280, "king": "gwangmok"}, {"id": "daeho", "name": "대호궁", "res": 370, "sp": 240, "king": "gwangmok"}, {"id": "taejin", "name": "태진", "res": 290, "sp": 20, "king": "gwangmok"}]}, "categories": {"_meta": {"설명": "장비 분류별 옵션. e 키: str 힘, agi 민첩, int 지력, life 생명, atk 항우 적용 공격력, atkX 항우 미적용 공격력, sp 속성값, dmg 스킬뎀증(%), crit 치명타 확률(%), cut 저항 감소. price 단위 억. only:\"budong\" 은 부동명왕 전용(지국용 별자리·속성장비는 부동명왕 착용 불가, 반대로 전용 장비는 지국계 착용 불가) king=그 천왕 전용(장비 세트·부적·속성장비). 없으면 공용", "상태": "user_provided", "확인일": "2026-11-26", "서버": "미지정(사용자 서버 시세 기준, 화면에서 수정 가능)"}, "cats": [{"key": "set", "name": "장비 세트", "opts": [{"id": "tae_full", "name": "풀태황 중급자태황반쌍", "price": 0.2, "e": {"str": 590, "agi": 280, "life": 340, "int": 190}, "king": "all"}, {"id": "gm_full", "name": "풀공명 중급자태황반쌍", "price": 0.25, "e": {"str": 315, "agi": 290, "life": 490, "int": 540}, "king": "all"}, {"id": "emp_gap", "name": "황제갑투 변천라 바반쌍", "price": 3, "e": {"str": 1175, "agi": 1250, "life": 825, "int": 350}, "king": "jiguk"}, {"id": "pcr_gap", "name": "천라갑투 변지국 바반쌍", "price": 9, "e": {"str": 1625, "agi": 650, "life": 700, "int": 550}, "king": "jiguk"}, {"id": "emp_full", "name": "풀황제반쌍", "price": 9, "e": {"str": 1850, "life": 825, "int": 225}, "king": "jiguk"}, {"id": "pcr_emp", "name": "풀천라 황제반쌍", "price": 12.5, "e": {"str": 1200, "agi": 900, "int": 850, "life": 1175}, "king": "jiguk"}, {"id": "cc_full", "name": "천추풀황제반쌍", "price": 14, "e": {"str": 2360, "life": 825, "int": 225, "dmg": 2}, "king": "jiguk"}, {"id": "pcr_bayeon", "name": "풀천라 바반쌍", "price": 17, "e": {"str": 900, "agi": 1400, "int": 900, "life": 1125}, "king": "all"}, {"id": "gj_cr", "name": "각지국 뚝손신 천라 갑요 황제반쌍", "price": 22.6, "e": {"str": 2650, "agi": 100, "life": 900, "int": 400}, "king": "jiguk"}, {"id": "cc_gap", "name": "천라갑투 천추변지국 바반쌍", "price": 24, "e": {"str": 2085, "agi": 650, "life": 750, "int": 550, "dmg": 2}, "king": "jiguk"}, {"id": "pcr_half", "name": "풀천라반쌍", "price": 24, "e": {"str": 1050, "agi": 1050, "life": 1075, "int": 1050, "sp": 2}, "king": "all"}, {"id": "gj_hs", "name": "각지국 뚝손신 항삼 갑요 황제반쌍", "price": 33.6, "e": {"str": 2975, "life": 850, "int": 375}, "king": "jiguk"}, {"id": "bd_gap", "name": "천라갑투 북두변지국 바반쌍", "price": 62, "e": {"str": 2365, "agi": 650, "life": 750, "int": 550, "sp": 2}, "king": "jiguk"}, {"id": "pj_half", "name": "풀지국반쌍", "price": 150, "e": {"str": 2750, "life": 700, "int": 550, "sp": 5}, "king": "jiguk"}, {"id": "bd5_pj", "name": "5북두풀지국반쌍", "price": 370, "e": {"str": 4100, "life": 750, "int": 550, "sp": 10}, "king": "jiguk"}, {"id": "bd5_hs", "name": "5북두풀항삼반쌍", "price": 440, "e": {"str": 4625, "life": 850, "int": 625, "sp": 12}, "king": "jiguk"}, {"id": "bd5_gy_emp", "name": "5북두개양 각지국 황제반쌍", "price": 604, "e": {"str": 4375, "life": 825, "int": 525, "sp": 15}, "king": "jiguk"}, {"id": "bd5_yk_emp", "name": "5북두요광 각지국 황제반쌍", "price": 604, "e": {"str": 4775, "life": 825, "int": 525, "dmg": 15}, "king": "jiguk"}, {"id": "bd5_yk_jj", "name": "5북두요광 각지국 증장반쌍", "price": 700, "e": {"str": 4475, "agi": 800, "life": 675, "int": 575, "dmg": 15}, "king": "jiguk"}, {"id": "bd5_gy", "name": "5북두개양 각지국반쌍", "price": 2300, "e": {"str": 5375, "life": 825, "int": 725, "sp": 25}, "king": "jiguk"}, {"id": "bd5_yk", "name": "5북두요광 각지국반쌍", "price": 2300, "e": {"str": 5775, "life": 825, "int": 725, "dmg": 15, "sp": 10}, "king": "jiguk"}, {"id": "amx03gcsv", "name": "5북두요광 각다문반쌍", "price": 2600, "e": {"sp": 10, "dmg": 15, "str": 425, "life": 1150, "int": 5200}, "king": "damun"}, {"id": "amx03gcsv_2", "name": "5북두개양 각다문반쌍", "price": 2600, "e": {"sp": 25, "str": 425, "life": 1150, "int": 4800}, "king": "damun"}, {"id": "amx03j5y2", "name": "5북두풀야차반쌍", "price": 450, "e": {"str": 375, "life": 1050, "int": 4150, "sp": 12}, "king": "damun"}, {"id": "amx03kk1e", "name": "5북두풀다문반쌍", "price": 350, "e": {"str": 375, "life": 950, "int": 3600, "sp": 10}, "king": "damun"}, {"id": "amx03mhdn", "name": "풀다문반쌍", "price": 200, "e": {"str": 375, "life": 950, "int": 2200, "sp": 5}, "king": "damun"}, {"id": "amx03otp3", "name": "풀아마반쌍", "price": 13, "e": {"str": 350, "life": 1000, "int": 1325}, "king": "all"}, {"id": "amx03otp3_2", "name": "천선풀아마반쌍", "price": 18, "e": {"str": 350, "life": 1000, "int": 1835, "dmg": 2}, "king": "damun"}, {"id": "amx03s542", "name": "각다문 뚝손신 아마 갑요 아마반쌍", "price": 23, "e": {"str": 375, "life": 1125, "int": 1950}, "king": "damun"}, {"id": "amx03s542_2", "name": "각다문 뚝손신 야차 갑요 아마반쌍", "price": 31, "e": {"str": 400, "life": 1100, "int": 2325}, "king": "damun"}, {"id": "amx03s542_2_2", "name": "5북두요광 각다문 아마반쌍", "price": 700, "e": {"str": 425, "life": 1100, "int": 4200, "dmg": 15}, "king": "damun"}, {"id": "amx03s542_2_2_2", "name": "천라갑투 변다문 바투반쌍", "price": 15, "e": {"str": 700, "life": 850, "int": 1200, "agi": 650}, "king": "damun"}, {"id": "amx03s542_2_2_2_2", "name": "아마갑투 변다문 아마반쌍", "price": 13, "e": {"str": 275, "life": 1075, "int": 1375}, "king": "damun"}, {"id": "asdas2ss", "name": "5북두개양 각다문 아마반쌍", "price": 700, "e": {"str": 425, "life": 1100, "int": 3800, "sp": 15}, "king": "damun"}, {"id": "amx04m9yb", "name": "풀야차반쌍", "price": 200, "e": {"str": 375, "life": 1050, "int": 2750, "sp": 7}, "king": "damun"}, {"id": "amx04m9yb_2", "name": "풀항삼반쌍", "price": 200, "e": {"str": 3225, "life": 850, "int": 625, "sp": 7}, "king": "jiguk"}, {"id": "jj_gy", "name": "5북두개양 각증장반쌍", "price": 3000, "king": "jeungjang", "e": {"str": 75, "agi": 6200, "life": 725, "int": 575, "sp": 25}}, {"id": "jj_yg", "name": "5북두요광 각증장반쌍", "price": 3000, "king": "jeungjang", "e": {"str": 75, "agi": 6600, "life": 725, "int": 575, "sp": 10, "dmg": 15}}, {"id": "jj_5gd", "name": "5북두풀군다리반쌍", "price": 450, "king": "jeungjang", "e": {"str": 75, "agi": 5600, "life": 550, "int": 550, "sp": 12}}, {"id": "jj_5jj", "name": "5북두풀증장반쌍", "price": 350, "king": "jeungjang", "e": {"str": 75, "agi": 5000, "life": 450, "int": 450, "sp": 10}}, {"id": "jj_gd", "name": "풀군다리반쌍", "price": 220, "king": "jeungjang", "e": {"str": 75, "agi": 4200, "life": 550, "int": 550, "sp": 7}}, {"id": "jj_jj", "name": "풀증장반쌍", "price": 200, "king": "jeungjang", "e": {"str": 75, "agi": 3600, "life": 450, "int": 450, "sp": 5}}, {"id": "jj_batu", "name": "풀바투반쌍", "price": 17, "king": "jeungjang", "e": {"str": 175, "agi": 2550, "life": 425, "int": 325}}, {"id": "gm_gy", "name": "5북두개양 각광목반쌍", "price": 2500, "king": "gwangmok", "e": {"str": 400, "agi": 0, "life": 4800, "int": 1300, "sp": 25}}, {"id": "gm_yg", "name": "5북두요광 각광목반쌍", "price": 2500, "king": "gwangmok", "e": {"str": 400, "agi": 0, "life": 5200, "int": 1300, "sp": 10, "dmg": 15}}, {"id": "gm_5dw", "name": "5북두풀대위덕반쌍", "price": 450, "king": "gwangmok", "e": {"str": 425, "agi": 0, "life": 4200, "int": 1075, "sp": 12}}, {"id": "gm_5gm", "name": "5북두풀광목반쌍", "price": 350, "king": "gwangmok", "e": {"str": 400, "agi": 0, "life": 3800, "int": 825, "sp": 10}}, {"id": "gm_dw", "name": "풀대위덕반쌍", "price": 230, "king": "gwangmok", "e": {"str": 425, "agi": 0, "life": 2800, "int": 1075, "sp": 7}}, {"id": "gm_gm", "name": "풀광목반쌍", "price": 200, "king": "gwangmok", "e": {"str": 400, "agi": 0, "life": 2400, "int": 825, "sp": 5}}]}, {"key": "gi", "name": "기운", "opts": [{"id": "dokkaebi", "name": "도깨비의기운", "price": 9, "e": {"str": 100, "agi": 100, "life": 100, "int": 100, "sp": 1}}, {"id": "seolnyeo", "name": "설녀의기운", "price": 20, "e": {"str": 120, "agi": 120, "life": 120, "int": 120, "sp": 2}}, {"id": "tam", "name": "탐의기운", "price": 31, "e": {"str": 140, "agi": 140, "life": 140, "int": 140, "sp": 3}}]}, {"key": "bujeok", "name": "부적", "opts": [{"id": "jiguk", "name": "지국천왕부", "price": 21, "e": {"str": 100, "sp": 5}, "king": "jiguk"}, {"id": "gakjiguk", "name": "각성 지국천왕부", "price": 42, "e": {"str": 200, "sp": 7}, "king": "jiguk"}, {"id": "damunbu", "name": "다문천왕부", "price": 21, "e": {"int": 100, "sp": 5}, "king": "damun"}, {"id": "gakdamunbu", "name": "각성 다문천왕부", "price": 42, "e": {"int": 200, "sp": 7}, "king": "damun"}, {"id": "jeungjangbu", "name": "증장천왕부", "king": "jeungjang", "price": 21, "e": {"agi": 100, "sp": 5}}, {"id": "gakjeungjangbu", "name": "각성 증장천왕부", "king": "jeungjang", "price": 42, "e": {"agi": 200, "sp": 7}}, {"id": "gwangmokbu", "name": "광목천왕부", "king": "gwangmok", "price": 21, "e": {"life": 100, "sp": 5}}, {"id": "gakgwangmokbu", "name": "각성 광목천왕부", "king": "gwangmok", "price": 42, "e": {"life": 200, "sp": 7}}]}, {"key": "star", "name": "별자리", "opts": [{"id": "star100", "name": "별자리 100", "price": 17, "e": {"str": 320, "atk": 210, "agi": 210, "int": 140, "life": 105, "sp": 5}, "king": "jiguk"}, {"id": "wstar100", "name": "수속성 별자리 100", "price": 17, "king": "damun", "e": {"atk": 245, "str": 175, "agi": 140, "life": 105, "int": 240, "sp": 5}}, {"id": "star_earth100", "name": "토속성 별자리 100", "price": 23, "only": "budong", "e": {"str": 210, "agi": 140, "life": 240, "int": 175}}, {"id": "star11", "name": "별자리 11강", "price": 270, "e": {"str": 440, "atk": 330, "agi": 330, "int": 220, "life": 165, "sp": 10}, "king": "jiguk", "hon": true}, {"id": "wstar11", "name": "수속성 별자리 11강", "price": 270, "king": "damun", "e": {"atk": 385, "str": 275, "agi": 220, "life": 165, "int": 330, "sp": 10}, "hon": true}, {"id": "star_earth11", "name": "토속성 별자리 11강", "price": 353, "only": "budong", "e": {"str": 330, "agi": 220, "life": 330, "int": 275}, "hon": true}, {"id": "thstar100", "name": "뇌속성 별자리 100", "king": "jeungjang", "price": 17, "e": {"atk": 420, "str": 105, "agi": 280, "life": 140, "int": 175, "sp": 5}}, {"id": "thstar11", "name": "뇌속성 별자리 11강", "king": "jeungjang", "price": 270, "e": {"atk": 660, "str": 165, "agi": 385, "life": 220, "int": 275, "sp": 10}, "hon": true}, {"id": "wistar100", "name": "풍속성 별자리 100", "king": "gwangmok", "price": 17, "e": {"atk": 210, "str": 175, "agi": 210, "life": 240, "int": 140, "sp": 5}}, {"id": "wistar11", "name": "풍속성 별자리 11강", "king": "gwangmok", "price": 270, "e": {"atk": 330, "str": 275, "agi": 330, "life": 330, "int": 220, "sp": 10}, "hon": true}]}, {"key": "attr", "name": "속성장비", "opts": [{"id": "fire", "name": "화염셋", "price": 10, "e": {"sp": 10, "life": 105, "int": 105}, "king": "jiguk"}, {"id": "naksu", "name": "낙수셋", "price": 10, "king": "damun", "e": {"sp": 10, "life": 105, "int": 105}}, {"id": "jiryeong", "name": "지령셋", "price": 24, "only": "budong", "e": {"life": 105, "int": 105}}, {"id": "reaper", "name": "화 사신셋", "price": 61, "e": {"sp": 16, "life": 150, "int": 150}, "king": "jiguk"}, {"id": "water_reaper", "name": "수 사신셋", "price": 61, "e": {"sp": 16, "life": 150, "int": 150}, "king": "damun"}, {"id": "earth_reaper", "name": "토 사신셋", "price": 100, "only": "budong", "e": {"life": 150, "int": 150}}, {"id": "noegyeok", "name": "뇌격셋", "king": "jeungjang", "price": 10, "e": {"sp": 10, "life": 105, "int": 105}}, {"id": "pungbaek", "name": "풍백셋", "king": "gwangmok", "price": 10, "e": {"sp": 10, "life": 105, "int": 105}}, {"id": "thunder_reaper", "name": "뇌 사신셋", "king": "jeungjang", "price": 61, "e": {"sp": 16, "life": 150, "int": 150}}, {"id": "wind_reaper", "name": "풍 사신셋", "king": "gwangmok", "price": 61, "e": {"sp": 16, "life": 150, "int": 150}}]}, {"key": "acc", "name": "장신구", "opts": [{"id": "bango", "name": "반고셋", "price": 3, "e": {"atk": 30, "str": 60, "agi": 60, "life": 55, "int": 30}}, {"id": "bokhui", "name": "복희셋", "price": 24, "e": {"atk": 200, "str": 130, "agi": 130, "life": 60, "int": 60}}, {"id": "bokhui_sm", "name": "신명 복희셋", "price": 37, "e": {"atk": 200, "str": 150, "agi": 150, "life": 170, "int": 70, "dmg": 2}}, {"id": "yeowa", "name": "여와셋", "price": 60, "e": {"atk": 90, "str": 120, "agi": 120, "life": 110, "int": 60}}, {"id": "bokhui_oh", "name": "옥황 복희셋", "price": 80, "e": {"atk": 200, "str": 150, "agi": 150, "life": 170, "int": 70, "sp": 4}}, {"id": "hanga", "name": "항아셋", "price": 160, "e": {"atk": 500, "str": 180, "agi": 180, "life": 240, "int": 90, "dmg": 5}}, {"id": "hyunja", "name": "현자 항아셋", "price": 350, "e": {"atk": 500, "str": 180, "agi": 180, "life": 240, "int": 90, "dmg": 15}}, {"id": "pungun", "name": "풍운 항아셋", "price": 370, "e": {"atk": 500, "str": 180, "agi": 180, "life": 240, "int": 90, "dmg": 5, "crit": 4}}, {"id": "cheonsin", "name": "천신 항아셋", "price": 580, "e": {"atk": 500, "str": 180, "agi": 180, "life": 240, "int": 90, "dmg": 5, "sp": 10}}]}, {"key": "mount", "name": "탈것", "opts": [{"id": "honma", "name": "인도자의 혼마", "price": 20, "e": {"atkX": 500}, "tradable": false}]}, {"key": "formation", "name": "진형", "opts": [{"id": "cheungjin10", "name": "층진 10", "price": 60, "e": {"atkX": 200}, "tradable": false}]}, {"key": "magic", "name": "진법", "opts": [{"id": "fm5", "name": "불의진법 5강", "price": 3, "e": {"sp": 5}, "tradable": false, "king": "jiguk"}, {"id": "fm10", "name": "불의진법 10강", "price": 53, "e": {"sp": 10}, "tradable": false, "king": "jiguk"}, {"id": "wm5", "name": "물의진법 5강", "price": 3, "e": {"sp": 5}, "tradable": false, "king": "damun"}, {"id": "wm10", "name": "물의진법 10강", "price": 53, "e": {"sp": 10}, "tradable": false, "king": "damun"}, {"id": "thm5", "name": "뇌의진법 5강", "king": "jeungjang", "price": 3, "e": {"sp": 5}, "tradable": false}, {"id": "thm10", "name": "뇌의진법 10강", "king": "jeungjang", "price": 53, "e": {"sp": 10}, "tradable": false}, {"id": "wim5", "name": "바람의진법 5강", "king": "gwangmok", "price": 3, "e": {"sp": 5}, "tradable": false}, {"id": "wim10", "name": "바람의진법 10강", "king": "gwangmok", "price": 53, "e": {"sp": 10}, "tradable": false}]}, {"key": "blessing", "name": "가호", "opts": [{"id": "g1", "name": "가호 1", "price": 0, "e": {"str": 25}, "tradable": false}, {"id": "g2", "name": "가호 2", "price": 0.095, "e": {"str": 50}, "tradable": false}, {"id": "g3", "name": "가호 3", "price": 0.21, "e": {"str": 75}, "tradable": false}, {"id": "g4", "name": "가호 4", "price": 0.345, "e": {"str": 100}, "tradable": false}, {"id": "g5", "name": "가호 5", "price": 0.5, "e": {"str": 125}, "tradable": false}, {"id": "g6", "name": "가호 6", "price": 1.2, "e": {"str": 150}, "tradable": false}, {"id": "g7", "name": "가호 7", "price": 2, "e": {"str": 175}, "tradable": false}, {"id": "g8", "name": "가호 8", "price": 2.9, "e": {"str": 200}, "tradable": false}, {"id": "g9", "name": "가호 9", "price": 3.9, "e": {"str": 225}, "tradable": false}, {"id": "g10", "name": "가호 10", "price": 5, "e": {"str": 250}, "tradable": false}, {"id": "g11", "name": "가호 11", "price": 8.25, "e": {"str": 275, "dmg": 1}, "tradable": false}, {"id": "g12", "name": "가호 12", "price": 12, "e": {"str": 300, "dmg": 1}, "tradable": false}, {"id": "g13", "name": "가호 13", "price": 16.25, "e": {"str": 325, "dmg": 2}, "tradable": false}, {"id": "g14", "name": "가호 14", "price": 21, "e": {"str": 350, "dmg": 2}, "tradable": false}, {"id": "g15", "name": "가호 15", "price": 26.25, "e": {"str": 375, "dmg": 3}, "tradable": false}, {"id": "g16", "name": "가호 16", "price": 32, "e": {"str": 400, "dmg": 3, "sp": 1}, "tradable": false}, {"id": "g17", "name": "가호 17", "price": 38.25, "e": {"str": 425, "dmg": 3, "sp": 1}, "tradable": false}, {"id": "g18", "name": "가호 18", "price": 45, "e": {"str": 450, "dmg": 3, "sp": 2}, "tradable": false}, {"id": "g19", "name": "가호 19", "price": 52.25, "e": {"str": 475, "dmg": 3, "sp": 2}, "tradable": false}, {"id": "g20", "name": "가호 20", "price": 60, "e": {"str": 500, "dmg": 3, "sp": 3}, "tradable": false}, {"id": "g21", "name": "가호 21", "price": 71.25, "e": {"str": 525, "dmg": 4, "sp": 3}, "tradable": false}, {"id": "g22", "name": "가호 22", "price": 84.5, "e": {"str": 550, "dmg": 4, "sp": 3}, "tradable": false}, {"id": "g23", "name": "가호 23", "price": 99.75, "e": {"str": 575, "dmg": 5, "sp": 3}, "tradable": false}, {"id": "g24", "name": "가호 24", "price": 117, "e": {"str": 600, "dmg": 5, "sp": 3}, "tradable": false}, {"id": "g25", "name": "가호 25", "price": 136.25, "e": {"str": 625, "dmg": 6, "sp": 3}, "tradable": false}, {"id": "g26", "name": "가호 26", "price": 157.5, "e": {"str": 650, "dmg": 6, "sp": 4}, "tradable": false}, {"id": "g27", "name": "가호 27", "price": 180.75, "e": {"str": 675, "dmg": 6, "sp": 4}, "tradable": false}, {"id": "g28", "name": "가호 28", "price": 206, "e": {"str": 700, "dmg": 6, "sp": 5}, "tradable": false}, {"id": "g29", "name": "가호 29", "price": 233.25, "e": {"str": 725, "dmg": 6, "sp": 5}, "tradable": false}, {"id": "g30", "name": "가호 30", "price": 262.5, "e": {"str": 750, "dmg": 6, "sp": 6}, "tradable": false}]}]}, "spirits": {"_meta": {"설명": "정령. price 단위 억", "상태": "user_provided", "확인일": "2026-11-25", "서버": "미지정(사용자 서버 시세 기준, 화면에서 수정 가능)"}, "list": [{"id": "fire1", "el": "불", "name": "불 최상급", "price": 8, "e": {"atkX": 500}, "tradable": false}, {"id": "fire2", "el": "불", "name": "불 전설", "price": 30, "e": {"atkX": 600, "dmg": 5}, "tradable": false}, {"id": "wind1", "el": "바람", "name": "바람 최상급", "price": 7.4, "e": {}, "tradable": false}, {"id": "wind2", "el": "바람", "name": "바람 전설", "price": 28.4, "e": {"crit": 2}, "tradable": false}, {"id": "water1", "el": "물", "name": "물 최상급", "price": 7.3, "e": {"atkX": 100}, "tradable": false}, {"id": "water2", "el": "물", "name": "물 전설", "price": 25, "e": {"atkX": 200, "sp": 5}, "tradable": false}, {"id": "earth1", "el": "땅", "name": "땅 최상급", "price": 7, "e": {}, "tradable": false}, {"id": "earth2", "el": "땅", "name": "땅 전설 (다른 정령 효과 2배)", "price": 14.3, "e": {}, "double": true, "tradable": false}]}, "weapons": {"_meta": {"설명": "천왕 무기, 무기 옵션 한도와 옵션 시세(optPrice[종류][값], 억. 없으면 후보에서 제외). king=착용 천왕. strMult=주스탯(지국 힘·다문 지력) 증가 무기마다 optPrice(옵션 시세)를 따로 둔다. 최상위 optPrice는 optPrice가 없는 무기의 기본값.", "상태": "user_provided", "확인일": "2026-11-26", "서버": "미지정(사용자 서버 시세 기준, 화면에서 수정 가능)"}, "list": [{"id": "gakcheon", "name": "각성 천왕검", "price": 235, "e": {"atk": 300, "str": 800}, "strMult": 1.2, "king": "jiguk", "optPrice": {"str": {}, "sp": {"3": 10, "4": 15, "5": 80}, "dmg": {"3": 3, "4": 5, "5": 15}, "crit": {"3": 80, "4": 630, "5": 900}}}, {"id": "gakbi", "name": "각성 천왕비", "king": "damun", "price": 235, "e": {"atk": 250, "life": 150, "int": 800}, "strMult": 1.2, "optPrice": {"str": {}, "sp": {"3": 10, "4": 15, "5": 80}, "dmg": {"3": 3, "4": 5, "5": 15}, "crit": {"3": 80, "4": 630, "5": 900}}}, {"id": "gakgung", "name": "각성 천왕궁", "king": "jeungjang", "price": 240, "e": {"atk": 250, "agi": 900, "int": 150}, "strMult": 1.2, "optPrice": {"str": {}, "sp": {"3": 10, "4": 15, "5": 80}, "dmg": {"3": 3, "4": 5, "5": 15}, "crit": {"3": 80, "4": 630, "5": 900}}}, {"id": "gakgeuk", "name": "각성 천왕극", "king": "gwangmok", "price": 240, "e": {"atk": 500, "life": 800, "int": 150}, "strMult": 1.2, "optPrice": {"str": {}, "sp": {"3": 10, "4": 15, "5": 80}, "dmg": {"3": 3, "4": 5, "5": 15}, "crit": {"3": 80, "4": 630, "5": 900}}}], "optMax": {"str": 500, "sp": 5, "dmg": 5, "crit": 5}, "optPrice": {"str": {}, "sp": {"3": 10, "4": 15, "5": 80}, "dmg": {"3": 3, "4": 5, "5": 15}, "crit": {"3": 80, "4": 630, "5": 900}}, "optNames": {"str": "힘", "sp": "속성값", "dmg": "데미지증가", "crit": "치명타 확률"}}, "mwGear": {"_meta": {"설명": "명왕 전용 장비(부적·무기). types는 착용 가능한 명왕 종류. king=damun은 금강야차 장비(항삼세 장비와 같은 규칙, 힘 대신 지력). 다문 자리의 types hang/gakhang = 금강야차/각성 금강야차", "상태": "user_provided", "확인일": "2026-11-25", "서버": "미지정(사용자 서버 시세 기준, 화면에서 수정 가능)"}, "gear": {"tali": [{"id": "budongbu", "name": "부동부", "price": 120, "types": ["budong"], "str": 50, "agi": 50, "life": 50, "int": 50, "enemyPct": 10}, {"id": "hangbu", "name": "항삼부", "price": 22, "types": ["hang", "gakhang"], "str": 100, "dirSp": 5, "king": "jiguk"}, {"id": "yachabu", "name": "야차부", "price": 22, "types": ["hang", "gakhang"], "king": "damun", "int": 100, "dirSp": 5}, {"id": "gundaribu", "name": "군다리부", "price": 22, "types": ["hang", "gakhang"], "king": "jeungjang", "agi": 100, "dirSp": 5}, {"id": "daewibu", "name": "대위덕부", "price": 22, "types": ["hang", "gakhang"], "king": "gwangmok", "life": 100, "dirSp": 5}], "weap": [{"id": "wol", "name": "명왕월", "price": 60, "types": ["budong"], "str": 200, "life": 150, "int": 100, "ratio": 0.1, "cut": 5}, {"id": "wol2", "name": "고급 명왕월", "price": 110, "types": ["budong"], "str": 350, "life": 200, "int": 100, "ratio": 0.15, "cut": 5, "enemyFlat": 10}, {"id": "gomyeong", "name": "고명검", "price": 70, "types": ["hang"], "str": 450, "dirSp": 10, "ratioAdd": 0.1, "king": "jiguk"}, {"id": "gakjang", "name": "각성 명왕장", "price": 170, "types": ["gakhang"], "str": 500, "spRatio": 0.2, "king": "jiguk"}, {"id": "jingak", "name": "진각 명왕장", "price": 280, "types": ["gakhang"], "str": 700, "spRatio": 0.25, "king": "jiguk"}, {"id": "gomyeonggap", "name": "고명갑", "price": 70, "types": ["hang"], "dirSp": 10, "ratioAdd": 0.1, "king": "damun", "int": 450}, {"id": "gakgap", "name": "각성 명왕갑", "price": 170, "types": ["gakhang"], "spRatio": 0.2, "king": "damun", "int": 500}, {"id": "jingakgap", "name": "진각 명왕갑", "price": 280, "types": ["gakhang"], "spRatio": 0.25, "king": "damun", "int": 700}, {"id": "gomyeonggung", "name": "고명궁", "price": 70, "types": ["hang"], "dirSp": 10, "ratioAdd": 0.1, "king": "jeungjang", "agi": 450}, {"id": "gakgung2", "name": "각성 명왕궁", "price": 170, "types": ["gakhang"], "spRatio": 0.2, "king": "jeungjang", "agi": 500}, {"id": "jingakgung", "name": "진각 명왕궁", "price": 280, "types": ["gakhang"], "spRatio": 0.25, "king": "jeungjang", "agi": 700}, {"id": "gomyeonggeuk", "name": "고명극", "price": 70, "types": ["hang"], "dirSp": 10, "ratioAdd": 0.1, "king": "gwangmok", "life": 450}, {"id": "gakhon", "name": "각성 명왕혼겸", "price": 170, "types": ["gakhang"], "spRatio": 0.2, "king": "gwangmok", "life": 500}, {"id": "jingakhon", "name": "진각 명왕혼겸", "price": 280, "types": ["gakhang"], "spRatio": 0.25, "king": "gwangmok", "life": 700}]}}, "generals": {"_meta": {"설명": "장수 시세·효과·전설 장비. legend[n].total 은 그 단계까지의 누적 비용(5강 3셋부터 합산), legend[n].e 는 해당 단계까지의 누적 효과. levels/traitDmg/atkBase 등은 250·260렙과 특성 규칙. 가격 단위 억", "상태": "user_provided", "확인일": "2026-11-26", "서버": "미지정(사용자 서버 시세 기준, 화면에서 수정 가능)", "속성": "el: 장수 속성. 화·수 등 전설장수의 10강 7셋 뎀5·속5와 추가타는 같은 속성 천왕에게만. 토속성(바지라오·악바르·레지나)은 모든 천왕. 보쿠텐 풍속성(광목)", "저깍 대상": "cutOn: gm 지상 마법저항, am 공중 마법저항, gp 지상 타격저항. groundOnly: 지상 몬스터에게만 효과(보쿠텐). 신규 장수(맹획·홍길동·주몽·화목란·만선야)는 효과 일부만 반영, 영입가 30억 임시(사용자 결정 2026-11-28)"}, "list": [{"id": "choi", "name": "최무선", "price": 26, "desc": "저항 감소 15", "e": {"cut": 15}, "legend": [{"name": "10강 7셋", "e": {"dmg": 5, "sp": 5}, "total": 600}], "el": "화", "cutOn": "gm"}, {"id": "yeopo", "name": "여포", "price": 34, "desc": "스킬뎀증 7%", "e": {"dmg": 7}, "legend": [{"name": "5강 3셋", "e": {"dmg": 6}, "total": 100}, {"name": "10강 3셋", "e": {"dmg": 10}, "total": 160}, {"name": "10강 7셋", "e": {"dmg": 15, "sp": 5}, "total": 700}], "el": "화", "kings": ["jiguk"], "elDmg": true}, {"id": "nobu", "name": "노부츠나", "price": 21.5, "desc": "공격력 = 127 + 특성 레벨×50 (+ 260렙이면 8)", "e": {}, "maxExt": true, "defLv": 250, "atkBase": 127, "traitAtk": 50, "lv260Atk": 8, "legend": [{"name": "5강 3셋", "e": {"atkX": 400}, "total": 100}, {"name": "10강 3셋", "e": {"atkX": 800}, "total": 188}, {"name": "10강 7셋", "e": {"atkX": 800, "dmg": 5, "sp": 5}, "total": 700}], "el": "화"}, {"id": "chiyome", "name": "치요메", "price": 38, "desc": "특성 2개: 현성(저항 감소, 최대 15) · 수주(스킬뎀증). 특성 포인트는 레벨당 1 공유 (250렙 16포 · 260렙 17포)", "e": {"cut": 15}, "legend": [{"name": "5강 3셋", "e": {"dmg": 6}, "total": 100}], "traitDmg": [0, 1, 1, 2, 2, 3, 3, 4, 5, 6, 7], "traitKey": "chiyomeTrait", "maxExt": true, "defLv": 250, "cutLv": 10, "cutTable": [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15], "traitCut": true, "el": "수", "elDmg": true, "cutOn": "gm", "cutKey": "chiyomeCut", "traitNames": ["현성", "수주"]}, {"id": "chosun", "name": "무희 초선", "price": 0, "desc": "계산상 효과 없음", "e": {}, "kings": ["damun"], "legend": [{"name": "10강 7셋", "e": {"dmg": 5, "sp": 5}, "total": 700}], "el": "수"}, {"id": "mazo", "name": "해신 마조", "price": 26, "desc": "저항 감소 15", "e": {"cut": 15}, "kings": ["damun"], "excl": "choi", "legend": [{"name": "10강 7셋", "e": {"dmg": 5, "sp": 5}, "total": 700}], "el": "수", "cutOn": "gm"}, {"id": "bajira", "name": "바지라오", "price": 60, "desc": "스킬뎀증 9.5% (250렙) / 10% (260렙)", "e": {}, "succ": {"name": "계승", "e": {"dmg": 5}}, "levels": {"250": {"dmg": 9.5}, "260": {"dmg": 10}}, "defLv": 260, "maxExt": true, "legend": [{"name": "5강 3셋", "e": {"dmg": 6}, "total": 100}, {"name": "10강 3셋", "e": {"dmg": 10}, "total": 221}, {"name": "10강 7셋", "e": {"dmg": 15, "sp": 5}, "total": 700}], "el": "토"}, {"id": "akbar", "name": "악바르", "price": 81, "desc": "속성값 5", "e": {"sp": 5}, "legend": [{"name": "5강 3셋", "e": {"sp": 4}, "total": 100}, {"name": "10강 3셋", "e": {"sp": 6}, "total": 227}, {"name": "10강 7셋", "e": {"dmg": 5, "sp": 11}, "total": 700}], "el": "토"}, {"id": "regina", "name": "레지나", "price": 81, "desc": "스킬뎀증 = 특성 레벨 표 (250렙에서 260렙이 되면 특성 +1)", "e": {}, "maxExt": true, "defLv": 250, "traitDmg": [0, 1, 1, 2, 2, 3, 3, 4, 5, 6, 7], "legend": [{"name": "5강 3셋", "e": {}, "total": 100}], "el": "토"}, {"id": "boku", "name": "보쿠텐", "price": 28, "desc": "치명타 확률 7%", "e": {"crit": 7}, "legend": [{"name": "5강 3셋", "e": {"crit": 4}, "total": 100}, {"name": "10강 3셋", "e": {"crit": 6}, "total": 200}], "el": "풍", "groundOnly": true}, {"id": "maenghoek", "name": "맹획", "price": 30, "e": {}, "el": "풍", "legend": [], "desc": "천왕 효과 없음 · 영입가·전설장비 미입력(시세에서 수정)"}, {"id": "honggildong", "name": "홍길동", "price": 30, "e": {"cut": 10}, "cutOn": "gp", "el": "풍", "legend": [], "desc": "타격저항 감소 10 (지상) · 영입가·전설장비 미입력(시세에서 수정)"}, {"id": "jumong", "name": "주몽", "price": 30, "e": {}, "el": "뇌", "legend": [], "desc": "천왕 효과 미확인 · 영입가·전설장비 미입력(시세에서 수정)"}, {"id": "hwamokran", "name": "화목란", "price": 30, "e": {"cut": 10}, "cutOn": "am", "el": "뇌", "legend": [], "desc": "마법저항 감소 10 (공중) · 영입가·전설장비 미입력(시세에서 수정)"}, {"id": "manseonya", "name": "만선야", "price": 30, "e": {}, "el": "뇌", "legend": [], "cutOn": "am", "traitCut": true, "cutLv": 10, "cutTable": [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15], "traitDmg": [0, 1, 1, 2, 2, 3, 3, 4, 5, 6, 7], "cutKey": "manseonCut", "traitKey": "manseonTrait", "traitNames": ["용의분노", "뇌주"], "desc": "용의분노(공중 마법저항 감소, 최대 15) · 뇌주(뇌속성 스킬뎀증) · 영입가·전설장비 미입력(시세에서 수정)"}], "bond": {"설명": "인연(사용자 확정 2026-11-28). 단계별 어주 수와 승급비(services bond2·bond3). 인연칸 2칸: 1칸 기본, 2칸째는 계정 총 사용 어주 35,000개 이상. 인연칸에 넣은 장수는 용병창(장수 8명)에서 빠지고 전설장수 효과만 남음. 전용장비 효과는 세트 단계 하나(무기·방어구 중 낮은 강화), 2단계는 5강 3셋까지, 3단계는 10강 7셋까지", "stages": {"2": {"eoju": 1000, "fee": "bond2", "cap": "5강 3셋"}, "3": {"eoju": 3000, "fee": "bond3", "cap": "10강 7셋"}}, "slot2Eoju": 35000, "slots": 2}, "extraHit": {"설명": "전설장수 10강 7셋 추가타(토속성 제외). 같은 속성 천왕에게만. 천왕 최종 딜 × (1 + 비율 × 땅속성 배율). 토속성 전설 10강 7셋 1개면 추가타 ×2, 2개 이상 ×2.5", "상태": "user_provided + 실측 분석(최무선만, 나머지 속성은 추정)", "bond": 0.156, "normal": 0.045, "land": [1, 2, 2.5], "source": "디시 거상M 갤 897258 \"지국 최무선 10강셋 인연, 땅속 10강 딜 비교\"(2026.11.15) 사용자 실측 로우데이터 분석: 테스트서버 · 항삼세 막템 각지국 · 구지령(HP 1,600만) · 1초 간격 남은 HP. 추가타 약 2.3초마다 1회, 1회 피해 일반(최무선 스탯) 약 12만 / 인연(각지국 스탯) 약 41.7만. 지속 딜 대비 일반 +4.5%, 인연 +15.6%. 악바르(땅속 10강 7셋) 추가 시 추가타 ×2 실측 일치(오차 0.6%)"}}, "mwTypes": {"_meta": {"설명": "명왕 종류별 기본 스탯과 이전률(ratio). 각다문은 항삼세/각삼세 자리에 금강야차/각성 금강야차(지력 이전, 나머지 규칙은 같음)", "상태": "user_provided", "확인일": "2026-11-28", "서버": "미지정(사용자 서버 시세 기준, 화면에서 수정 가능)", "명왕 특성": "각성 명왕 tr1 = 1번 특성(이전) 레벨별 % (이전 = 10% + 값). tr2·tr4 = 천왕 딜에 영향 주는 특성(쇄도·영속·분천). 권능(진각 무기 + 5렙)은 사천왕 지정 불가라 1번 특성 권능은 미반영(사용자 확정 2026-11-28). 군다리·대위덕 기본 스탯은 거리니닷컴"}, "types": {"budong": {"name": "부동명왕", "baseStr": 850, "baseOther": 900, "ratio": 0, "allStat": true}, "hang": {"name": "항삼세명왕", "baseStr": 900, "baseSum": 1700, "ratio": 0.25}, "gakhang": {"name": "각성 항삼세명왕", "baseStr": 1100, "ratio": 0.4, "tr1": [2, 3, 7, 10, 30]}, "other": {"name": "타속성 명왕", "baseStr": 0, "ratio": 0}, "otherAw": {"name": "각성 타속성 명왕", "baseStr": 0, "ratio": 0}, "aira": {"name": "아이라바타", "baseStr": 0, "ratio": 0}, "dochul": {"name": "고용도철", "baseStr": 0, "ratio": 0}, "dochulAw": {"name": "각성도철", "baseStr": 0, "ratio": 0}, "yacha": {"name": "금강야차명왕", "baseStr": 800, "baseSum": 1650, "ratio": 0.25, "main": "int"}, "gakyacha": {"name": "각성 금강야차명왕", "baseStr": 1100, "ratio": 0.4, "main": "int", "tr1": [2, 3, 7, 15, 30]}, "gundari": {"name": "군다리명왕", "baseStr": 1100, "baseSum": 1750, "ratio": 0.25, "main": "agi", "cut": 10, "cutOn": "am"}, "gakgundari": {"name": "각성 군다리명왕", "baseStr": 1100, "ratio": 0.4, "main": "agi", "cut": 10, "cutOn": "am", "tr1": [2, 3, 7, 15, 30], "tr2": {"name": "쇄도", "dmg": [1, 2, 3, 5, 8], "dmgP": 12, "pWeap": "jingakgung"}}, "daewi": {"name": "대위덕명왕", "baseStr": 1000, "baseSum": 1650, "ratio": 0.25, "main": "life", "cut": 10, "cutOn": "gp"}, "gakdaewi": {"name": "각성 대위덕명왕", "baseStr": 1100, "ratio": 0.4, "main": "life", "cut": 10, "cutOn": "gp", "tr1": [2, 3, 7, 10, 30], "tr2": {"name": "영속", "cut": [1, 2, 3, 4, 5]}, "tr4": {"name": "분천", "sp5": 5, "sp5P": 12, "pWeap": "jingakhon"}}}}, "services": {"_meta": {"설명": "고용·합체·각성 비용(억). 서버 시세에 따라 다름", "상태": "user_provided", "확인일": "2026-11-26", "서버": "미지정(사용자 서버 시세 기준, 화면에서 수정 가능)", "가격 기준": "모든 가격은 그 단계까지의 전체 비용(누적). 부품으로 사는 것(재료·백웅·불도마뱀 등)은 부품 시세. 각성 비용은 해당 명왕 보유 상태에서의 각성 비용", "인연": "어주 개당 850만원(0.085억, 사용자 확정 2026-11-28). 승급비는 단계마다 따로(2단계 50억, 3단계 100억 추가)", "증장·광목": "군다리·대위덕 비용은 항삼세와 같은 값으로 임시 입력(사용자 결정 2026-11-28, 시세에서 수정)"}, "list": [{"id": "aira", "name": "아이라바타 고용", "price": 137}, {"id": "ivory", "name": "아이라바타 상아", "price": 36}, {"id": "bdMat", "name": "부동명왕 합체 재료", "price": 24}, {"id": "bdBaek", "name": "250레벨 백웅", "price": 21}, {"id": "hsHire", "name": "고용도철 (항삼세 고용)", "price": 79}, {"id": "hsAwk", "name": "도철 각성 비용", "price": 12}, {"id": "hsMat", "name": "항삼세 합체 재료", "price": 28.3}, {"id": "hsLizard", "name": "250레벨 불도마뱀", "price": 13.5}, {"id": "gakAwk", "name": "항삼세 → 각삼세 각성", "price": 76}, {"id": "gakses", "name": "각쎄스", "price": 2}, {"id": "bajiSucc", "name": "바지라오 계승", "price": 100}, {"id": "otherHire", "name": "타속성 명왕 고용", "price": 108}, {"id": "otherAwk", "name": "타속성 명왕 각성", "price": 70}, {"id": "jubak", "name": "일주박 고용", "price": 2.5}, {"id": "jubakWeapon", "name": "일주박 무기 흑방", "price": 24}, {"id": "kojuHire", "name": "코주술 고용", "price": 26.7}, {"id": "kojuWeapon", "name": "코주술 무기", "price": 16}, {"id": "maxExt", "name": "용병 만렙확장", "price": 15.4}, {"id": "jongri", "name": "종리권의 인형", "price": 29}, {"id": "suin", "name": "250레벨 어린수인", "price": 13.5}, {"id": "gunggiHire", "name": "고용 궁기 (금강야차 고용)", "price": 60}, {"id": "gunggiAwk", "name": "궁기 각성 비용", "price": 14}, {"id": "yachaMat", "name": "금강야차 합체 재료", "price": 30}, {"id": "yachaAwk", "name": "금강야차 → 각야차 각성", "price": 75}, {"id": "eoju", "name": "어주 (1개)", "price": 0.085}, {"id": "bond2", "name": "인연 2단계 승급비", "price": 50}, {"id": "bond3", "name": "인연 3단계 승급비", "price": 100}, {"id": "hondonHire", "name": "고용 혼돈 (군다리 고용)", "price": 79}, {"id": "hondonAwk", "name": "혼돈 각성 비용", "price": 12}, {"id": "gundariMat", "name": "군다리 합체 재료", "price": 28.3}, {"id": "samiho", "name": "250레벨 삼미호", "price": 13.5}, {"id": "gundariAwk", "name": "군다리 → 각군다리 각성", "price": 76}, {"id": "doolHire", "name": "고용 도올 (대위덕 고용)", "price": 79}, {"id": "doolAwk", "name": "도올 각성 비용", "price": 12}, {"id": "daewiMat", "name": "대위덕 합체 재료", "price": 28.3}, {"id": "kkulbeol", "name": "250레벨 꿀벌", "price": 13.5}, {"id": "daewiAwk", "name": "대위덕 → 각대위덕 각성", "price": 76}, {"id": "starOpen", "name": "성흔 1레벨", "price": 7}, {"id": "starHon", "name": "성흔 2레벨", "price": 10}]}, "toggles": {"_meta": {"설명": "온/오프 효과(고고학, 국적통일, 영혼강림, 상단연구, 나타 등)", "상태": "user_provided", "확인일": "2026-11-25", "서버": "미지정(사용자 서버 시세 기준, 화면에서 수정 가능)"}, "list": [{"key": "gogo", "name": "고고학", "desc": "올스탯 120 · 속성값 1", "e": {"str": 120, "agi": 120, "life": 120, "int": 120, "sp": 1}}, {"key": "nation", "name": "본캐 국적통일", "desc": "속성값 5 · 천왕과 항삼세 마을 속성값 증가", "e": {"sp": 5}}, {"key": "soul", "name": "영혼강림", "desc": "힘 50 (전투 입장 후, 가호와 같은 규칙)", "e": {}}, {"key": "research", "name": "상단 연구 (전체 용병)", "desc": "올스탯 150 · 천왕·명왕 마을 스탯 증가", "e": {"str": 150, "agi": 150, "life": 150, "int": 150}}, {"key": "nata", "name": "나타 1등급", "desc": "스탯 3% 증가 (천왕 마을 힘 기준)", "e": {}}]}, "levelStats": {"_meta": {"설명": "레벨스탯: [최대레벨, 레벨업당 포인트] 구간. 1레벨은 0", "상태": "user_provided", "확인일": "2026-11-25", "서버": "미지정(사용자 서버 시세 기준, 화면에서 수정 가능)"}, "steps": [[119, 4], [129, 5], [134, 6], [139, 7], [144, 8], [149, 9], [159, 10], [169, 11], [174, 12], [179, 13], [195, 14], [200, 15], [205, 16], [210, 17], [215, 18], [220, 19], [250, 20], [260, 21]]}, "gonggu": {"_meta": {"설명": "공구(공격력 구간) 효과", "상태": "user_provided", "확인일": "2026-11-25", "서버": "미지정(사용자 서버 시세 기준, 화면에서 수정 가능)"}, "list": [{"lv": 0, "dmg": 0, "total": 0}, {"lv": 20, "dmg": 2, "total": 15}, {"lv": 30, "dmg": 4, "total": 45}]}, "coeffs": {"_meta": {"설명": "스킬 계수와 곱셈 순서. 곱할 때마다 소수점 버림. 순서: 코어 → 특성(겁경 또는 화상·층화·스택) → 스킬뎀증 → 저항 → 속성값. 겁경=겁화 2레벨×경안 합계(인게임 실측으로 역산)", "상태": "검증 필요", "확인일": "2026-11-26", "서버": "공통"}, "gyeopGyeong": 1.4, "burn": 3, "layer": 2, "stack": 1.02}, "kings": {"_meta": {"설명": "천왕 종류: 주스탯, 기본 스탯, 스킬, 특성 트리. 특성 레벨 값은 %(cut은 저항 감소 수치). cost=1레벨당 포인트. pre=먼저 1레벨 이상 찍어야 하는 특성", "상태": "user_provided", "확인일": "2026-11-28", "서버": "공통", "검증": "각지국 기본 30812/화상 63100 실측 재현(겁화2·화상5·층화5 계수). 기본 특성은 16포(250렙) 기준 각지국 1055·각다문 5510(사용자 확정 2026-11-28). 경안·전심 대상 수 식, 다문 데미지 식은 검증 필요", "설명2": "core: 1타 코어 계수(공격력·레벨·주스탯), hits: 스킬 타수(표시용), res: magic 마법저항 / phys 타격저항, air: 공중 몬스터를 때림. 각증장·각광목 user_provided 2026-11-28"}, "points": {"설명": "1렙 1포, 20렙마다 1포(200렙까지 11포), 이후 10렙마다 1포(260렙 17포)"}, "list": [{"id": "jiguk", "name": "각성 지국천왕", "short": "각지국", "main": "str", "el": "화", "skill": "염화무극진", "base": {"str": 800, "agi": 150, "atk1": 250, "sp": 40}, "subBase": 0, "trees": [{"name": "염화무극진 데미지", "traits": [{"id": "gyeop", "name": "겁화", "cost": 1, "vals": [20, 40, 70, 100, 150], "desc": "염화무극진 데미지"}, {"id": "gyeong", "name": "경안", "cost": 2, "pre": "gyeop", "vals": [5, 10, 15, 20, 40], "per": "more", "desc": "범위 내 대상 1명당 데미지 (최대 10명)"}]}, {"name": "화상 데미지", "traits": [{"id": "hwasang", "name": "화상", "cost": 1, "vals": [20, 50, 100, 150, 200], "cut": [1, 3, 6, 10, 15], "desc": "화상 데미지 · 마법저항 감소"}, {"id": "cheung", "name": "층화", "cost": 2, "pre": "hwasang", "vals": [2, 5, 20, 50, 100], "desc": "화상 중첩당 데미지 · 5레벨이면 첫 타 2스택"}]}], "defTraits": {"gyeop": 1, "gyeong": 0, "hwasang": 5, "cheung": 5}, "core": {"atk": 20, "lv": 17, "main": 20}, "burnCore": {"atk": 10, "main": 9, "lv": 10}, "hits": 1, "res": "magic", "air": false, "weaponShort": "천왕검", "defGens": ["choi", "chiyome"], "mwPre": "도철"}, {"id": "damun", "name": "각성 다문천왕", "short": "각다문", "main": "int", "el": "수", "skill": "청빙격류", "base": {"str": 850, "agi": 100, "atk1": 250, "sp": 40}, "subBase": 300, "trees": [{"name": "소환수 스탯", "traits": [{"id": "ganghwa", "name": "강화", "cost": 1, "vals": [20, 40, 70, 100, 150], "cut": [1, 3, 6, 10, 15], "desc": "소환수 스탯 · 청빙격류 피격 대상 마법저항 감소"}, {"id": "ansik", "name": "안식", "cost": 2, "pre": "ganghwa", "vals": [2, 3, 5, 30, 80], "taken": [1, 2, 3, 7, 10], "desc": "서호 소환 중 청빙격류 데미지 · 서리충격 대상 받는 피해"}]}, {"name": "청빙격류 데미지", "traits": [{"id": "jipjung", "name": "집중", "cost": 1, "vals": [20, 50, 70, 100, 150], "desc": "청빙격류 데미지"}, {"id": "jeonsim", "name": "전심", "cost": 2, "pre": "jipjung", "vals": [2, 3, 5, 10, 25], "per": "fewer", "desc": "범위 내 대상이 1명 적을수록 데미지 (1명일 때 최대 10배)"}]}], "defTraits": {"ganghwa": 5, "ansik": 5, "jipjung": 1, "jeonsim": 0}, "core": {"atk": 15, "lv": 17, "main": 28}, "hits": 4, "res": "magic", "air": false, "weaponShort": "천왕비", "defItems": {"magic": "wm5", "attr": "naksu"}, "defGens": ["choi", "chiyome"], "mwPre": "궁기"}, {"id": "jeungjang", "name": "각성 증장천왕", "short": "각증장", "main": "agi", "el": "뇌", "skill": "천궁뇌격", "base": {"str": 950, "agi": 300, "atk1": 250, "sp": 40}, "subBase": 0, "core": {"atk": 15, "lv": 15, "main": 28}, "hits": 2, "res": "magic", "air": true, "weaponShort": "천왕궁", "defItems": {"magic": "thm5", "attr": "noegyeok"}, "defGens": ["hwamokran", "manseonya"], "mwPre": "혼돈", "trees": [{"name": "천궁뇌격 데미지", "traits": [{"id": "gamjeon", "name": "감전", "cost": 1, "vals": [20, 50, 70, 100, 150], "desc": "천궁뇌격 데미지"}, {"id": "jeonpok", "name": "전폭", "cost": 2, "pre": "gamjeon", "vals": [2, 3, 5, 15, 50], "noCalc": true, "desc": "전격 확률 · 중첩 폭발 (1타 기준이라 계산 제외)"}]}, {"name": "치명타", "traits": [{"id": "chunggyeok", "name": "충격파", "cost": 1, "vals": [4, 10, 20, 40, 70], "cut": [1, 3, 6, 10, 15], "desc": "3배 피해(치명타) 확률 · 공중 마법저항 감소"}, {"id": "wongyeok", "name": "원격", "cost": 2, "pre": "chunggyeok", "vals": [2, 3, 5, 20, 50], "desc": "치명타 피해 · 5레벨이면 공중 몬스터 데미지 2배"}]}], "defTraits": {"gamjeon": 1, "jeonpok": 0, "chunggyeok": 5, "wongyeok": 5}}, {"id": "gwangmok", "name": "각성 광목천왕", "short": "각광목", "main": "life", "el": "풍", "skill": "풍극진멸", "base": {"str": 1000, "agi": 50, "atk1": 250, "sp": 40}, "subBase": 500, "core": {"atk": 25, "lv": 17, "main": 47}, "hits": 3, "res": "phys", "air": false, "weaponShort": "천왕극", "defItems": {"magic": "wim5", "attr": "pungbaek"}, "defGens": ["honggildong"], "mwPre": "도올", "trees": [{"name": "풍극진멸 데미지", "traits": [{"id": "gwangpung", "name": "광풍", "cost": 1, "vals": [20, 40, 70, 100, 150], "desc": "풍극진멸 데미지"}, {"id": "yeonpa", "name": "연파", "cost": 2, "pre": "gwangpung", "vals": [2, 5, 10, 15, 30], "desc": "전투 시 생명력 증가 (최대 체력 비례 고정 피해는 미반영)"}]}, {"name": "타격저항 감소", "traits": [{"id": "chungdol", "name": "충돌", "cost": 1, "vals": [1, 3, 6, 10, 15], "cut": [1, 3, 6, 10, 15], "desc": "타격저항 감소"}, {"id": "sinbo", "name": "신보", "cost": 2, "pre": "chungdol", "vals": [2, 5, 10, 20, 40], "noCalc": true, "desc": "중첩 · 세 번째 스킬 (1타 기준이라 계산 제외)"}]}], "defTraits": {"gwangpung": 5, "yeonpa": 5, "chungdol": 1, "sinbo": 0}}]}, "prices": {"_meta": {"상태": "user_provided", "서버": "", "확인일": "2026-11-27", "설명": "공식 배포 기본 시세. 계산기 '스펙업 요소 관리 > 시세 한눈에 > 공식 배포 시세 만들기'에서 만든 내용을 이 파일에 통째로 붙여넣는다. data/ 원본 가격과 다른 것만 들어 있다. key 형식은 data/README.md 참고."}, "prices": []}};
+const __APP_VERSION__ = '1.6.0';
+const __GERSANG_DATA__ = {"monsters": {"_meta": {"설명": "사냥 몬스터. res=저항, sp=속성값 요구치, king=천왕별 목록", "상태": "user_provided", "확인일": "2026-11-25", "서버": "미지정(사용자 서버 시세 기준, 화면에서 수정 가능)", "저항": "res는 그 천왕이 상대하는 저항: 각광목 몬스터는 타격저항, 나머지는 마법저항. 각증장 몬스터는 공중"}, "list": [{"id": "geomgwi", "name": "검귀궁", "res": 405, "sp": 280, "king": "jiguk"}, {"id": "heodok", "name": "허독", "res": 400, "sp": 250, "king": "jiguk"}, {"id": "hyungmaek", "name": "흉맥궁", "res": 375, "sp": 240, "king": "jiguk"}, {"id": "dosapil", "name": "도사필", "res": 360, "sp": 120, "king": "jiguk"}, {"id": "dosasam", "name": "도사삼", "res": 335, "sp": 90, "king": "jiguk"}, {"id": "gujimo", "name": "구지모장로", "res": 300, "sp": 20, "king": "jiguk"}, {"id": "dosaseong", "name": "도사성", "res": 345, "sp": 120, "king": "damun"}, {"id": "dosagwi", "name": "도사귀", "res": 320, "sp": 90, "king": "damun"}, {"id": "nachal", "name": "나찰궁", "res": 405, "sp": 280, "king": "damun"}, {"id": "mihu", "name": "미후궁", "res": 375, "sp": 240, "king": "damun"}, {"id": "ommun", "name": "화포장 오문", "res": 285, "sp": 20, "king": "damun"}, {"id": "mobmx04pjid", "name": "현진 장로", "res": 400, "sp": 250, "king": "damun"}, {"id": "dosayeo", "name": "도사여", "res": 350, "sp": 120, "king": "jeungjang"}, {"id": "dosaheo", "name": "도사허", "res": 320, "sp": 90, "king": "jeungjang"}, {"id": "gyoryong", "name": "교룡궁", "res": 375, "sp": 240, "king": "jeungjang"}, {"id": "akseon", "name": "악선궁", "res": 405, "sp": 280, "king": "jeungjang"}, {"id": "jinmu", "name": "제사장 진무", "res": 400, "sp": 250, "king": "jeungjang"}, {"id": "geondalba", "name": "건달바", "res": 295, "sp": 20, "king": "jeungjang"}, {"id": "dosajeo", "name": "도사저", "res": 360, "sp": 120, "king": "gwangmok"}, {"id": "dosagak", "name": "도사각", "res": 335, "sp": 90, "king": "gwangmok"}, {"id": "dalyeong", "name": "공작원 다령", "res": 400, "sp": 250, "king": "gwangmok"}, {"id": "sasu", "name": "사수궁", "res": 405, "sp": 280, "king": "gwangmok"}, {"id": "daeho", "name": "대호궁", "res": 370, "sp": 240, "king": "gwangmok"}, {"id": "taejin", "name": "태진", "res": 290, "sp": 20, "king": "gwangmok"}]}, "categories": {"_meta": {"설명": "장비 분류별 옵션. e 키: str 힘, agi 민첩, int 지력, life 생명, atk 항우 적용 공격력, atkX 항우 미적용 공격력, sp 속성값, dmg 스킬뎀증(%), crit 치명타 확률(%), cut 저항 감소. price 단위 억. only:\"budong\" 은 부동명왕 전용(지국용 별자리·속성장비는 부동명왕 착용 불가, 반대로 전용 장비는 지국계 착용 불가) king=그 천왕 전용(장비 세트·부적·속성장비). 없으면 공용", "상태": "user_provided", "확인일": "2026-11-26", "서버": "미지정(사용자 서버 시세 기준, 화면에서 수정 가능)"}, "cats": [{"key": "set", "name": "장비 세트", "opts": [{"id": "tae_full", "name": "풀태황 중급자태황반쌍", "price": 0.2, "e": {"str": 590, "agi": 280, "life": 340, "int": 190}, "king": "all"}, {"id": "gm_full", "name": "풀공명 중급자태황반쌍", "price": 0.25, "e": {"str": 315, "agi": 290, "life": 490, "int": 540}, "king": "all"}, {"id": "emp_gap", "name": "황제갑투 변천라 바반쌍", "price": 3, "e": {"str": 1175, "agi": 1250, "life": 825, "int": 350}, "king": "jiguk"}, {"id": "pcr_gap", "name": "천라갑투 변지국 바반쌍", "price": 9, "e": {"str": 1625, "agi": 650, "life": 700, "int": 550}, "king": "jiguk"}, {"id": "emp_full", "name": "풀황제반쌍", "price": 9, "e": {"str": 1850, "life": 825, "int": 225}, "king": "jiguk"}, {"id": "pcr_emp", "name": "풀천라 황제반쌍", "price": 12.5, "e": {"str": 1200, "agi": 900, "int": 850, "life": 1175}, "king": "jiguk"}, {"id": "cc_full", "name": "천추풀황제반쌍", "price": 14, "e": {"str": 2360, "life": 825, "int": 225, "dmg": 2}, "king": "jiguk"}, {"id": "pcr_bayeon", "name": "풀천라 바반쌍", "price": 17, "e": {"str": 900, "agi": 1400, "int": 900, "life": 1125}, "king": "all"}, {"id": "gj_cr", "name": "각지국 뚝손신 천라 갑요 황제반쌍", "price": 22.6, "e": {"str": 2650, "agi": 100, "life": 900, "int": 400}, "king": "jiguk"}, {"id": "cc_gap", "name": "천라갑투 천추변지국 바반쌍", "price": 24, "e": {"str": 2085, "agi": 650, "life": 750, "int": 550, "dmg": 2}, "king": "jiguk"}, {"id": "pcr_half", "name": "풀천라반쌍", "price": 24, "e": {"str": 1050, "agi": 1050, "life": 1075, "int": 1050, "sp": 2}, "king": "all"}, {"id": "gj_hs", "name": "각지국 뚝손신 항삼 갑요 황제반쌍", "price": 33.6, "e": {"str": 2975, "life": 850, "int": 375}, "king": "jiguk"}, {"id": "bd_gap", "name": "천라갑투 북두변지국 바반쌍", "price": 62, "e": {"str": 2365, "agi": 650, "life": 750, "int": 550, "sp": 2}, "king": "jiguk"}, {"id": "pj_half", "name": "풀지국반쌍", "price": 150, "e": {"str": 2750, "life": 700, "int": 550, "sp": 5}, "king": "jiguk"}, {"id": "bd5_pj", "name": "5북두풀지국반쌍", "price": 370, "e": {"str": 4100, "life": 750, "int": 550, "sp": 10}, "king": "jiguk"}, {"id": "bd5_hs", "name": "5북두풀항삼반쌍", "price": 440, "e": {"str": 4625, "life": 850, "int": 625, "sp": 12}, "king": "jiguk"}, {"id": "bd5_gy_emp", "name": "5북두개양 각지국 황제반쌍", "price": 604, "e": {"str": 4375, "life": 825, "int": 525, "sp": 15}, "king": "jiguk"}, {"id": "bd5_yk_emp", "name": "5북두요광 각지국 황제반쌍", "price": 604, "e": {"str": 4775, "life": 825, "int": 525, "dmg": 15}, "king": "jiguk"}, {"id": "bd5_yk_jj", "name": "5북두요광 각지국 증장반쌍", "price": 700, "e": {"str": 4475, "agi": 800, "life": 675, "int": 575, "dmg": 15}, "king": "jiguk"}, {"id": "bd5_gy", "name": "5북두개양 각지국반쌍", "price": 2300, "e": {"str": 5375, "life": 825, "int": 725, "sp": 25}, "king": "jiguk"}, {"id": "bd5_yk", "name": "5북두요광 각지국반쌍", "price": 2300, "e": {"str": 5775, "life": 825, "int": 725, "dmg": 15, "sp": 10}, "king": "jiguk"}, {"id": "amx03gcsv", "name": "5북두요광 각다문반쌍", "price": 2600, "e": {"sp": 10, "dmg": 15, "str": 425, "life": 1150, "int": 5200}, "king": "damun"}, {"id": "amx03gcsv_2", "name": "5북두개양 각다문반쌍", "price": 2600, "e": {"sp": 25, "str": 425, "life": 1150, "int": 4800}, "king": "damun"}, {"id": "amx03j5y2", "name": "5북두풀야차반쌍", "price": 450, "e": {"str": 375, "life": 1050, "int": 4150, "sp": 12}, "king": "damun"}, {"id": "amx03kk1e", "name": "5북두풀다문반쌍", "price": 350, "e": {"str": 375, "life": 950, "int": 3600, "sp": 10}, "king": "damun"}, {"id": "amx03mhdn", "name": "풀다문반쌍", "price": 200, "e": {"str": 375, "life": 950, "int": 2200, "sp": 5}, "king": "damun"}, {"id": "amx03otp3", "name": "풀아마반쌍", "price": 13, "e": {"str": 350, "life": 1000, "int": 1325}, "king": "all"}, {"id": "amx03otp3_2", "name": "천선풀아마반쌍", "price": 18, "e": {"str": 350, "life": 1000, "int": 1835, "dmg": 2}, "king": "damun"}, {"id": "amx03s542", "name": "각다문 뚝손신 아마 갑요 아마반쌍", "price": 23, "e": {"str": 375, "life": 1125, "int": 1950}, "king": "damun"}, {"id": "amx03s542_2", "name": "각다문 뚝손신 야차 갑요 아마반쌍", "price": 31, "e": {"str": 400, "life": 1100, "int": 2325}, "king": "damun"}, {"id": "amx03s542_2_2", "name": "5북두요광 각다문 아마반쌍", "price": 700, "e": {"str": 425, "life": 1100, "int": 4200, "dmg": 15}, "king": "damun"}, {"id": "amx03s542_2_2_2", "name": "천라갑투 변다문 바투반쌍", "price": 15, "e": {"str": 700, "life": 850, "int": 1200, "agi": 650}, "king": "damun"}, {"id": "amx03s542_2_2_2_2", "name": "아마갑투 변다문 아마반쌍", "price": 13, "e": {"str": 275, "life": 1075, "int": 1375}, "king": "damun"}, {"id": "asdas2ss", "name": "5북두개양 각다문 아마반쌍", "price": 700, "e": {"str": 425, "life": 1100, "int": 3800, "sp": 15}, "king": "damun"}, {"id": "amx04m9yb", "name": "풀야차반쌍", "price": 200, "e": {"str": 375, "life": 1050, "int": 2750, "sp": 7}, "king": "damun"}, {"id": "amx04m9yb_2", "name": "풀항삼반쌍", "price": 200, "e": {"str": 3225, "life": 850, "int": 625, "sp": 7}, "king": "jiguk"}, {"id": "jj_gy", "name": "5북두개양 각증장반쌍", "price": 3000, "king": "jeungjang", "e": {"str": 75, "agi": 6200, "life": 725, "int": 575, "sp": 25}}, {"id": "jj_yg", "name": "5북두요광 각증장반쌍", "price": 3000, "king": "jeungjang", "e": {"str": 75, "agi": 6600, "life": 725, "int": 575, "sp": 10, "dmg": 15}}, {"id": "jj_5gd", "name": "5북두풀군다리반쌍", "price": 450, "king": "jeungjang", "e": {"str": 75, "agi": 5600, "life": 550, "int": 550, "sp": 12}}, {"id": "jj_5jj", "name": "5북두풀증장반쌍", "price": 350, "king": "jeungjang", "e": {"str": 75, "agi": 5000, "life": 450, "int": 450, "sp": 10}}, {"id": "jj_gd", "name": "풀군다리반쌍", "price": 220, "king": "jeungjang", "e": {"str": 75, "agi": 4200, "life": 550, "int": 550, "sp": 7}}, {"id": "jj_jj", "name": "풀증장반쌍", "price": 200, "king": "jeungjang", "e": {"str": 75, "agi": 3600, "life": 450, "int": 450, "sp": 5}}, {"id": "jj_batu", "name": "풀바투반쌍", "price": 17, "king": "jeungjang", "e": {"str": 175, "agi": 2550, "life": 425, "int": 325}}, {"id": "gm_gy", "name": "5북두개양 각광목반쌍", "price": 2500, "king": "gwangmok", "e": {"str": 400, "agi": 0, "life": 4800, "int": 1300, "sp": 25}}, {"id": "gm_yg", "name": "5북두요광 각광목반쌍", "price": 2500, "king": "gwangmok", "e": {"str": 400, "agi": 0, "life": 5200, "int": 1300, "sp": 10, "dmg": 15}}, {"id": "gm_5dw", "name": "5북두풀대위덕반쌍", "price": 450, "king": "gwangmok", "e": {"str": 425, "agi": 0, "life": 4200, "int": 1075, "sp": 12}}, {"id": "gm_5gm", "name": "5북두풀광목반쌍", "price": 350, "king": "gwangmok", "e": {"str": 400, "agi": 0, "life": 3800, "int": 825, "sp": 10}}, {"id": "gm_dw", "name": "풀대위덕반쌍", "price": 230, "king": "gwangmok", "e": {"str": 425, "agi": 0, "life": 2800, "int": 1075, "sp": 7}}, {"id": "gm_gm", "name": "풀광목반쌍", "price": 200, "king": "gwangmok", "e": {"str": 400, "agi": 0, "life": 2400, "int": 825, "sp": 5}}]}, {"key": "gi", "name": "기운", "opts": [{"id": "dokkaebi", "name": "도깨비의기운", "price": 9, "e": {"str": 100, "agi": 100, "life": 100, "int": 100, "sp": 1}}, {"id": "seolnyeo", "name": "설녀의기운", "price": 20, "e": {"str": 120, "agi": 120, "life": 120, "int": 120, "sp": 2}}, {"id": "tam", "name": "탐의기운", "price": 31, "e": {"str": 140, "agi": 140, "life": 140, "int": 140, "sp": 3}}]}, {"key": "bujeok", "name": "부적", "opts": [{"id": "jiguk", "name": "지국천왕부", "price": 21, "e": {"str": 100, "sp": 5}, "king": "jiguk"}, {"id": "gakjiguk", "name": "각성 지국천왕부", "price": 42, "e": {"str": 200, "sp": 7}, "king": "jiguk"}, {"id": "damunbu", "name": "다문천왕부", "price": 21, "e": {"int": 100, "sp": 5}, "king": "damun"}, {"id": "gakdamunbu", "name": "각성 다문천왕부", "price": 42, "e": {"int": 200, "sp": 7}, "king": "damun"}, {"id": "jeungjangbu", "name": "증장천왕부", "king": "jeungjang", "price": 21, "e": {"agi": 100, "sp": 5}}, {"id": "gakjeungjangbu", "name": "각성 증장천왕부", "king": "jeungjang", "price": 42, "e": {"agi": 200, "sp": 7}}, {"id": "gwangmokbu", "name": "광목천왕부", "king": "gwangmok", "price": 21, "e": {"life": 100, "sp": 5}}, {"id": "gakgwangmokbu", "name": "각성 광목천왕부", "king": "gwangmok", "price": 42, "e": {"life": 200, "sp": 7}}]}, {"key": "star", "name": "별자리", "opts": [{"id": "star100", "name": "별자리 100", "price": 17, "e": {"str": 320, "atk": 210, "agi": 210, "int": 140, "life": 105, "sp": 5}, "king": "jiguk"}, {"id": "wstar100", "name": "수속성 별자리 100", "price": 17, "king": "damun", "e": {"atk": 245, "str": 175, "agi": 140, "life": 105, "int": 240, "sp": 5}}, {"id": "star_earth100", "name": "토속성 별자리 100", "price": 23, "only": "budong", "e": {"str": 210, "agi": 140, "life": 240, "int": 175}}, {"id": "star11", "name": "별자리 11강", "price": 270, "e": {"str": 440, "atk": 330, "agi": 330, "int": 220, "life": 165, "sp": 10}, "king": "jiguk", "hon": true}, {"id": "wstar11", "name": "수속성 별자리 11강", "price": 270, "king": "damun", "e": {"atk": 385, "str": 275, "agi": 220, "life": 165, "int": 330, "sp": 10}, "hon": true}, {"id": "star_earth11", "name": "토속성 별자리 11강", "price": 353, "only": "budong", "e": {"str": 330, "agi": 220, "life": 330, "int": 275}, "hon": true}, {"id": "thstar100", "name": "뇌속성 별자리 100", "king": "jeungjang", "price": 17, "e": {"atk": 420, "str": 105, "agi": 280, "life": 140, "int": 175, "sp": 5}}, {"id": "thstar11", "name": "뇌속성 별자리 11강", "king": "jeungjang", "price": 270, "e": {"atk": 660, "str": 165, "agi": 385, "life": 220, "int": 275, "sp": 10}, "hon": true}, {"id": "wistar100", "name": "풍속성 별자리 100", "king": "gwangmok", "price": 17, "e": {"atk": 210, "str": 175, "agi": 210, "life": 240, "int": 140, "sp": 5}}, {"id": "wistar11", "name": "풍속성 별자리 11강", "king": "gwangmok", "price": 270, "e": {"atk": 330, "str": 275, "agi": 330, "life": 330, "int": 220, "sp": 10}, "hon": true}]}, {"key": "attr", "name": "속성장비", "opts": [{"id": "fire", "name": "화염셋", "price": 10, "e": {"sp": 10, "life": 105, "int": 105}, "king": "jiguk"}, {"id": "naksu", "name": "낙수셋", "price": 10, "king": "damun", "e": {"sp": 10, "life": 105, "int": 105}}, {"id": "jiryeong", "name": "지령셋", "price": 24, "only": "budong", "e": {"life": 105, "int": 105}}, {"id": "reaper", "name": "화 사신셋", "price": 61, "e": {"sp": 16, "life": 150, "int": 150}, "king": "jiguk"}, {"id": "water_reaper", "name": "수 사신셋", "price": 61, "e": {"sp": 16, "life": 150, "int": 150}, "king": "damun"}, {"id": "earth_reaper", "name": "토 사신셋", "price": 100, "only": "budong", "e": {"life": 150, "int": 150}}, {"id": "noegyeok", "name": "뇌격셋", "king": "jeungjang", "price": 10, "e": {"sp": 10, "life": 105, "int": 105}}, {"id": "pungbaek", "name": "풍백셋", "king": "gwangmok", "price": 10, "e": {"sp": 10, "life": 105, "int": 105}}, {"id": "thunder_reaper", "name": "뇌 사신셋", "king": "jeungjang", "price": 61, "e": {"sp": 16, "life": 150, "int": 150}}, {"id": "wind_reaper", "name": "풍 사신셋", "king": "gwangmok", "price": 61, "e": {"sp": 16, "life": 150, "int": 150}}]}, {"key": "acc", "name": "장신구", "opts": [{"id": "bango", "name": "반고셋", "price": 3, "e": {"atk": 30, "str": 60, "agi": 60, "life": 55, "int": 30}}, {"id": "bokhui", "name": "복희셋", "price": 24, "e": {"atk": 200, "str": 130, "agi": 130, "life": 60, "int": 60}}, {"id": "bokhui_sm", "name": "신명 복희셋", "price": 37, "e": {"atk": 200, "str": 150, "agi": 150, "life": 170, "int": 70, "dmg": 2}}, {"id": "yeowa", "name": "여와셋", "price": 60, "e": {"atk": 90, "str": 120, "agi": 120, "life": 110, "int": 60}}, {"id": "bokhui_oh", "name": "옥황 복희셋", "price": 80, "e": {"atk": 200, "str": 150, "agi": 150, "life": 170, "int": 70, "sp": 4}}, {"id": "hanga", "name": "항아셋", "price": 160, "e": {"atk": 500, "str": 180, "agi": 180, "life": 240, "int": 90, "dmg": 5}}, {"id": "hyunja", "name": "현자 항아셋", "price": 350, "e": {"atk": 500, "str": 180, "agi": 180, "life": 240, "int": 90, "dmg": 15}}, {"id": "pungun", "name": "풍운 항아셋", "price": 370, "e": {"atk": 500, "str": 180, "agi": 180, "life": 240, "int": 90, "dmg": 5, "crit": 4}}, {"id": "cheonsin", "name": "천신 항아셋", "price": 580, "e": {"atk": 500, "str": 180, "agi": 180, "life": 240, "int": 90, "dmg": 5, "sp": 10}}]}, {"key": "mount", "name": "탈것", "opts": [{"id": "honma", "name": "인도자의 혼마", "price": 20, "e": {"atkX": 500}, "tradable": false}]}, {"key": "formation", "name": "진형", "opts": [{"id": "cheungjin10", "name": "층진 10", "price": 60, "e": {"atkX": 200}, "tradable": false}]}, {"key": "magic", "name": "진법", "opts": [{"id": "fm5", "name": "불의진법 5강", "price": 3, "e": {"sp": 5}, "tradable": false, "king": "jiguk"}, {"id": "fm10", "name": "불의진법 10강", "price": 53, "e": {"sp": 10}, "tradable": false, "king": "jiguk"}, {"id": "wm5", "name": "물의진법 5강", "price": 3, "e": {"sp": 5}, "tradable": false, "king": "damun"}, {"id": "wm10", "name": "물의진법 10강", "price": 53, "e": {"sp": 10}, "tradable": false, "king": "damun"}, {"id": "thm5", "name": "뇌의진법 5강", "king": "jeungjang", "price": 3, "e": {"sp": 5}, "tradable": false}, {"id": "thm10", "name": "뇌의진법 10강", "king": "jeungjang", "price": 53, "e": {"sp": 10}, "tradable": false}, {"id": "wim5", "name": "바람의진법 5강", "king": "gwangmok", "price": 3, "e": {"sp": 5}, "tradable": false}, {"id": "wim10", "name": "바람의진법 10강", "king": "gwangmok", "price": 53, "e": {"sp": 10}, "tradable": false}]}, {"key": "blessing", "name": "가호", "opts": [{"id": "g1", "name": "가호 1", "price": 0, "e": {"str": 25}, "tradable": false}, {"id": "g2", "name": "가호 2", "price": 0.095, "e": {"str": 50}, "tradable": false}, {"id": "g3", "name": "가호 3", "price": 0.21, "e": {"str": 75}, "tradable": false}, {"id": "g4", "name": "가호 4", "price": 0.345, "e": {"str": 100}, "tradable": false}, {"id": "g5", "name": "가호 5", "price": 0.5, "e": {"str": 125}, "tradable": false}, {"id": "g6", "name": "가호 6", "price": 1.2, "e": {"str": 150}, "tradable": false}, {"id": "g7", "name": "가호 7", "price": 2, "e": {"str": 175}, "tradable": false}, {"id": "g8", "name": "가호 8", "price": 2.9, "e": {"str": 200}, "tradable": false}, {"id": "g9", "name": "가호 9", "price": 3.9, "e": {"str": 225}, "tradable": false}, {"id": "g10", "name": "가호 10", "price": 5, "e": {"str": 250}, "tradable": false}, {"id": "g11", "name": "가호 11", "price": 8.25, "e": {"str": 275, "dmg": 1}, "tradable": false}, {"id": "g12", "name": "가호 12", "price": 12, "e": {"str": 300, "dmg": 1}, "tradable": false}, {"id": "g13", "name": "가호 13", "price": 16.25, "e": {"str": 325, "dmg": 2}, "tradable": false}, {"id": "g14", "name": "가호 14", "price": 21, "e": {"str": 350, "dmg": 2}, "tradable": false}, {"id": "g15", "name": "가호 15", "price": 26.25, "e": {"str": 375, "dmg": 3}, "tradable": false}, {"id": "g16", "name": "가호 16", "price": 32, "e": {"str": 400, "dmg": 3, "sp": 1}, "tradable": false}, {"id": "g17", "name": "가호 17", "price": 38.25, "e": {"str": 425, "dmg": 3, "sp": 1}, "tradable": false}, {"id": "g18", "name": "가호 18", "price": 45, "e": {"str": 450, "dmg": 3, "sp": 2}, "tradable": false}, {"id": "g19", "name": "가호 19", "price": 52.25, "e": {"str": 475, "dmg": 3, "sp": 2}, "tradable": false}, {"id": "g20", "name": "가호 20", "price": 60, "e": {"str": 500, "dmg": 3, "sp": 3}, "tradable": false}, {"id": "g21", "name": "가호 21", "price": 71.25, "e": {"str": 525, "dmg": 4, "sp": 3}, "tradable": false}, {"id": "g22", "name": "가호 22", "price": 84.5, "e": {"str": 550, "dmg": 4, "sp": 3}, "tradable": false}, {"id": "g23", "name": "가호 23", "price": 99.75, "e": {"str": 575, "dmg": 5, "sp": 3}, "tradable": false}, {"id": "g24", "name": "가호 24", "price": 117, "e": {"str": 600, "dmg": 5, "sp": 3}, "tradable": false}, {"id": "g25", "name": "가호 25", "price": 136.25, "e": {"str": 625, "dmg": 6, "sp": 3}, "tradable": false}, {"id": "g26", "name": "가호 26", "price": 157.5, "e": {"str": 650, "dmg": 6, "sp": 4}, "tradable": false}, {"id": "g27", "name": "가호 27", "price": 180.75, "e": {"str": 675, "dmg": 6, "sp": 4}, "tradable": false}, {"id": "g28", "name": "가호 28", "price": 206, "e": {"str": 700, "dmg": 6, "sp": 5}, "tradable": false}, {"id": "g29", "name": "가호 29", "price": 233.25, "e": {"str": 725, "dmg": 6, "sp": 5}, "tradable": false}, {"id": "g30", "name": "가호 30", "price": 262.5, "e": {"str": 750, "dmg": 6, "sp": 6}, "tradable": false}]}]}, "spirits": {"_meta": {"설명": "정령. price 단위 억", "상태": "user_provided", "확인일": "2026-11-25", "서버": "미지정(사용자 서버 시세 기준, 화면에서 수정 가능)"}, "list": [{"id": "fire1", "el": "불", "name": "불 최상급", "price": 8, "e": {"atkX": 500}, "tradable": false}, {"id": "fire2", "el": "불", "name": "불 전설", "price": 30, "e": {"atkX": 600, "dmg": 5}, "tradable": false}, {"id": "wind1", "el": "바람", "name": "바람 최상급", "price": 7.4, "e": {}, "tradable": false}, {"id": "wind2", "el": "바람", "name": "바람 전설", "price": 28.4, "e": {"crit": 2}, "tradable": false}, {"id": "water1", "el": "물", "name": "물 최상급", "price": 7.3, "e": {"atkX": 100}, "tradable": false}, {"id": "water2", "el": "물", "name": "물 전설", "price": 25, "e": {"atkX": 200, "sp": 5}, "tradable": false}, {"id": "earth1", "el": "땅", "name": "땅 최상급", "price": 7, "e": {}, "tradable": false}, {"id": "earth2", "el": "땅", "name": "땅 전설 (다른 정령 효과 2배)", "price": 14.3, "e": {}, "double": true, "tradable": false}]}, "weapons": {"_meta": {"설명": "천왕 무기, 무기 옵션 한도와 옵션 시세(optPrice[종류][값], 억. 없으면 후보에서 제외). king=착용 천왕. strMult=주스탯(지국 힘·다문 지력) 증가 무기마다 optPrice(옵션 시세)를 따로 둔다. 최상위 optPrice는 optPrice가 없는 무기의 기본값.", "상태": "user_provided", "확인일": "2026-11-26", "서버": "미지정(사용자 서버 시세 기준, 화면에서 수정 가능)"}, "list": [{"id": "gakcheon", "name": "각성 천왕검", "price": 235, "e": {"atk": 300, "str": 800}, "strMult": 1.2, "king": "jiguk", "optPrice": {"str": {}, "sp": {"3": 10, "4": 15, "5": 80}, "dmg": {"3": 3, "4": 5, "5": 15}, "crit": {"3": 80, "4": 630, "5": 900}}}, {"id": "gakbi", "name": "각성 천왕비", "king": "damun", "price": 235, "e": {"atk": 250, "life": 150, "int": 800}, "strMult": 1.2, "optPrice": {"str": {}, "sp": {"3": 10, "4": 15, "5": 80}, "dmg": {"3": 3, "4": 5, "5": 15}, "crit": {"3": 80, "4": 630, "5": 900}}}, {"id": "gakgung", "name": "각성 천왕궁", "king": "jeungjang", "price": 240, "e": {"atk": 250, "agi": 900, "int": 150}, "strMult": 1.2, "optPrice": {"str": {}, "sp": {"3": 10, "4": 15, "5": 80}, "dmg": {"3": 3, "4": 5, "5": 15}, "crit": {"3": 80, "4": 630, "5": 900}}}, {"id": "gakgeuk", "name": "각성 천왕극", "king": "gwangmok", "price": 240, "e": {"atk": 500, "life": 800, "int": 150}, "strMult": 1.2, "optPrice": {"str": {}, "sp": {"3": 10, "4": 15, "5": 80}, "dmg": {"3": 3, "4": 5, "5": 15}, "crit": {"3": 80, "4": 630, "5": 900}}}], "optMax": {"str": 500, "sp": 5, "dmg": 5, "crit": 5}, "optPrice": {"str": {}, "sp": {"3": 10, "4": 15, "5": 80}, "dmg": {"3": 3, "4": 5, "5": 15}, "crit": {"3": 80, "4": 630, "5": 900}}, "optNames": {"str": "힘", "sp": "속성값", "dmg": "데미지증가", "crit": "치명타 확률"}}, "mwGear": {"_meta": {"설명": "명왕 전용 장비(부적·무기). types는 착용 가능한 명왕 종류. king=damun은 금강야차 장비(항삼세 장비와 같은 규칙, 힘 대신 지력). 다문 자리의 types hang/gakhang = 금강야차/각성 금강야차", "상태": "user_provided", "확인일": "2026-11-25", "서버": "미지정(사용자 서버 시세 기준, 화면에서 수정 가능)"}, "gear": {"tali": [{"id": "budongbu", "name": "부동부", "price": 120, "types": ["budong"], "str": 50, "agi": 50, "life": 50, "int": 50, "enemyPct": 10}, {"id": "hangbu", "name": "항삼부", "price": 22, "types": ["hang", "gakhang"], "str": 100, "dirSp": 5, "king": "jiguk"}, {"id": "yachabu", "name": "야차부", "price": 22, "types": ["hang", "gakhang"], "king": "damun", "int": 100, "dirSp": 5}, {"id": "gundaribu", "name": "군다리부", "price": 22, "types": ["hang", "gakhang"], "king": "jeungjang", "agi": 100, "dirSp": 5}, {"id": "daewibu", "name": "대위덕부", "price": 22, "types": ["hang", "gakhang"], "king": "gwangmok", "life": 100, "dirSp": 5}], "weap": [{"id": "wol", "name": "명왕월", "price": 60, "types": ["budong"], "str": 200, "life": 150, "int": 100, "ratio": 0.1, "cut": 5}, {"id": "wol2", "name": "고급 명왕월", "price": 110, "types": ["budong"], "str": 350, "life": 200, "int": 100, "ratio": 0.15, "cut": 5, "enemyFlat": 10}, {"id": "gomyeong", "name": "고명검", "price": 70, "types": ["hang"], "str": 450, "dirSp": 10, "ratioAdd": 0.1, "king": "jiguk"}, {"id": "gakjang", "name": "각성 명왕장", "price": 170, "types": ["gakhang"], "str": 500, "spRatio": 0.2, "king": "jiguk"}, {"id": "jingak", "name": "진각 명왕장", "price": 280, "types": ["gakhang"], "str": 700, "spRatio": 0.25, "king": "jiguk"}, {"id": "gomyeonggap", "name": "고명갑", "price": 70, "types": ["hang"], "dirSp": 10, "ratioAdd": 0.1, "king": "damun", "int": 450}, {"id": "gakgap", "name": "각성 명왕갑", "price": 170, "types": ["gakhang"], "spRatio": 0.2, "king": "damun", "int": 500}, {"id": "jingakgap", "name": "진각 명왕갑", "price": 280, "types": ["gakhang"], "spRatio": 0.25, "king": "damun", "int": 700}, {"id": "gomyeonggung", "name": "고명궁", "price": 70, "types": ["hang"], "dirSp": 10, "ratioAdd": 0.1, "king": "jeungjang", "agi": 500}, {"id": "gakgung2", "name": "각성 명왕궁", "price": 170, "types": ["gakhang"], "spRatio": 0.2, "king": "jeungjang", "agi": 500}, {"id": "jingakgung", "name": "진각 명왕궁", "price": 280, "types": ["gakhang"], "spRatio": 0.25, "king": "jeungjang", "agi": 700}, {"id": "gomyeonggeuk", "name": "고명극", "price": 70, "types": ["hang"], "dirSp": 10, "ratioAdd": 0.1, "king": "gwangmok", "life": 450}, {"id": "gakhon", "name": "각성 명왕혼겸", "price": 170, "types": ["gakhang"], "spRatio": 0.2, "king": "gwangmok", "life": 500}, {"id": "jingakhon", "name": "진각 명왕혼겸", "price": 280, "types": ["gakhang"], "spRatio": 0.25, "king": "gwangmok", "life": 700}]}}, "generals": {"_meta": {"설명": "장수 시세·효과·전설 장비. legend[n].total 은 그 단계까지의 누적 비용(5강 3셋부터 합산), legend[n].e 는 해당 단계까지의 누적 효과. levels/traitDmg/atkBase 등은 250·260렙과 특성 규칙. 가격 단위 억", "상태": "user_provided", "확인일": "2026-11-26", "서버": "미지정(사용자 서버 시세 기준, 화면에서 수정 가능)", "속성": "el: 장수 속성. 화·수 등 전설장수의 10강 7셋 뎀5·속5와 추가타는 같은 속성 천왕에게만. 토속성(바지라오·악바르·레지나)은 모든 천왕. 보쿠텐 풍속성(광목)", "저깍 대상": "cutOn: gm 지상 마법저항, am 공중 마법저항, gp 지상 타격저항. groundOnly: 지상 몬스터에게만 효과(보쿠텐). 신규 장수(맹획·홍길동·주몽·화목란·만선야)는 효과 일부만 반영, 영입가 30억 임시(사용자 결정 2026-11-28)", "3세대": "여포·치요메·만선야·홍길동 = 저깍 특성 + 속성 스뎀 특성을 특성 포인트(250렙 16·260렙 17)로 나눔. cutMax 같은 값(여포·치요메 yc)끼리는 저깍 큰 값 하나만. cutOn m = 마법저항 지상·공중 모두 (사용자 확정 2026-11-29)"}, "list": [{"id": "choi", "name": "최무선", "price": 26, "desc": "저항 감소 15", "e": {"cut": 15}, "legend": [{"name": "10강 7셋", "e": {"dmg": 5, "sp": 5}, "total": 600}], "el": "화", "cutOn": "gm"}, {"id": "yeopo", "name": "여포", "price": 34, "desc": "특성 2개: 무쌍(지상 마법저항 감소, 최대 15) · 화주(화속성 스킬뎀증, 최대 7%). 특성 포인트 공유 (250렙 16포 · 260렙 17포)", "e": {}, "legend": [{"name": "5강 3셋", "e": {"dmg": 6}, "total": 100}, {"name": "10강 3셋", "e": {"dmg": 10}, "total": 160}, {"name": "10강 7셋", "e": {"dmg": 15, "sp": 5}, "total": 700}], "el": "화", "elDmg": true, "maxExt": true, "defLv": 250, "traitCut": true, "cutLv": 10, "cutTable": [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15], "traitDmg": [0, 1, 1, 2, 2, 3, 3, 4, 5, 6, 7], "cutKey": "yeopoCut", "traitKey": "yeopoTrait", "traitNames": ["무쌍", "화주"], "cutOn": "gm", "cutMax": "yc"}, {"id": "nobu", "name": "노부츠나", "price": 21.5, "desc": "공격력 증가 (특성 레벨에 따라)", "e": {}, "maxExt": true, "defLv": 250, "atkBase": 127, "traitAtk": 50, "lv260Atk": 8, "legend": [{"name": "5강 3셋", "e": {"atkX": 400}, "total": 100}, {"name": "10강 3셋", "e": {"atkX": 800}, "total": 188}, {"name": "10강 7셋", "e": {"atkX": 800, "dmg": 5, "sp": 5}, "total": 700}], "el": "화"}, {"id": "chiyome", "name": "치요메", "price": 38, "desc": "특성 2개: 현성(마법저항 감소 지상·공중, 최대 15) · 수주(수속성 스킬뎀증, 최대 7%). 특성 포인트 공유 (250렙 16포 · 260렙 17포)", "e": {"cut": 15}, "legend": [{"name": "5강 3셋", "e": {"dmg": 6}, "total": 100}], "traitDmg": [0, 1, 1, 2, 2, 3, 3, 4, 5, 6, 7], "traitKey": "chiyomeTrait", "maxExt": true, "defLv": 250, "cutLv": 10, "cutTable": [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15], "traitCut": true, "el": "수", "elDmg": true, "cutOn": "m", "cutKey": "chiyomeCut", "traitNames": ["현성", "수주"], "cutMax": "yc"}, {"id": "chosun", "name": "무희 초선", "price": 0, "desc": "계산상 효과 없음", "e": {}, "kings": ["damun"], "legend": [{"name": "10강 7셋", "e": {"dmg": 5, "sp": 5}, "total": 700}], "el": "수"}, {"id": "mazo", "name": "해신 마조", "price": 26, "desc": "저항 감소 15", "e": {"cut": 15}, "kings": ["damun"], "excl": "choi", "legend": [{"name": "10강 7셋", "e": {"dmg": 5, "sp": 5}, "total": 700}], "el": "수", "cutOn": "gm"}, {"id": "bajira", "name": "바지라오", "price": 60, "desc": "스킬뎀증 9.5% (250렙) / 10% (260렙)", "e": {}, "succ": {"name": "계승", "e": {"dmg": 5}}, "levels": {"250": {"dmg": 9.5}, "260": {"dmg": 10}}, "defLv": 260, "maxExt": true, "legend": [{"name": "5강 3셋", "e": {"dmg": 6}, "total": 100}, {"name": "10강 3셋", "e": {"dmg": 10}, "total": 221}, {"name": "10강 7셋", "e": {"dmg": 15, "sp": 5}, "total": 700}], "el": "토"}, {"id": "akbar", "name": "악바르", "price": 81, "desc": "속성값 5 · 적 속성값 −3", "e": {"sp": 5, "enemyFlat": 3}, "legend": [{"name": "5강 3셋", "e": {"sp": 4}, "total": 100}, {"name": "10강 3셋", "e": {"sp": 6}, "total": 227}, {"name": "10강 7셋", "e": {"dmg": 5, "sp": 11}, "total": 700}], "el": "토"}, {"id": "regina", "name": "레지나", "price": 81, "desc": "지주: 지상 피해 = 특성 레벨 표, 공중 피해(증장) = 공중 표 (250렙에서 260렙이 되면 특성 +1)", "e": {}, "maxExt": true, "defLv": 250, "traitDmg": [0, 1, 1, 2, 2, 3, 3, 4, 5, 6, 7], "legend": [{"name": "5강 3셋", "e": {}, "total": 100}], "el": "토", "traitDmgAir": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}, {"id": "boku", "name": "보쿠텐", "price": 28, "desc": "치명타 확률 7%", "e": {"crit": 7}, "legend": [{"name": "5강 3셋", "e": {"crit": 4}, "total": 100}, {"name": "10강 3셋", "e": {"crit": 6}, "total": 200}, {"name": "10강 7셋", "e": {"crit": 6, "dmg": 5, "sp": 5}, "total": 700}], "el": "풍", "groundOnly": true}, {"id": "maenghoek", "name": "맹획", "price": 30, "e": {}, "el": "풍", "legend": [{"name": "10강 7셋", "e": {"dmg": 5, "sp": 5}, "total": 700}], "desc": "기본 효과는 천왕 딜 무관 · 10강 7셋 뎀5 속5(광목) · 영입가 임시"}, {"id": "honggildong", "name": "홍길동", "price": 30, "e": {}, "cutOn": "gp", "el": "풍", "legend": [{"name": "5강 3셋", "e": {"dmg": 6}, "total": 100}, {"name": "10강 3셋", "e": {"dmg": 10}, "total": 200}, {"name": "10강 7셋", "e": {"dmg": 15, "sp": 5}, "total": 700}], "desc": "특성 2개: 용오름(지상 타격저항 감소, 최대 10) · 풍주(풍속성 스킬뎀증, 최대 7%). 영입가 임시", "traitCut": true, "cutLv": 10, "cutTable": [0, 1, 1, 2, 2, 3, 3, 5, 5, 7, 10], "traitDmg": [0, 1, 1, 2, 2, 3, 3, 4, 5, 6, 7], "cutKey": "hongCut", "traitKey": "hongTrait", "traitNames": ["용오름", "풍주"], "elDmg": true, "maxExt": true, "defLv": 250}, {"id": "jumong", "name": "주몽", "price": 30, "e": {}, "el": "뇌", "legend": [{"name": "10강 7셋", "e": {"dmg": 5, "sp": 5}, "total": 700}], "desc": "기본 효과는 천왕 딜 무관 · 10강 7셋 뎀5 속5(증장) · 영입가 임시"}, {"id": "hwamokran", "name": "화목란", "price": 30, "e": {"cut": 10}, "cutOn": "am", "el": "뇌", "legend": [{"name": "10강 7셋", "e": {"dmg": 5, "sp": 5}, "total": 700}], "desc": "마법저항 감소 10 (공중) · 10강 7셋 뎀5 속5(증장) · 영입가 임시"}, {"id": "manseonya", "name": "만선야", "price": 30, "e": {}, "el": "뇌", "legend": [{"name": "5강 3셋", "e": {"dmg": 6}, "total": 100}], "cutOn": "am", "traitCut": true, "cutLv": 10, "cutTable": [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15], "traitDmg": [0, 1, 1, 2, 2, 3, 3, 4, 5, 6, 7], "cutKey": "manseonCut", "traitKey": "manseonTrait", "traitNames": ["분노", "뇌주"], "desc": "특성 2개: 분노(공중 마법저항 감소, 최대 15) · 뇌주(뇌속성 스킬뎀증, 최대 7%). 영입가 임시", "elDmg": true, "maxExt": true, "defLv": 250}], "bond": {"설명": "인연(사용자 확정 2026-11-29). 자속성(천왕과 같은 속성) 전설장수만. 2단계 = 기본 효과만(장수 칸 하나 비우기), 전용장비 효과 없음. 3단계 = 기본 효과 + 전용장비 효과(10강 7셋까지), 10강 7셋 추가타는 천왕 스탯 기준(bond 비율). 인연칸 2칸: 1칸 기본, 2칸째 계정 총 사용 어주 35,000개 이상. 어주는 장수마다 따로 보유", "stages": {"2": {"eoju": 1000, "fee": "bond2", "cap": "기본 효과"}, "3": {"eoju": 3000, "fee": "bond3", "cap": "10강 7셋"}}, "slot2Eoju": 35000, "slots": 2}, "extraHit": {"설명": "전설장수 10강 7셋 추가타(토속성 제외). 같은 속성 천왕에게만. 천왕 최종 딜 × (1 + 비율 × 땅속성 배율). 토속성 전설 10강 7셋 1개면 추가타 ×2, 2개 이상 ×2.5", "상태": "user_provided + 실측 분석(최무선만, 나머지 속성은 추정)", "bond": 0.156, "normal": 0.045, "land": [1, 2, 2.5], "source": "디시 거상M 갤 897258 \"지국 최무선 10강셋 인연, 땅속 10강 딜 비교\"(2026.11.15) 사용자 실측 로우데이터 분석: 테스트서버 · 항삼세 막템 각지국 · 구지령(HP 1,600만) · 1초 간격 남은 HP. 추가타 약 2.3초마다 1회, 1회 피해 일반(최무선 스탯) 약 12만 / 인연(각지국 스탯) 약 41.7만. 지속 딜 대비 일반 +4.5%, 인연 +15.6%. 악바르(땅속 10강 7셋) 추가 시 추가타 ×2 실측 일치(오차 0.6%)"}}, "mwTypes": {"_meta": {"설명": "명왕 종류별 기본 스탯과 이전률(ratio). 각다문은 항삼세/각삼세 자리에 금강야차/각성 금강야차(지력 이전, 나머지 규칙은 같음)", "상태": "user_provided", "확인일": "2026-11-29", "서버": "미지정(사용자 서버 시세 기준, 화면에서 수정 가능)", "명왕 특성": "각성 명왕 tr1 = 1번 특성(이전) 레벨별 % (이전 = 10% + 값). tr2·tr4 = 천왕 딜에 영향 주는 특성(쇄도·영속·분천). 권능(진각 무기 + 5렙)은 사천왕 지정 불가라 1번 특성 권능은 미반영(사용자 확정 2026-11-28). 군다리·대위덕 기본 스탯은 거리니닷컴", "이전률": "일반 명왕 이전률 = 기본 + 특성 10렙(고정): 항삼세 10+15=25%, 금강야차 5+10=15%, 군다리 10+25=35%, 대위덕 5+15=20%. 고명류 무기 +10%. 각성 = 기본 10% + 1번 특성(5렙 30%) = 40% (사용자 확정 2026-11-29)", "특성 포인트": "각성 명왕 특성 4개: 1번→2번(2포), 3번→4번(2포) 스킬트리, 각 5렙 만렙, 포인트 = 명왕 레벨 기준(천왕과 같은 규칙). 3번 자리(남은 명왕)는 천왕에게 스탯 이전 없음, 특성 효과·각성 속성값 +5·저깍만"}, "types": {"budong": {"name": "부동명왕", "baseStr": 850, "baseOther": 900, "ratio": 0, "allStat": true}, "hang": {"name": "항삼세명왕", "baseStr": 900, "baseSum": 1700, "ratio": 0.25}, "gakhang": {"name": "각성 항삼세명왕", "baseStr": 1100, "ratio": 0.4, "tr1": [2, 3, 7, 10, 30], "trNames": ["파괴", "잠식", "화신", "어령"]}, "other": {"name": "타속성 명왕", "baseStr": 0, "ratio": 0}, "otherAw": {"name": "각성 타속성 명왕", "baseStr": 0, "ratio": 0}, "aira": {"name": "아이라바타", "baseStr": 0, "ratio": 0}, "dochul": {"name": "고용도철", "baseStr": 0, "ratio": 0}, "dochulAw": {"name": "각성도철", "baseStr": 0, "ratio": 0}, "yacha": {"name": "금강야차명왕", "baseStr": 800, "baseSum": 1650, "ratio": 0.15, "main": "int"}, "gakyacha": {"name": "각성 금강야차명왕", "baseStr": 1100, "ratio": 0.4, "main": "int", "tr1": [2, 3, 7, 15, 30], "trNames": ["신비", "영벽", "가호", "격노"]}, "gundari": {"name": "군다리명왕", "baseStr": 1100, "baseSum": 1750, "ratio": 0.35, "main": "agi", "cut": 10, "cutOn": "am"}, "gakgundari": {"name": "각성 군다리명왕", "baseStr": 1100, "ratio": 0.4, "main": "agi", "cut": 10, "cutOn": "am", "tr1": [2, 3, 7, 15, 30], "tr2": {"name": "쇄도", "dmg": [1, 2, 3, 5, 8], "dmgP": 12, "pWeap": "jingakgung"}, "trNames": ["신속", "쇄도", "우뢰", "낙인"]}, "daewi": {"name": "대위덕명왕", "baseStr": 1000, "baseSum": 1650, "ratio": 0.2, "main": "life", "cut": 10, "cutOn": "gp"}, "gakdaewi": {"name": "각성 대위덕명왕", "baseStr": 1100, "ratio": 0.4, "main": "life", "cut": 10, "cutOn": "gp", "tr1": [2, 3, 7, 10, 30], "tr2": {"name": "영속", "cut": [1, 2, 3, 4, 5]}, "tr4": {"name": "분천", "sp5": 5, "sp5P": 12, "pWeap": "jingakhon"}, "trNames": ["끈기", "영속", "돌풍", "분천"]}}}, "services": {"_meta": {"설명": "고용·합체·각성 비용(억). 서버 시세에 따라 다름", "상태": "user_provided", "확인일": "2026-11-26", "서버": "미지정(사용자 서버 시세 기준, 화면에서 수정 가능)", "가격 기준": "모든 가격은 그 단계까지의 전체 비용(누적). 부품으로 사는 것(재료·백웅·불도마뱀 등)은 부품 시세. 각성 비용은 해당 명왕 보유 상태에서의 각성 비용", "인연": "어주 개당 850만원(0.085억, 사용자 확정 2026-11-28). 승급비는 단계마다 따로(2단계 50억, 3단계 100억 추가)", "증장·광목": "군다리·대위덕 비용은 항삼세와 같은 값으로 임시 입력(사용자 결정 2026-11-28, 시세에서 수정)"}, "list": [{"id": "aira", "name": "아이라바타 고용", "price": 137}, {"id": "ivory", "name": "아이라바타 상아", "price": 36}, {"id": "bdMat", "name": "부동명왕 합체 재료", "price": 24}, {"id": "bdBaek", "name": "250레벨 백웅", "price": 21}, {"id": "hsHire", "name": "고용도철 (항삼세 고용)", "price": 79}, {"id": "hsAwk", "name": "도철 각성 비용", "price": 12}, {"id": "hsMat", "name": "항삼세 합체 재료", "price": 28.3}, {"id": "hsLizard", "name": "250레벨 불도마뱀", "price": 13.5}, {"id": "gakAwk", "name": "항삼세 → 각삼세 각성", "price": 76}, {"id": "gakses", "name": "각쎄스", "price": 2}, {"id": "bajiSucc", "name": "바지라오 계승", "price": 100}, {"id": "otherHire", "name": "타속성 명왕 고용", "price": 108}, {"id": "otherAwk", "name": "타속성 명왕 각성", "price": 70}, {"id": "jubak", "name": "일주박 고용", "price": 2.5}, {"id": "jubakWeapon", "name": "일주박 무기 흑방", "price": 24}, {"id": "kojuHire", "name": "코주술 고용", "price": 26.7}, {"id": "kojuWeapon", "name": "코주술 무기", "price": 16}, {"id": "maxExt", "name": "용병 만렙확장", "price": 15.4}, {"id": "jongri", "name": "종리권의 인형", "price": 29}, {"id": "suin", "name": "250레벨 어린수인", "price": 13.5}, {"id": "gunggiHire", "name": "고용 궁기 (금강야차 고용)", "price": 60}, {"id": "gunggiAwk", "name": "궁기 각성 비용", "price": 14}, {"id": "yachaMat", "name": "금강야차 합체 재료", "price": 30}, {"id": "yachaAwk", "name": "금강야차 → 각야차 각성", "price": 75}, {"id": "eoju", "name": "어주 (1개)", "price": 0.085}, {"id": "bond2", "name": "인연 2단계 승급비", "price": 50}, {"id": "bond3", "name": "인연 3단계 승급비", "price": 100}, {"id": "hondonHire", "name": "고용 혼돈 (군다리 고용)", "price": 79}, {"id": "hondonAwk", "name": "혼돈 각성 비용", "price": 12}, {"id": "gundariMat", "name": "군다리 합체 재료", "price": 28.3}, {"id": "samiho", "name": "250레벨 삼미호", "price": 13.5}, {"id": "gundariAwk", "name": "군다리 → 각군다리 각성", "price": 76}, {"id": "doolHire", "name": "고용 도올 (대위덕 고용)", "price": 79}, {"id": "doolAwk", "name": "도올 각성 비용", "price": 12}, {"id": "daewiMat", "name": "대위덕 합체 재료", "price": 28.3}, {"id": "kkulbeol", "name": "250레벨 꿀벌", "price": 13.5}, {"id": "daewiAwk", "name": "대위덕 → 각대위덕 각성", "price": 76}, {"id": "starOpen", "name": "성흔 1레벨", "price": 7}, {"id": "starHon", "name": "성흔 2레벨", "price": 10}]}, "toggles": {"_meta": {"설명": "온/오프 효과(고고학, 국적통일, 영혼강림, 상단연구, 나타 등)", "상태": "user_provided", "확인일": "2026-11-25", "서버": "미지정(사용자 서버 시세 기준, 화면에서 수정 가능)"}, "list": [{"key": "gogo", "name": "고고학", "desc": "올스탯 120 · 속성값 1", "e": {"str": 120, "agi": 120, "life": 120, "int": 120, "sp": 1}}, {"key": "nation", "name": "본캐 국적통일", "desc": "속성값 5 · 천왕과 항삼세 마을 속성값 증가", "e": {"sp": 5}}, {"key": "soul", "name": "영혼강림", "desc": "힘 50 (전투 입장 후, 가호와 같은 규칙)", "e": {}}, {"key": "research", "name": "상단 연구 (전체 용병)", "desc": "올스탯 150 · 천왕·명왕 마을 스탯 증가", "e": {"str": 150, "agi": 150, "life": 150, "int": 150}}, {"key": "nata", "name": "나타 1등급", "desc": "스탯 3% 증가 (천왕 마을 힘 기준)", "e": {}}]}, "levelStats": {"_meta": {"설명": "레벨스탯: [최대레벨, 레벨업당 포인트] 구간. 1레벨은 0", "상태": "user_provided", "확인일": "2026-11-25", "서버": "미지정(사용자 서버 시세 기준, 화면에서 수정 가능)"}, "steps": [[119, 4], [129, 5], [134, 6], [139, 7], [144, 8], [149, 9], [159, 10], [169, 11], [174, 12], [179, 13], [195, 14], [200, 15], [205, 16], [210, 17], [215, 18], [220, 19], [250, 20], [260, 21]]}, "gonggu": {"_meta": {"설명": "공구(공격력 구간) 효과", "상태": "user_provided", "확인일": "2026-11-25", "서버": "미지정(사용자 서버 시세 기준, 화면에서 수정 가능)"}, "list": [{"lv": 0, "dmg": 0, "total": 0}, {"lv": 20, "dmg": 2, "total": 15}, {"lv": 30, "dmg": 4, "total": 45}]}, "coeffs": {"_meta": {"설명": "스킬 계수와 곱셈 순서. 곱할 때마다 소수점 버림. 순서: 코어 → 특성(겁경 또는 화상·층화·스택) → 스킬뎀증 → 저항 → 속성값. 겁경=겁화 2레벨×경안 합계(인게임 실측으로 역산)", "상태": "검증 필요", "확인일": "2026-11-26", "서버": "공통"}, "gyeopGyeong": 1.4, "burn": 3, "layer": 2, "stack": 1.02}, "kings": {"_meta": {"설명": "천왕 종류: 주스탯, 기본 스탯, 스킬, 특성 트리. 특성 레벨 값은 %(cut은 저항 감소 수치). cost=1레벨당 포인트. pre=먼저 1레벨 이상 찍어야 하는 특성", "상태": "user_provided", "확인일": "2026-11-28", "서버": "공통", "검증": "각지국 기본 30812/화상 63100 실측 재현(겁화2·화상5·층화5 계수). 기본 특성은 16포(250렙) 기준 각지국 1055·각다문 5510(사용자 확정 2026-11-28). 경안·전심 대상 수 식, 다문 데미지 식은 검증 필요", "설명2": "core: 1타 코어 계수(공격력·레벨·주스탯), hits: 스킬 타수(표시용), res: magic 마법저항 / phys 타격저항, air: 공중 몬스터를 때림. 각증장·각광목 user_provided 2026-11-28"}, "points": {"설명": "1렙 1포, 20렙마다 1포(200렙까지 11포), 이후 10렙마다 1포(260렙 17포)"}, "list": [{"id": "jiguk", "name": "각성 지국천왕", "short": "각지국", "main": "str", "el": "화", "skill": "염화무극진", "base": {"str": 800, "agi": 150, "atk1": 250, "sp": 40}, "subBase": 0, "trees": [{"name": "염화무극진 데미지", "traits": [{"id": "gyeop", "name": "겁화", "cost": 1, "vals": [20, 40, 70, 100, 150], "desc": "염화무극진 데미지"}, {"id": "gyeong", "name": "경안", "cost": 2, "pre": "gyeop", "vals": [5, 10, 15, 20, 40], "per": "more", "desc": "범위 내 대상 1명당 데미지 (최대 10명)"}]}, {"name": "화상 데미지", "traits": [{"id": "hwasang", "name": "화상", "cost": 1, "vals": [20, 50, 100, 150, 200], "cut": [1, 3, 6, 10, 15], "desc": "화상 데미지 · 마법저항 감소"}, {"id": "cheung", "name": "층화", "cost": 2, "pre": "hwasang", "vals": [2, 5, 20, 50, 100], "desc": "화상 중첩당 데미지 · 5레벨이면 첫 타 2스택"}]}], "defTraits": {"gyeop": 1, "gyeong": 0, "hwasang": 5, "cheung": 5}, "core": {"atk": 20, "lv": 17, "main": 20}, "burnCore": {"atk": 10, "main": 9, "lv": 10}, "hits": 1, "res": "magic", "air": false, "weaponShort": "천왕검", "defGens": ["choi", "chiyome"], "mwPre": "도철", "gens": ["choi", "yeopo", "nobu", "bajira", "akbar", "regina", "boku", "chiyome"]}, {"id": "damun", "name": "각성 다문천왕", "short": "각다문", "main": "int", "el": "수", "skill": "청빙격류", "base": {"str": 850, "agi": 100, "atk1": 250, "sp": 40}, "subBase": 300, "trees": [{"name": "소환수 스탯", "traits": [{"id": "ganghwa", "name": "강화", "cost": 1, "vals": [20, 40, 70, 100, 150], "cut": [1, 3, 6, 10, 15], "desc": "소환수 스탯 · 청빙격류 피격 대상 마법저항 감소"}, {"id": "ansik", "name": "안식", "cost": 2, "pre": "ganghwa", "vals": [2, 3, 5, 30, 80], "taken": [1, 2, 3, 7, 10], "desc": "서호 소환 중 청빙격류 데미지 · 서리충격 대상 받는 피해"}]}, {"name": "청빙격류 데미지", "traits": [{"id": "jipjung", "name": "집중", "cost": 1, "vals": [20, 50, 70, 100, 150], "desc": "청빙격류 데미지"}, {"id": "jeonsim", "name": "전심", "cost": 2, "pre": "jipjung", "vals": [2, 3, 5, 10, 25], "per": "fewer", "desc": "범위 내 대상이 1명 적을수록 데미지 (1명일 때 최대 10배)"}]}], "defTraits": {"ganghwa": 5, "ansik": 5, "jipjung": 1, "jeonsim": 0}, "core": {"atk": 15, "lv": 17, "main": 28}, "hits": 4, "res": "magic", "air": false, "weaponShort": "천왕비", "defItems": {"magic": "wm5", "attr": "naksu"}, "defGens": ["chiyome"], "mwPre": "궁기", "gens": ["chiyome", "chosun", "mazo", "bajira", "akbar", "regina", "boku", "nobu", "yeopo"]}, {"id": "jeungjang", "name": "각성 증장천왕", "short": "각증장", "main": "agi", "el": "뇌", "skill": "천궁뇌격", "base": {"str": 950, "agi": 300, "atk1": 250, "sp": 40}, "subBase": 0, "core": {"atk": 15, "lv": 15, "main": 28}, "hits": 2, "res": "magic", "air": true, "weaponShort": "천왕궁", "defItems": {"magic": "thm5", "attr": "noegyeok"}, "defGens": ["hwamokran", "manseonya"], "mwPre": "혼돈", "trees": [{"name": "천궁뇌격 데미지", "traits": [{"id": "gamjeon", "name": "감전", "cost": 1, "vals": [20, 50, 70, 100, 150], "desc": "천궁뇌격 데미지"}, {"id": "jeonpok", "name": "전폭", "cost": 2, "pre": "gamjeon", "vals": [2, 3, 5, 15, 50], "noCalc": true, "desc": "전격 확률 · 중첩 폭발 (1타 기준이라 계산 제외)"}]}, {"name": "치명타", "traits": [{"id": "chunggyeok", "name": "충격파", "cost": 1, "vals": [4, 10, 20, 40, 70], "cut": [1, 3, 6, 10, 15], "desc": "3배 피해(치명타) 확률 · 공중 마법저항 감소"}, {"id": "wongyeok", "name": "원격", "cost": 2, "pre": "chunggyeok", "vals": [2, 3, 5, 20, 50], "desc": "치명타 피해 · 5레벨이면 공중 몬스터 데미지 2배"}]}], "defTraits": {"gamjeon": 1, "jeonpok": 0, "chunggyeok": 5, "wongyeok": 5}, "gens": ["jumong", "hwamokran", "manseonya", "bajira", "akbar", "regina", "nobu", "chiyome"]}, {"id": "gwangmok", "name": "각성 광목천왕", "short": "각광목", "main": "life", "el": "풍", "skill": "풍극진멸", "base": {"str": 1000, "agi": 50, "atk1": 250, "sp": 40}, "subBase": 500, "core": {"atk": 25, "lv": 17, "main": 47}, "hits": 3, "res": "phys", "air": false, "weaponShort": "천왕극", "defItems": {"magic": "wim5", "attr": "pungbaek"}, "defGens": ["honggildong"], "mwPre": "도올", "trees": [{"name": "풍극진멸 데미지", "traits": [{"id": "gwangpung", "name": "광풍", "cost": 1, "vals": [20, 40, 70, 100, 150], "desc": "풍극진멸 데미지"}, {"id": "yeonpa", "name": "연파", "cost": 2, "pre": "gwangpung", "vals": [2, 5, 10, 15, 30], "desc": "전투 시 생명력 증가 (최대 체력 비례 고정 피해는 미반영)"}]}, {"name": "타격저항 감소", "traits": [{"id": "chungdol", "name": "충돌", "cost": 1, "vals": [1, 3, 6, 10, 15], "cut": [1, 3, 6, 10, 15], "desc": "타격저항 감소"}, {"id": "sinbo", "name": "신보", "cost": 2, "pre": "chungdol", "vals": [2, 5, 10, 20, 40], "noCalc": true, "desc": "중첩 · 세 번째 스킬 (1타 기준이라 계산 제외)"}]}], "defTraits": {"gwangpung": 5, "yeonpa": 5, "chungdol": 1, "sinbo": 0}, "gens": ["boku", "maenghoek", "honggildong", "bajira", "akbar", "regina", "nobu"]}]}, "prices": {"_meta": {"상태": "user_provided", "서버": "", "확인일": "2026-11-27", "설명": "공식 배포 기본 시세. 계산기 '스펙업 요소 관리 > 시세 한눈에 > 공식 배포 시세 만들기'에서 만든 내용을 이 파일에 통째로 붙여넣는다. data/ 원본 가격과 다른 것만 들어 있다. key 형식은 data/README.md 참고."}, "prices": []}};
 'use strict';
 /* 게임 데이터는 data/ 의 JSON 파일에 있다. 빌드된 HTML에서는 build.py가 앞에 const __GERSANG_DATA__ 를 넣어 준다. */
 const DATA = (typeof __GERSANG_DATA__ !== 'undefined') ? __GERSANG_DATA__ : require('./load-data.js')();
@@ -420,7 +428,10 @@ function traitFactors(S) {
 const KINGED = ['set', 'bujeok', 'attr'];
 function itemOk(key, o, king) { if (!o) return false; if (o.king === 'all') return true; const k = o.king || (KINGED.includes(key) ? 'jiguk' : ''); return !k || k === (king || 'jiguk'); }
 function weaponOk(w, king) { return !w.king || w.king === (king || 'jiguk'); }
-function genOk(g, king) { return !g.kings || g.kings.includes(king || 'jiguk'); }
+/* 천왕마다 고를 수 있는 전설장수 목록(kings.json gens, 사용자 확정 2026-11-29). 목록이 없으면 장수의 kings 제한 */
+function genOk(g, king) { const K = KINGS.find(k => k.id === (king || 'jiguk')); if (K && Array.isArray(K.gens)) return K.gens.includes(g.id); return !g.kings || g.kings.includes(king || 'jiguk'); }
+/* 인연은 천왕과 같은 속성(자속성) 전설장수만 (사용자 확정 2026-11-29) */
+function bondOk(g, K) { return !!(g && g.el && g.el !== '토' && K && g.el === K.el); }
 /* 무료(거래불가) 보유 수량: S.free['분류:id'] = 수량. 천왕·명왕이 지금 입고 있는 개수를 자동으로 세어, 남은 수량이 있을 때만 0원으로 계산 */
 function freeQty(S, key, id) { const v = S.free && S.free[key + ':' + id]; return v === true ? 1 : (Number(v) || 0); }
 function usedCount(S, key, id) {
@@ -437,8 +448,8 @@ function gpCur(S, key, o) { return usedCount(S, key, o.id) <= freeQty(S, key, o.
    끼고 있는 세트의 값(총 비용 · 바꿀 때 되받는 값)에만 쓰고, 세트를 바꾸면 무시 */
 function myPriceOf(S, path, id) { const m = S.myPrice && S.myPrice[path]; return m && m.id === id && Number(m.p) >= 0 && m.p !== '' && m.p !== null ? Number(m.p) : null; }
 function slotCur(S, path, key, o) { const v = key === 'set' ? myPriceOf(S, path, o.id) : null; return v !== null ? v : gpCur(S, key, o); }
-const DATA_REV = 10;
-const APP_VERSION = (typeof __APP_VERSION__ !== 'undefined') ? __APP_VERSION__ : '1.5.0'; /* 기본 데이터(data/ JSON)가 바뀔 때마다 올림. 저장된 사용자 데이터는 새 기본값에 병합됨 */
+const DATA_REV = 11;
+const APP_VERSION = (typeof __APP_VERSION__ !== 'undefined') ? __APP_VERSION__ : '1.6.0'; /* 기본 데이터(data/ JSON)가 바뀔 때마다 올림. 저장된 사용자 데이터는 새 기본값에 병합됨 */
 function exportData() {
   return JSON.parse(JSON.stringify({
     rev: DATA_REV,
@@ -510,6 +521,7 @@ function cutOk(tag, K) {
   if (tag === 'gm') return !air && mag;
   if (tag === 'am') return air && mag;
   if (tag === 'gp') return !air && !mag;
+  if (tag === 'm') return mag; /* 마법저항 지상·공중 모두(치요메 현성) */
   return true;
 }
 function woptName(type, king) { return type === 'str' ? mainName(king) : WOPT_NAMES[type]; }
@@ -581,13 +593,14 @@ function bondSlots(S) { return (Number(S.eojuUsed) || 0) >= BOND.slot2Eoju ? 2 :
 function bondUsed(S) { return GENS.filter(g => genOk(g, S.king) && inBond(S.gen[g.id])).length; }
 /* 인연 단계 비용(억)과 어주 수: from 단계 → to 단계 */
 function bondEoju(from, to) { let n = 0; for (let b = from + 1; b <= to; b++) n += (BOND.stages[b] || {}).eoju || 0; return n; }
-/* 승급비(억) + 어주. S가 있으면 보유 어주(S.eojuHave)를 먼저 쓰고 모자란 만큼만 시세로 산다. S 없이 부르면 어주 전부 시세(내 세팅 총 비용용) */
-function bondCost(from, to, S, extra) { let c = 0; for (let b = from + 1; b <= to; b++) { const x = BOND.stages[b]; if (x) c += svc(x.fee); } return c + eojuBuy(S, bondEoju(from, to) + (extra || 0)); }
-function eojuHave(S) { return Math.max(0, Number(S && S.eojuHave) || 0); }
-/* 어주 n개를 쓸 때 사야 하는 비용(보유분 먼저 사용) */
-function eojuBuy(S, n) { return Math.max(0, n - (S ? eojuHave(S) : 0)) * svc('eoju'); }
-/* 후보 적용: 어주 n개 사용 → 계정 사용 어주 +n, 보유 어주 −n(0 미만 없음) */
-function eojuSpend(T, n) { T.eojuUsed = (Number(T.eojuUsed) || 0) + n; T.eojuHave = Math.max(0, eojuHave(T) - n); }
+/* 승급비(억) + 어주. 어주는 장수마다 따로(S.gen[id].eoju). S와 장수 id가 있으면 그 장수의 보유 어주를 먼저 쓰고 모자란 만큼만 시세로 산다.
+   S 없이 부르면 어주 전부 시세(내 세팅 총 비용용) */
+function bondCost(from, to, S, extra, gid) { let c = 0; for (let b = from + 1; b <= to; b++) { const x = BOND.stages[b]; if (x) c += svc(x.fee); } return c + eojuBuy(S, bondEoju(from, to) + (extra || 0), gid); }
+function eojuHave(S, gid) { const st = S && gid && S.gen && S.gen[gid]; return Math.max(0, Math.floor(Number(st && st.eoju) || 0)); }
+/* 어주 n개를 쓸 때 사야 하는 비용(그 장수 보유분 먼저 사용) */
+function eojuBuy(S, n, gid) { return Math.max(0, n - (S ? eojuHave(S, gid) : 0)) * svc('eoju'); }
+/* 후보 적용: 어주 n개 사용 → 계정 사용 어주 +n, 그 장수 보유 어주 −n(0 미만 없음) */
+function eojuSpend(T, n, gid) { T.eojuUsed = (Number(T.eojuUsed) || 0) + n; if (gid && T.gen[gid]) T.gen[gid].eoju = Math.max(0, eojuHave(T, gid) - n); }
 /* 전용장비 10강 7셋이 실제로 적용 중인지 (인연칸이면 3단계여야 함) */
 function genSeven(g, st) {
   const sh = genShape(g); if (sh.s7 < 0 || !st || !st.own) return false;
@@ -630,13 +643,8 @@ function partyInfo(S) {
 function genLegendParts(g, st, el) {
   const sh = genShape(g), wa = genWA(g, st), n3 = sh.s3.length, parts = [], off = elOff(g, el);
   let factor = 0, offSeven = false;
-  if (inBond(st)) {
-    /* 인연칸: 무기·방어구 반반 없이 세트 단계 하나(낮은 강화 기준). 2단계 = 5강 3셋까지, 3단계 = 10강 7셋까지 */
-    const b = bondLv(st), lv = n3 ? Math.min(wa.w, Math.min(wa.a, n3), b >= 3 ? n3 : 1) : 0;
-    if (genSeven(g, st)) { const full = g.legend[sh.s7].e || {}; if (off) { const base = n3 ? (g.legend[sh.s3[n3 - 1]].e || {}) : {}; parts.push(base, noElE(diffE(full, base))); offSeven = true; } else parts.push(full); factor = 1; }
-    else if (lv >= 1) { parts.push(g.legend[sh.s3[lv - 1]].e || {}); factor = 1; }
-    return { parts, factor, wa, offSeven, bond: true };
-  }
+  /* 인연칸(사용자 확정 2026-11-29): 2단계 = 기본 효과만(전용장비 효과 없음), 3단계 = 장수 칸에 있을 때와 같은 전용장비 효과 */
+  if (inBond(st) && bondLv(st) < 3) return { parts, factor, wa, offSeven, bond: true };
   if (!n3) { if (sh.s7 >= 0 && wa.a >= 1) { parts.push(off ? noElE(g.legend[sh.s7].e || {}) : (g.legend[sh.s7].e || {})); offSeven = off; factor += 1; } return { parts, factor, wa, offSeven }; }
   const E = j => g.legend[sh.s3[j - 1]].e || {};
   const setLv = Math.min(wa.w, Math.min(wa.a, n3));
@@ -645,23 +653,38 @@ function genLegendParts(g, st, el) {
   if (sh.s7 >= 0 && wa.a === n3 + 1 && wa.w === n3) { const d = diffE(g.legend[sh.s7].e, E(n3)); parts.push(off ? noElE(d) : d); offSeven = off; }
   return { parts, factor, wa, offSeven };
 }
-/* 장수 한 명이 천왕에게 주는 효과 총합(화면 요약용, compute와 같은 규칙) */
-function genTotalE(g, st, S, K) {
-  const t = {}, add = o => { Object.keys(o || {}).forEach(k => { t[k] = (t[k] || 0) + (Number(o[k]) || 0); }); };
-  if (!st || !st.own) return t;
+/* 장수 한 명이 천왕에게 주는 효과 목록. [0] = 기본 효과(저깍 포함), 나머지 = 계승·특성·전용장비. compute와 화면 요약이 같이 씀 */
+function genTl(S, key) { return Math.floor(clampN(S[key], 0, 10)); }
+function genEffects(g, st, S, K) {
+  const out = [];
+  if (!st || !st.own) return out;
   const lv260 = g.maxExt && Number(st.lv) === 260;
-  if (g.groundOnly && K.air) return t;
-  const b0 = g.traitCut ? Object.assign({}, g.e, { cut: g.cutTable[Math.floor(clampN(S[g.cutKey], 0, g.cutLv))] }) : g.levels ? g.levels[lv260 ? '260' : '250'] : g.e;
+  if (g.groundOnly && K.air) return out; /* 지상 몬스터에게만 효과(보쿠텐) */
+  const b0 = g.traitCut ? Object.assign({}, g.e, { cut: g.cutTable[Math.floor(clampN(S[g.cutKey], 0, g.cutLv || 10))] }) : g.levels ? g.levels[lv260 ? '260' : '250'] : g.e;
   const b1 = g.elDmg && elOff(g, K.el) ? noElE(b0) : b0;
-  add(b1 && b1.cut && !cutOk(g.cutOn || 'gm', K) ? Object.assign({}, b1, { cut: 0 }) : b1);
-  if (g.succ && st.succ) add(g.succ.e);
-  if (g.id === 'nobu') add({ atkX: g.atkBase + g.traitAtk * clampN(S.nobuTrait, 0, 10) + (lv260 ? g.lv260Atk : 0) });
-  if (g.id === 'regina') { const d = g.traitDmg[Math.floor(clampN(S.reginaTrait, 0, 10))]; add({ dmg: d + d * 0.6 * genLegendParts(g, st).factor }); }
-  else genLegendParts(g, st, K.el).parts.forEach(p => add(g.elDmg && elOff(g, K.el) ? noElE(p) : p));
-  if (g.traitCut && g.traitDmg && !elOff(g, K.el)) add({ dmg: g.traitDmg[Math.floor(clampN(S[g.traitKey], 0, 10))] });
+  /* 저항 감소는 장수마다 대상(지상·공중, 마법·타격)이 정해져 있음 */
+  out.push(b1 && b1.cut && !cutOk(g.cutOn || 'gm', K) ? Object.assign({}, b1, { cut: 0 }) : Object.assign({}, b1));
+  if (g.succ && st.succ) out.push(g.succ.e);
+  if (g.id === 'nobu') out.push({ atkX: g.atkBase + g.traitAtk * clampN(S.nobuTrait, 0, 10) + (lv260 ? g.lv260Atk : 0) });
+  if (g.id === 'regina') {
+    /* 지주: 지상 피해 표, 공중을 때리는 천왕(증장)은 공중 피해 표. 5강3셋 = 그 값의 60% 추가(무기 30% + 세트 30%) */
+    const d = (K.air && g.traitDmgAir ? g.traitDmgAir : g.traitDmg)[genTl(S, 'reginaTrait')];
+    out.push({ dmg: d + d * 0.6 * genLegendParts(g, st).factor });
+  } else genLegendParts(g, st, K.el).parts.forEach(p => out.push(g.elDmg && elOff(g, K.el) ? noElE(p) : p));
+  /* 3세대 전설(여포 화주·치요메 수주·만선야 뇌주·홍길동 풍주): 같은 속성 천왕 스킬뎀증 */
+  if (g.traitCut && g.traitDmg && !elOff(g, K.el)) out.push({ dmg: g.traitDmg[genTl(S, g.traitKey)] });
+  return out;
+}
+function genTotalE(g, st, S, K) {
+  const t = {};
+  genEffects(g, st, S, K).forEach(o => Object.keys(o || {}).forEach(k => { t[k] = (t[k] || 0) + (Number(o[k]) || 0); }));
   Object.keys(t).forEach(k => { if (!t[k]) delete t[k]; });
   return t;
 }
+/* 3세대 전설 특성 포인트(레벨 기준, 250렙 16 · 260렙 17)와 영입 전 배분: 스뎀 10 + 남은 포인트 저깍 / 저깍 10 + 남은 포인트 스뎀 중 딜이 높은 쪽 */
+function genPts(g, st) { return traitPoints(Number(st && st.lv) === 260 ? 260 : 250); }
+function genAlloc(g, pts, cutFirst) { const r = Math.max(0, Math.min(10, pts - 10)); return cutFirst ? { cut: 10, dmg: r } : { cut: r, dmg: 10 }; }
+function setAlloc(T, g, a) { T[g.cutKey] = a.cut; T[g.traitKey] = a.dmg; }
 /* 화면용: 무기·방어구 단계 이름과 그 단계 효과(무기 단독 / 세트 효과) */
 function genOptInfo(g) {
   const sh = genShape(g), n3 = sh.s3.length, E = j => g.legend[sh.s3[j]].e || {};
@@ -754,7 +777,7 @@ function lvBonusOf(lv) {
   }
   return t;
 }
-function newMw(type, lv) { return { tr: { t1: 5, t2: 5, t4: 0 }, type: type, ivory: false, lv: lv || 0, bonus: 0, lvBonus: 0, dist: 0, dAgi: 0, dLife: 0, dInt: 0, equip: 0, equipSp: 0, scroll: 0, eq: emptyEq() }; }
+function newMw(type, lv) { return { tr: { t1: 5, t2: 5, t3: 0, t4: 0 }, type: type, ivory: false, lv: lv || 0, bonus: 0, lvBonus: 0, dist: 0, dAgi: 0, dLife: 0, dInt: 0, equip: 0, equipSp: 0, scroll: 0, eq: emptyEq() }; }
 function emptyEq() { return { set: '', gi: '', star: '', acc: '', attr: '', tali: '', weap: '' }; }
 /* 별자리: 항삼세 계열은 지국용을, 부동명왕은 부동(토속성) 전용을 착용. 속성장비도 같은 규칙(only:'budong' 이 부동 전용) */
 function mwCanStar(type) { return type === 'hang' || type === 'gakhang' || type === 'budong'; }
@@ -763,17 +786,46 @@ function usableBy(type, key, o, king) {
   return itemOk(key, o, king);
 }
 /* 각다문은 항삼세/각삼세 자리(type hang/gakhang)에 금강야차/각성 금강야차를 씀 */
-function mwTypeOf(type, king) {
+/* 명왕 3번 자리(other·otherAw)는 짝명왕이 아닌 나머지 명왕 셋 중 하나(m.kind). 천왕에게 스탯 이전은 없고 각성 속성값 +5·저깍·특성 효과만 */
+const MW_KINDS = ['hang', 'yacha', 'gundari', 'daewi'];
+const MW_KIND_GAK = { hang: 'gakhang', yacha: 'gakyacha', gundari: 'gakgundari', daewi: 'gakdaewi' };
+function mwPairKind(king) { return { damun: 'yacha', jeungjang: 'gundari', gwangmok: 'daewi' }[king] || 'hang'; }
+function mwOtherKinds(king) { const p = mwPairKind(king); return MW_KINDS.filter(k => k !== p); }
+/* 예전 '타속성 명왕'(종류 없음)은 이 천왕에게 효과가 없는 종류로 봄(지국 야차, 나머지 항삼세) */
+function mwKindOf(m, king) { const L = mwOtherKinds(king); return m && L.includes(m.kind) ? m.kind : (king === 'jiguk' || !king ? 'yacha' : 'hang'); }
+function mwTypeOf(type, king, kind) {
+  if (type === 'other' || type === 'otherAw') {
+    const kd = mwOtherKinds(king).includes(kind) ? kind : mwKindOf(null, king);
+    const b = MW_TYPES[type === 'other' ? kd : MW_KIND_GAK[kd]];
+    return Object.assign({}, b, { baseStr: 0, baseSum: 0, ratio: 0, tr1: null, slot3: true, kind: kd, aw: type === 'otherAw', tr1Names: b.tr1 });
+  }
   const MAPK = { damun: ['yacha', 'gakyacha'], jeungjang: ['gundari', 'gakgundari'], gwangmok: ['daewi', 'gakdaewi'] }[king];
   if (MAPK && (type === 'hang' || type === 'gakhang')) return MW_TYPES[type === 'hang' ? MAPK[0] : MAPK[1]];
   return MW_TYPES[type];
+}
+/* 각성 명왕 특성 포인트(사용자 확정 2026-11-29): 1번 → 2번(1렙 2포), 3번 → 4번(1렙 2포), 각 5렙. 포인트 = 명왕 레벨(천왕과 같은 규칙).
+   앞 특성이 0이면 뒤 특성 효과 없음 */
+const MW_TR_COST = { t1: 1, t2: 2, t3: 1, t4: 2 };
+function mwTr(m) {
+  const tr = (m && m.tr) || {}, L = {};
+  let used = 0;
+  Object.keys(MW_TR_COST).forEach(k => { L[k] = Math.round(clampN(tr[k], 0, 5)); used += L[k] * MW_TR_COST[k]; });
+  const pts = traitPoints(m && m.lv ? m.lv : 250);
+  return { L, eff: { t1: L.t1, t2: L.t1 ? L.t2 : 0, t3: L.t3, t4: L.t3 ? L.t4 : 0 }, used, pts, left: pts - used, over: used > pts };
+}
+/* 3번 자리 각성 명왕 기본 특성: 천왕 딜에 영향 주는 특성만(군다리 쇄도 5, 대위덕 분천 5). 이전(1번)은 의미 없음 */
+function mwDefTr(kind, slot3) {
+  if (!slot3) return { t1: 5, t2: 5, t3: 0, t4: 0 };
+  if (kind === 'gundari') return { t1: 1, t2: 5, t3: 0, t4: 0 };
+  if (kind === 'daewi') return { t1: 0, t2: 0, t3: 1, t4: 5 };
+  return { t1: 5, t2: 0, t3: 0, t4: 0 };
 }
 function gearOk(x, type, king) { return x.types.includes(type) && (!x.king || x.king === (king || 'jiguk')); }
 const MW_SLOT_TYPES = [['', 'aira', 'budong'], ['', 'dochul', 'dochulAw', 'hang', 'gakhang'], ['', 'other', 'otherAw']];
 
 /* 명왕 한 명의 총 스탯과 이전 계산 */
 function mwCalc(m, tog, king) {
-  const t = mwTypeOf(m.type, king);
+  const t = mwTypeOf(m.type, king, m.kind);
   if (!t) return { t: null };
   const eq = m.eq || emptyEq();
   /* 이전되는 주스탯: 항삼세 힘, 금강야차 지력. 부동명왕은 네 스탯 합 */
@@ -820,7 +872,7 @@ const GONG = DATA.gonggu.list;
 /* ===== 기본 상태 ===== */
 function defaultState(king) {
   const gen = {};
-  GENS.forEach(g => { gen[g.id] = { own: false, w: 0, a: 0, bond: 1, slot: false }; if (g.succ) gen[g.id].succ = false; if (g.maxExt) gen[g.id].lv = g.defLv || 250; });
+  GENS.forEach(g => { gen[g.id] = { own: false, w: 0, a: 0, bond: 1, slot: false, eoju: 0 }; if (g.succ) gen[g.id].succ = false; if (g.maxExt) gen[g.id].lv = g.defLv || 250; });
   const K = KINGS.find(k => k.id === king) || KINGS[0];
   (K.defGens || ['choi', 'chiyome']).forEach(id => { if (gen[id]) gen[id].own = true; });
   const D = {
@@ -837,6 +889,10 @@ function defaultState(king) {
     chiyomeCut: 10,
     manseonTrait: 6,
     manseonCut: 10,
+    yeopoTrait: 10,
+    yeopoCut: 6,
+    hongTrait: 6,
+    hongCut: 10,
     tiers: [1, 5, 10, 20, 40],
     rankMode: 'per',
     wpn: 'gakcheon',
@@ -848,9 +904,8 @@ function defaultState(king) {
     bonusStr: 850, scroll: 0, dist: { str: null, agi: 0, life: 0, int: 0 },
     ex: { str: 0, agi: 0, sp: 0, atk: 0, dmg: 0, cut: 0 },
     cut: { jungnam: true, mode: 'koju', jubakWeapon: false, kojuWeapon: false, gakses: false, wol: true },
-    extraHit: true,
+    extraHit: false,
     eojuUsed: 0,
-    eojuHave: 0,
     myPrice: {},
     mw: [
       Object.assign(newMw('budong', 250), { bonus: 650, eq: Object.assign(emptyEq(), { set: 'pcr_bayeon', acc: 'bango' }) }),
@@ -907,9 +962,11 @@ function migrateState(S) {
   }
   ['distStr', 'distAgi', 'distLife', 'distInt', 'lvBonus'].forEach(k => { delete S[k]; });
   S.dist = Object.assign({}, D.dist, S.dist);
-  /* v17: '어주 충분히 보유' 체크 → 보유 어주 개수(전 장수 합). 체크해 둔 세팅은 넉넉한 개수로 옮김(기본값 채우기 전에) */
+  /* v17: '어주 충분히 보유' 체크 → 보유 어주 개수. v18: 보유 어주는 장수마다 따로 → 예전 합계는 아래에서 인연 장수에게 옮김 */
   if (S.eojuHave === undefined && S.eojuOwned) S.eojuHave = 99999;
   delete S.eojuOwned;
+  const oldHave = Math.max(0, Math.floor(Number(S.eojuHave) || 0)); delete S.eojuHave;
+  const hadExtra = S.extraHit;
   Object.keys(D).forEach(k => { if (S[k] === undefined) S[k] = JSON.parse(JSON.stringify(D[k])); });
   if (!Array.isArray(S.tiers) || S.tiers.length < 1) S.tiers = D.tiers;
   S.gen = S.gen || D.gen;
@@ -949,11 +1006,22 @@ function migrateState(S) {
   if (S.cut) delete S.cut.jiguk;
   GENS.forEach(g => { const st = S.gen[g.id]; if (!st) return; st.bond = bondLv(st); st.slot = !!st.slot && st.bond >= 2; });
   if (!(Number(S.eojuUsed) >= 0)) S.eojuUsed = 0;
-  S.eojuHave = Math.max(0, Math.floor(Number(S.eojuHave) || 0));
+  /* v18: 장수별 보유 어주. 예전 합계(전 장수)는 인연 단계가 가장 높은 자속성 장수(없으면 첫 자속성 보유 장수)에게 */
+  GENS.forEach(g => { const st = S.gen[g.id]; if (st) st.eoju = Math.max(0, Math.floor(Number(st.eoju) || 0)); });
+  if (oldHave && prevV < 18) {
+    const Kk = kingOf(S), cand = GENS.filter(g => S.gen[g.id] && S.gen[g.id].own && bondOk(g, Kk)).sort((a, b) => bondLv(S.gen[b.id]) - bondLv(S.gen[a.id]));
+    if (cand[0]) S.gen[cand[0].id].eoju = oldHave;
+  }
   if (!S.myPrice || typeof S.myPrice !== 'object' || Array.isArray(S.myPrice)) S.myPrice = {};
   { const inf = inferStarSlots(S), cur = S.starSlots || {}; S.starSlots = {}; STAR_KEYS.forEach(k => { const c = cur[k] || {}; S.starSlots[k] = { open: c.open === undefined ? inf[k].open : !!c.open, hon: c.hon === undefined ? inf[k].hon : !!c.hon }; }); }
-  if (S.extraHit === undefined) S.extraHit = true;
-  S.v = 17;
+  if (hadExtra === undefined) S.extraHit = false; /* v18: 추가타 예측은 기본 꺼짐(저장해 둔 켜짐·꺼짐은 그대로) */
+  /* v18: 명왕 특성 3번(t3) 추가 — 분천(4번)을 찍어 둔 세팅은 앞 특성(돌풍) 1렙. 3번 자리 명왕 종류(kind) */
+  (S.mw || []).forEach((m, i) => {
+    if (!m.tr || typeof m.tr !== 'object') m.tr = { t1: 5, t2: 5, t3: 0, t4: 0 };
+    if (m.tr.t3 === undefined) m.tr.t3 = Number(m.tr.t4) > 0 ? 1 : 0;
+    if (i === 2 && (m.type === 'other' || m.type === 'otherAw')) { m.kind = mwKindOf(m, S.king); if (m.type === 'otherAw' && !(Number(m.lv) > 0)) m.lv = 250; }
+  });
+  S.v = 18;
   return S;
 }
 function sanitizeState(S) {
@@ -961,6 +1029,7 @@ function sanitizeState(S) {
   CATS.forEach(c => { const o = S.items[c.key] && findOpt(c, S.items[c.key]); if (S.items[c.key] && (!o || !itemOk(c.key, o, S.king))) S.items[c.key] = ''; });
   if (S.wpn && !WEAPONS.some(w => w.id === S.wpn && weaponOk(w, S.king))) S.wpn = '';
   GENS.forEach(g => { const st0 = S.gen[g.id]; if (st0 && !st0.own) { st0.slot = false; st0.bond = 1; } });
+  { const Kb = kingOf(S); GENS.forEach(g => { const st0 = S.gen[g.id]; if (st0 && !bondOk(g, Kb)) { st0.slot = false; st0.bond = 1; } }); } /* 인연은 자속성 전설장수만 */
   GENS.forEach(g => { if (!genOk(g, S.king) && S.gen[g.id]) S.gen[g.id].own = false; if (g.excl && S.gen[g.id] && S.gen[g.id].own && S.gen[g.excl] && S.gen[g.excl].own) S.gen[g.id].own = false; });
   if (S.mob !== 'custom' && !kingMobs(S.king).some(m => m.id === S.mob)) S.mob = (kingMobs(S.king)[0] || MOBS[0]).id;
   S.spirits = S.spirits.map(id => (spiritOf(id) ? id : ''));
@@ -982,7 +1051,7 @@ function genCount(S) {
 function compute(S) {
   const K = kingOf(S), mk = K.main || 'str';
   /* 계산 안에서 'str'은 천왕 주스탯(각지국 힘, 각다문 지력). 각다문은 장비의 지력이 주스탯, 힘이 'int' 칸으로 들어감 */
-  const e = { str: 0, agi: 0, life: 0, int: 0, atk: 0, atkX: 0, sp: 0, dmg: 0, crit: 0, cut: 0 };
+  const e = { str: 0, agi: 0, life: 0, int: 0, atk: 0, atkX: 0, sp: 0, dmg: 0, crit: 0, cut: 0, enemyFlat: 0 };
   const add = (o, m) => {
     if (!o) return;
     const k = m === undefined ? 1 : m;
@@ -1012,23 +1081,18 @@ function compute(S) {
   if (S.weapon === 'jongri') { spWeapon = 3; e.atkX += 1000; }
   if (S.weapon === 'sain' || S.weapon === 'second') { const g = GONG.find(x => x.lv === S.gong); if (g) e.dmg += g.dmg; }
   /* 장수 */
+  const cutGrp = {}, genCut = [];
   GENS.forEach(g => {
     const st = S.gen[g.id];
     if (!st || !st.own || !genOk(g, K.id)) return;
-    const lv260 = g.maxExt && Number(st.lv) === 260;
-    if (g.groundOnly && K.air) return; /* 지상 몬스터에게만 효과(보쿠텐) */
-    { const b0 = g.traitCut ? Object.assign({}, g.e, { cut: g.cutTable[Math.floor(clampN(S[g.cutKey], 0, g.cutLv))] }) : g.levels ? g.levels[lv260 ? '260' : '250'] : g.e;
-      const b1 = g.elDmg && elOff(g, K.el) ? noElE(b0) : b0;
-      /* 저항 감소는 장수마다 대상(지상·공중, 마법·타격)이 정해져 있음 */
-      if (b1.cut && !cutOk(g.cutOn || 'gm', K)) add(Object.assign({}, b1, { cut: 0 })); else add(b1); }
-    if (g.succ && st.succ) add(g.succ.e);
-    if (g.id === 'nobu') e.atkX += g.atkBase + g.traitAtk * clampN(S.nobuTrait, 0, 10) + (lv260 ? g.lv260Atk : 0);
-    if (g.id === 'regina') {
-      const d = g.traitDmg[Math.floor(clampN(S.reginaTrait, 0, 10))];
-      e.dmg += d;
-      e.dmg += d * 0.6 * genLegendParts(g, st).factor;   /* 5강3셋 = 레지나 스킬뎀증 60% 추가: 무기 30% + 세트 30% */
-    } else genLegendParts(g, st, K.el).parts.forEach(p => add(g.elDmg && elOff(g, K.el) ? noElE(p) : p));
-    if (g.traitCut && g.traitDmg && !elOff(g, K.el)) e.dmg += g.traitDmg[Math.floor(clampN(S[g.traitKey], 0, 10))]; /* 치요메 수주 · 만선야 뇌주: 같은 속성 천왕 스킬뎀증 */
+    genEffects(g, st, S, K).forEach((o, oi) => {
+      /* 저깍: 같은 cutMax(여포·치요메)끼리는 큰 값 하나만 */
+      if (oi === 0 && o.cut) {
+        if (g.cutMax) { const gm = cutGrp[g.cutMax]; if (!gm || o.cut > gm.v) cutGrp[g.cutMax] = { v: o.cut, name: g.name }; }
+        else genCut.push({ name: g.name, v: o.cut });
+        add(Object.assign({}, o, { cut: 0 }));
+      } else add(o);
+    });
   });
   /* 직접 보정 */
   e.str += S.ex.str; e.agi += S.ex.agi; e.sp += S.ex.sp; e.atk += S.ex.atk; e.dmg += S.ex.dmg;
@@ -1048,14 +1112,20 @@ function compute(S) {
   let str = townStr + nataStr + wpnStr + traitStr + blessStr + soulStr;
   let agi = S.baseAgi + dA + e.agi + (Number(S.scrollAgi) || 0);
   let spv = S.baseSp + e.sp;
-  let cut = e.cut + (Number(S.ex.cut) || 0);
+  /* 저항 감소: 출처별 목록(cutSrc)을 같이 만들어 저항 감소 단계에 보여 줌 */
+  let cut = 0;
+  const cutSrc = [], addCut = (name, v) => { v = Number(v) || 0; if (!v) return; cut += v; cutSrc.push({ name, v }); };
+  genCut.forEach(x => addCut(x.name, x.v));
+  Object.keys(cutGrp).forEach(k => addCut(cutGrp[k].name, cutGrp[k].v));
+  addCut('기타 장비', e.cut);
+  addCut('직접 보정', Number(S.ex.cut) || 0);
   const c = S.cut;
-  if (c.jungnam && S.weapon === 'second') cut += 10; /* 중남은 2차 무기를 써야 저깍 10 (사인검·종리권이면 빠짐) */
+  if (c.jungnam && S.weapon === 'second') addCut('본캐 2차 무기', 10); /* 중남은 2차 무기를 써야 저깍 10 (사인검·종리권이면 빠짐) */
   /* 천왕 특성 저항 감소(화상·강화·충격파·충돌): 특성 레벨대로 자동 적용 */
-  cut += TF.cut;
-  if (c.mode === 'koju') cut += c.kojuWeapon ? 66 : 61;
-  else if (c.mode === 'jubak') cut += c.jubakWeapon ? 61 : 51;
-  if (c.gakses && !S.gen.chiyome.own && cutOk('gm', K)) cut += 10;
+  addCut('천왕 특성 ' + (TF.cutName || ''), TF.cut);
+  if (c.mode === 'koju') addCut('코주술' + (c.kojuWeapon ? ' + 무기' : ''), c.kojuWeapon ? 66 : 61);
+  else if (c.mode === 'jubak') addCut('일주박' + (c.jubakWeapon ? ' + 흑방' : ''), c.jubakWeapon ? 61 : 51);
+  if (c.gakses && !S.gen.chiyome.own && cutOk('gm', K)) addCut('각쎄스', 10);
 
   /* 명왕 */
   const seen = {};
@@ -1065,17 +1135,17 @@ function compute(S) {
     const k = mwCalc(m, S.tog, K.id);
     if (!k.t || seen[m.type]) return;
     seen[m.type] = true;
-    if (m.type === 'budong') cut += 20;
-    if (m.type === 'aira' && m.ivory && cutOk('ground', K)) cut += 15;
-    cut += k.cutAdd;
+    if (m.type === 'budong') addCut('부동명왕', 20);
+    if (m.type === 'aira' && m.ivory && cutOk('ground', K)) addCut('아이라바타 상아', 15);
+    addCut(k.t.name + ' 무기', k.cutAdd);
     /* 군다리·대위덕 자체 저항 감소(공중 마법 / 지상 타격) */
-    if (k.t.cut && cutOk(k.t.cutOn, K)) cut += k.t.cut;
+    if (k.t.cut && cutOk(k.t.cutOn, K)) addCut(k.t.name, k.t.cut);
     /* 각성 명왕 특성 중 천왕 딜에 영향: 쇄도(아군 피해), 영속(타격저항), 분천(적 속성값) */
-    const tr = m.tr || {}, t2 = k.t.tr2, t4 = k.t.tr4, eqw = (m.eq || {}).weap;
-    const l2 = Math.round(clampN(tr.t2, 0, 5)), l4 = Math.round(clampN(tr.t4, 0, 5));
+    const t2 = k.t.tr2, t4 = k.t.tr4, eqw = (m.eq || {}).weap, TRI = mwTr(m);
+    const l2 = TRI.eff.t2, l4 = TRI.eff.t4;
     if (t2 && l2) {
       if (t2.dmg) { const v = l2 === 5 && eqw === t2.pWeap ? t2.dmgP : t2.dmg[l2 - 1]; e.dmg += v; mwEff.push({ name: t2.name, lv: l2, text: '피해 +' + v + '%' + (v === t2.dmgP ? ' (권능)' : '') }); }
-      if (t2.cut && cutOk('gp', K)) { cut += t2.cut[l2 - 1]; mwEff.push({ name: t2.name, lv: l2, text: '타격저항 감소 ' + t2.cut[l2 - 1] }); }
+      if (t2.cut && cutOk('gp', K)) { addCut(t2.name, t2.cut[l2 - 1]); mwEff.push({ name: t2.name, lv: l2, text: '타격저항 감소 ' + t2.cut[l2 - 1] }); }
     }
     if (t4 && l4 === 5) { const v = eqw === t4.pWeap ? t4.sp5P : t4.sp5; enemyFlat += v; mwEff.push({ name: t4.name, lv: l4, text: '적 속성값 −' + v + (v === t4.sp5P ? ' (권능)' : '') }); }
     const xs = k.ratio ? Math.floor(k.total * k.ratio) : 0;
@@ -1087,6 +1157,7 @@ function compute(S) {
     enemyFlat += k.enemyFlat;
     if (m.type === 'otherAw' || m.type === 'gakhang') mwSp += 5;
   });
+  enemyFlat += e.enemyFlat; /* 악바르: 적 속성값 −3 */
   str += transferStr;
   const spTown = spv - spBless - spMagic;
   spv += mwSp + transferSp + spWeapon;
@@ -1133,7 +1204,7 @@ function compute(S) {
   const sd = sd0;
   return {
     xhit: XH, mwEff, critAgi, critX, traitStr, TFx: TF,
-    king: K.id, trait: TF.ti, traitCut: TF.cut, tf: TF.tf, subStr,
+    king: K.id, trait: TF.ti, traitCut: TF.cut, cutSrc, tf: TF.tf, subStr,
     townStr, nataStr, wpnStr, soulStr, blessStr, str, agi, spv, atk, cut, remain, resEff, resMult, spPct, spMult,
     critPct, critMult, dmgPct: e.dmg, dmgMult, coreBase, coreBurn,
     base: sd.base, burn: sd.burn, baseX: sd.base * critMult * XH.factor, burnX: sd.burn * critMult * XH.factor,
@@ -1397,8 +1468,12 @@ function genCandidates(S, track) {
   }
   /* 명왕 3: 타속성 명왕 (각성 시 속성값 +5) */
   const m2 = S.mw[2];
-  if (m2.type === '') out.push({ group: '명왕', label: '타속성 명왕 고용 + 각성 (속성값 +5)', from: '미보유', cost: svc('otherHire') + svc('otherAwk'), apply: T => { T.mw[2] = newMw('otherAw', 250); } });
-  else if (m2.type === 'other') out.push({ group: '명왕', label: '타속성 명왕 각성 (속성값 +5)', from: '타속성 명왕', cost: svc('otherAwk'), apply: T => { T.mw[2].type = 'otherAw'; } });
+  /* 명왕 3: 짝명왕이 아닌 나머지 명왕 셋 중 하나. 각성하면 속성값 +5, 각성 특성(쇄도·분천 등)도 천왕에게 들어감 */
+  const effTxt = kd => kd === 'gundari' ? '속성값 +5 · 쇄도 5렙' : kd === 'daewi' ? '속성값 +5 · 분천 5렙' : '속성값 +5';
+  if (m2.type === '') mwOtherKinds(KG.id).forEach(kd => {
+    out.push({ group: '명왕', label: '명왕 3 · ' + MW_TYPES[MW_KIND_GAK[kd]].name + ' 고용 + 각성 (' + effTxt(kd) + ')', from: '미보유', cost: svc('otherHire') + svc('otherAwk'), apply: T => { T.mw[2] = Object.assign(newMw('otherAw', 250), { kind: kd, tr: mwDefTr(kd, true) }); } });
+  });
+  else if (m2.type === 'other') { const kd = mwKindOf(m2, KG.id); out.push({ group: '명왕', label: '명왕 3 · ' + MW_TYPES[kd].name + ' 각성 (' + effTxt(kd) + ')', from: MW_TYPES[kd].name, cost: svc('otherAwk'), apply: T => { T.mw[2].type = 'otherAw'; T.mw[2].kind = kd; T.mw[2].lv = 250; T.mw[2].tr = mwDefTr(kd, true); } }); }
   /* 저항 감소: 일주박(51) → 흑방(+10) / 코주술(61) → 코주술 무기(+5). 일주박·흑방은 되팔아 코주술로 갈아탈 수 있음 */
   const cm = S.cut.mode;
   const refundJ = svc('jubak') + (S.cut.jubakWeapon ? svc('jubakWeapon') : 0);
@@ -1435,11 +1510,18 @@ function genCandidates(S, track) {
     if (!st.own) {
       if (n >= MAX_GEN || ex) return;
       let hire = T => { T.gen[g.id].own = true; if (g.maxExt) T.gen[g.id].lv = 250; };
+      /* 3세대 전설: 영입 전에는 스뎀 10렙 / 저깍 10렙 중 딜이 높은 배분으로 계산 */
+      let allocTxt = '';
+      if (g.traitCut && g.traitDmg) {
+        const al = bestAlloc(S, g, track || 'base'), h1 = hire;
+        allocTxt = ' (' + (al.cutFirst ? g.traitNames[0] : g.traitNames[1]) + ' 10렙)';
+        hire = T => { h1(T); setAlloc(T, g, al.a); };
+      }
       /* 치요메는 각쎄스를 재료로 영입: 각쎄스 보유 시 그 값을 빼고, 영입하면 각쎄스는 빠진다 */
       const mat = g.id === 'chiyome' && S.cut.gakses ? svc('gakses') : 0;
       const hire0 = hire;
       if (g.id === 'chiyome') hire = T => { hire0(T); T.cut.gakses = false; };
-      out.push({ group: '장수', label: g.name + ' 영입', from: mat ? '각쎄스 보유' : '미보유', cost: g.price - mat, apply: hire });
+      out.push({ group: '장수', label: g.name + ' 영입' + allocTxt, from: mat ? '각쎄스 보유' : '미보유', cost: g.price - mat, apply: hire });
       const sh0 = genShape(g);
       if (sh0.s3.length) {
         out.push({ group: '장수', label: g.name + ' 영입 + 전용무기 ' + sh0.wNames[0], from: '미보유', cost: g.price - mat + g.wTot[0], apply: T => { hire(T); T.gen[g.id].w = 1; T.gen[g.id].a = 0; } });
@@ -1461,7 +1543,7 @@ function genCandidates(S, track) {
       if (n3 && L <= n3 && wa.w < L && wa.a < L) out.push({ group: '장수', label: g.name + ' 전용장비 ' + sh.wNames[L - 1] + ' 3셋 (무기 + 방어구)', from: fromTxt, cost: wc(L) - wc(wa.w) + ac(L) - ac(wa.a), apply: to(L, L) });
       if (n3 && sh.s7 >= 0 && wa.w < n3 && wa.a <= n3) out.push({ group: '장수', label: g.name + ' 전용장비 10강 7셋 (무기 + 방어구)', from: fromTxt, cost: wc(n3) - wc(wa.w) + ac(n3 + 1) - ac(wa.a), apply: to(n3, n3 + 1) });
       if (g.maxExt && Number(st.lv) !== 260) {
-        out.push({ group: '장수', label: g.name + ' 만렙확장 (250 → 260렙)', from: '250렙', cost: svc('maxExt'), apply: T => { T.gen[g.id].lv = 260; if (g.id === 'regina') T.reginaTrait = Math.min(10, (Number(T.reginaTrait) || 0) + 1); if (g.id === 'chiyome' && (Number(T.chiyomeCut) || 0) + (Number(T.chiyomeTrait) || 0) < 17) T.chiyomeTrait = Math.min(10, (Number(T.chiyomeTrait) || 0) + 1); } });
+        out.push({ group: '장수', label: g.name + ' 만렙확장 (250 → 260렙)', from: '250렙', cost: svc('maxExt'), apply: T => { T.gen[g.id].lv = 260; if (g.id === 'regina') T.reginaTrait = Math.min(10, (Number(T.reginaTrait) || 0) + 1); if (g.traitCut && g.traitDmg && genTl(T, g.cutKey) + genTl(T, g.traitKey) < 17) { if (genTl(T, g.traitKey) < 10) T[g.traitKey] = genTl(T, g.traitKey) + 1; else T[g.cutKey] = Math.min(10, genTl(T, g.cutKey) + 1); } } });
       }
     }
     if (st.own && g.succ && !st.succ) out.push({ group: '장수', label: g.name + ' ' + g.succ.name + ' (스킬뎀증 +' + g.succ.e.dmg + '%)', from: '미적용', cost: svc('bajiSucc'), apply: T => { T.gen[g.id].succ = true; } });
@@ -1490,7 +1572,8 @@ function bondCandidates(S, track) {
       const sy = T.gen[y.id];
       if (!sy || sy.own || !genOk(y, KG.id)) return;
       if (GENS.some(x => (x.excl === y.id || y.excl === x.id) && T.gen[x.id] && T.gen[x.id].own)) return;
-      tryOne(y.name + ' 영입', y.price, X => { X.gen[y.id].own = true; if (y.maxExt) X.gen[y.id].lv = 250; if (y.id === 'chiyome') X.cut.gakses = false; });
+      const al = y.traitCut && y.traitDmg ? bestAlloc(T, y, track).a : null;
+      tryOne(y.name + ' 영입', y.price, X => { X.gen[y.id].own = true; if (y.maxExt) X.gen[y.id].lv = 250; if (y.id === 'chiyome') X.cut.gakses = false; if (al) setAlloc(X, y, al); });
     });
     return best;
   }
@@ -1500,17 +1583,17 @@ function bondCandidates(S, track) {
   GENS.forEach(g => {
     let fill;
     const st = S.gen[g.id];
-    if (!st || !st.own || !genOk(g, KG.id)) return;
+    if (!st || !st.own || !genOk(g, KG.id) || !bondOk(g, KG)) return;
     const b0 = bondLv(st), on = inBond(st);
-    /* 3단계가 의미 있는 경우만(전용장비가 10강 3셋 이상이거나 7셋 완성 가능) */
+    /* 3단계 = 10강 7셋 추가타가 천왕 스탯 기준으로 바뀌는 것. 10강 7셋을 낀 장수만 (사용자 확정 2026-11-29) */
     const sh = genShape(g), wa = genWA(g, st), n3 = sh.s3.length;
-    const need3 = (n3 && Math.min(wa.w, wa.a, n3) >= 2) || (sh.s7 >= 0 && (n3 ? wa.w === n3 && wa.a === n3 + 1 : wa.a >= 1));
+    const need3 = sh.s7 >= 0 && (n3 ? wa.w === n3 && wa.a === n3 + 1 : wa.a >= 1);
     [2, 3].forEach(b => {
       if (b < b0 || (on && b === b0)) return;
       if (b === 3 && b0 < 3 && !need3) return;
-      const eo = bondEoju(b0, b), up = bondCost(b0, b, S);
+      const eo = bondEoju(b0, b), up = bondCost(b0, b, S, 0, g.id);
       const lab = b > b0 ? '인연 ' + b + '단계' : '';
-      if (on) { out.push({ group: '장수 인연', label: g.name + ' ' + lab, from: '인연 ' + b0 + '단계', cost: up, apply: T => { T.gen[g.id].bond = b; eojuSpend(T, eo); } });
+      if (on) { out.push({ group: '장수 인연', label: g.name + ' ' + lab, from: '인연 ' + b0 + '단계', cost: up, apply: T => { T.gen[g.id].bond = b; eojuSpend(T, eo, g.id); } });
         return; }
       /* 인연칸 등록: 칸이 없으면 2칸째 열기(어주 35,000개까지 모자란 만큼) */
       const used1 = used0 + eo;
@@ -1519,8 +1602,8 @@ function bondCandidates(S, track) {
         if (bondSlots(S) >= BOND.slots || used1 >= BOND.slot2Eoju) { if (bondUsed(S) >= BOND.slots) return; }
         else { open = BOND.slot2Eoju - used1; openTxt = ' + 인연칸 2칸째 열기(어주 ' + open.toLocaleString() + '개)'; }
       }
-      const cost = bondCost(b0, b, S, open);
-      const reg = T => { T.gen[g.id].bond = b; T.gen[g.id].slot = true; eojuSpend(T, eo + open); };
+      const cost = bondCost(b0, b, S, open, g.id);
+      const reg = T => { T.gen[g.id].bond = b; T.gen[g.id].slot = true; eojuSpend(T, eo + open, g.id); };
       const from = (b0 >= 2 ? '인연 ' + b0 + '단계' : '인연 없음') + ' · 장수 칸 사용 중';
       const name = g.name + ' 인연칸 등록' + (lab ? ' (' + lab + ')' : '') + openTxt;
       out.push({ group: '장수 인연', label: name, from, cost, apply: reg });
@@ -1530,7 +1613,7 @@ function bondCandidates(S, track) {
       if (fill && !seenFill[fk]) seenFill[fk] = 1, out.push({ group: '장수 인연', label: name + ' + 빈 장수 칸에 ' + fill.label, from, cost: cost + fill.cost, apply: T => { reg(T); fill.f(T); } });
     });
     /* 10강 7셋이 아직 없는 장수: 전용장비를 7셋까지 올리고 인연 3단계로 등록(이미 2단계 인연칸이면 3단계 승급)하는 묶음. 둘이 함께여야 인연 효과가 나므로 따로는 안 보임 */
-    if (b0 < 3 && sh.s7 >= 0 && !genSeven(g, st) && (g.el || '') && g.el !== '토') {
+    if (b0 < 3 && sh.s7 >= 0 && !need3) {
       const wc = k => (k ? g.wTot[k - 1] : 0), ac = k => (k ? g.aTot[k - 1] : 0);
       const w7 = n3, a7 = n3 ? n3 + 1 : 1;
       const legCost = (n3 ? wc(w7) - wc(wa.w) : 0) + ac(a7) - ac(wa.a);
@@ -1540,17 +1623,26 @@ function bondCandidates(S, track) {
         if (bondSlots(S) >= BOND.slots || used1 >= BOND.slot2Eoju) ok = bondUsed(S) < BOND.slots; else open = BOND.slot2Eoju - used1;
       }
       const lab = on ? ' 10강 7셋 + 인연 3단계' : ' 10강 7셋 + 인연 3단계 등록';
-      if (ok && legCost > 0) out.push({ group: '장수 인연', label: g.name + lab + (open ? ' + 인연칸 2칸째 열기(어주 ' + open.toLocaleString() + '개)' : ''), from: on ? '인연 ' + b0 + '단계' : '인연 없음 · 장수 칸 사용 중', cost: legCost + bondCost(b0, 3, S, open),
-        apply: T => { T.gen[g.id].w = w7; T.gen[g.id].a = a7; T.gen[g.id].bond = 3; T.gen[g.id].slot = true; eojuSpend(T, eo + open); } });
+      if (ok && legCost > 0) out.push({ group: '장수 인연', label: g.name + lab + (open ? ' + 인연칸 2칸째 열기(어주 ' + open.toLocaleString() + '개)' : ''), from: on ? '인연 ' + b0 + '단계' : '인연 없음 · 장수 칸 사용 중', cost: legCost + bondCost(b0, 3, S, open, g.id),
+        apply: T => { T.gen[g.id].w = w7; T.gen[g.id].a = a7; T.gen[g.id].bond = 3; T.gen[g.id].slot = true; eojuSpend(T, eo + open, g.id); } });
     }
   });
   return out;
 }
 
+/* 3세대 전설 영입 시 배분: 스뎀 10 + 나머지 저깍 / 저깍 10 + 나머지 스뎀 중 딜이 더 오르는 쪽 */
+function bestAlloc(S, g, track) {
+  const pts = traitPoints(250), A = genAlloc(g, pts, false), B = genAlloc(g, pts, true);
+  const T = clone(S); T.gen[g.id].own = true; if (g.maxExt) T.gen[g.id].lv = 250;
+  if (g.id === 'chiyome') T.cut.gakses = false;
+  setAlloc(T, g, A); const va = tv(T, track);
+  setAlloc(T, g, B); const vb = tv(T, track);
+  return vb > va * (1 + 1e-9) ? { a: B, cutFirst: true } : { a: A, cutFirst: false };
+}
 /* 같은 자리를 두고 고르는 후보끼리 묶는 키(가호 단계끼리, 한 장수의 전용장비 단계끼리 등). 다른 자리는 같이 가질 수 있어 비교하지 않음 */
 function candSlot(c) {
   const g = c.group, l = c.label;
-  if (g === '명왕') return /^(아이라바타|부동명왕)/.test(l) ? 'mw0' : /^타속성/.test(l) ? 'mw2' : 'mw1';
+  if (g === '명왕') return /^(아이라바타|부동명왕)/.test(l) ? 'mw0' : /^(타속성|명왕 3)/.test(l) ? 'mw2' : 'mw1';
   if (g === '저항 감소') return /^각쎄스/.test(l) ? 'gakses' : 'cutmode';
   if (g === '본캐 무기' || g === '무기공명') return 'weapon';
   if (g === '장수' || g === '장수 인연') {
@@ -1775,6 +1867,10 @@ function explainGoal(front, goalPct, budget) {
 
 </script>
 <script>
+/* 맨 위로 버튼: 화면을 꽤 내렸을 때만 보임 */
+(function () { var b = document.getElementById('totop'); if (!b) return; var f = function () { b.hidden = (window.scrollY || 0) < 600; }; window.addEventListener('scroll', f, { passive: true }); b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); }); f(); })();
+</script>
+<script>
 (function () {
   var KEY = 'geosang-calc-v3';
   var DKEY = 'geosang-items-v1';
@@ -1859,9 +1955,9 @@ function explainGoal(front, goalPct, budget) {
   /* 입력 범위: [최소, 최대]. 벗어나면 빨간 테두리 + 안내, 계산은 범위 안 값으로 */
   function rangeOf(path) {
     if (path === 'lv' || /^mw\.\d\.lv$/.test(path)) return [1, 260];
-    if (/^(reginaTrait|nobuTrait|chiyomeTrait|chiyomeCut|manseonTrait|manseonCut)$/.test(path)) return [0, 10];
+    if (/^(reginaTrait|nobuTrait|chiyomeTrait|chiyomeCut|manseonTrait|manseonCut|yeopoTrait|yeopoCut|hongTrait|hongCut)$/.test(path)) return [0, 10];
     if (path === 'targets') return [1, 99];
-    if (path === 'eojuUsed' || path === 'eojuHave') return [0, 9999999];
+    if (path === 'eojuUsed' || /^gen\.\w+\.eoju$/.test(path)) return [0, 9999999];
     if (/^mw\.\d\.tr\.t\d$/.test(path)) return [0, 5];
     if (path === 'wopt.val') return S.wopt.type === 'str' ? [1, 500] : [1, 5];
     if (path === 'scroll' || path === 'scrollAgi') return [0, 300];
@@ -1945,8 +2041,10 @@ function explainGoal(front, goalPct, budget) {
   function myPriceInp(path) {
     var id0 = get(path), o = id0 && findOpt(catOf('set'), id0);
     if (!o) return '';
-    var v = myPriceOf(S, path, id0);
-    return '<label class="f"><span>세트 내 가격</span><input id="' + id('myp.' + path) + '" type="number" inputmode="decimal" step="any" min="0" data-myp="' + path + '" placeholder="시세 ' + fmt(gpCur(S, 'set', o), 2).replace(/\.?0+$/, '') + '억" value="' + (v === null ? '' : v) + '"></label>';
+    var v = myPriceOf(S, path, id0), m0 = S.myPrice && S.myPrice[path], on = !!(m0 && m0.id === id0 && (m0.on || v !== null));
+    /* '세트 안에 거래불가 장비가 있어요'를 체크하면 그 세트를 내 가격으로 받음(되팔 수 없는 이벤트 부위). 끄면 시세 */
+    return '<label class="ck" style="min-height:40px"><input type="checkbox" id="' + id('mypon.' + path) + '" data-mypon="' + path + '"' + (on ? ' checked' : '') + '><span class="grow">세트 안에 거래불가 장비가 있어요</span></label>' +
+      (on ? '<label class="f"><span>세트 내 가격</span><input id="' + id('myp.' + path) + '" type="number" inputmode="decimal" step="any" min="0" data-myp="' + path + '" placeholder="시세 ' + fmt(gpCur(S, 'set', o), 2).replace(/\.?0+$/, '') + '억" value="' + (v === null ? '' : v) + '"></label>' : '');
   }
   /* 무기 옵션 시세가 없을 때 옆에 입력칸(입력값은 시세 표에도 저장) */
   function woptPriceInp() {
@@ -1977,7 +2075,7 @@ function explainGoal(front, goalPct, budget) {
   }
   function slot0Sel(idp, label) {
     var m = S.mw[0], v = m.type === 'aira' ? (m.ivory ? 'airaIvory' : 'aira') : m.type;
-    var opts = [['', '사용 안 함'], ['aira', '아이라바타 (상아 없음)'], ['airaIvory', '아이라바타 + 상아 · 저항 감소 15'], ['budong', '부동명왕 · 저항 감소 20']];
+    var opts = [['', '사용 안 함'], ['aira', '아이라바타 (상아 없음)'], ['airaIvory', '아이라바타 + 상아'], ['budong', '부동명왕']];
     return '<label class="f"><span>' + label + '</span><select id="' + idp + '" data-slot0="1">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === v ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>';
   }
   function setSlot0(v) {
@@ -1996,6 +2094,10 @@ function explainGoal(front, goalPct, budget) {
       return chk('gen.' + g.id + '.own', lab, v, !!(ex && !S.gen[g.id].own)).replace('id="f_gen_' + g.id + '_own"', 'id="f_cut_' + g.id + '_own"');
     }).join('');
   }
+  /* 저항 감소 출처별 내역 */
+  function cutSrcText(r) {
+    return r.cutSrc.length ? '내역: ' + r.cutSrc.map(function (x) { return esc(x.name) + ' ' + x.v; }).join(' · ') + ' = <b>' + r.cut + '</b>' : '저항 감소 없음';
+  }
   function stepCut() {
     var r = compute(S), mode = S.cut.mode;
     var inner = '<div>' +
@@ -2008,7 +2110,8 @@ function explainGoal(front, goalPct, budget) {
       sel('cut.mode', '일주박 / 코주술', [{ v: 'none', t: '없음' }, { v: 'jubak', t: '일주박 · 저항 감소 51' }, { v: 'koju', t: '코주술 · 저항 감소 61' }]) + '</div>' +
       (mode === 'jubak' ? chk('cut.jubakWeapon', '일주박 무기 흑방 착용', '+10 (총 61)') : '') +
       (mode === 'koju' ? chk('cut.kojuWeapon', '코주술 무기 착용', '+5 (총 66)') : '') +
-      help('cut', '장수·명왕 칸과 연동됩니다. 일주박과 코주술은 하나만 쓸 수 있고, 아이라바타는 상아를 착용했을 때만 15입니다. ' + KK().short + '은(는) ' + (KK().air ? '공중' : '지상') + ' 몬스터의 ' + resName() + '을 깎는 효과만 계산합니다(부동·일주박·코주술·중남은 모두 적용).');
+      '<div class="note" data-live="cutsrc">' + cutSrcText(r) + '</div>' +
+      help('cut', '장수·명왕 칸과 연동됩니다. 여기서 3세대 전설장수(여포·치요메·만선야·홍길동)를 체크하면 저깍 특성을 10렙으로 찍고 남은 포인트를 스뎀 특성에 넣습니다(장수 [설정]에서 바꿀 수 있음). 일주박과 코주술은 하나만 쓸 수 있고, 아이라바타는 상아를 착용했을 때만 15입니다. ' + KK().short + '은(는) ' + (KK().air ? '공중' : '지상') + ' 몬스터의 ' + resName() + '을 깎는 효과만 계산합니다(부동·일주박·코주술·중남은 모두 적용).');
     return step(2, '저항 감소 (' + resName() + ')', '합계 ' + r.cut + ' · 남은 저항 ' + r.remain, inner);
   }
   function stepStats() {
@@ -2016,7 +2119,7 @@ function explainGoal(front, goalPct, budget) {
     var inner = '<div class="grid">' + num('lv', '렙') + num('bonusStr', '보너스스탯 (총 포인트)') + num('scroll', '주문서 ' + MAIN() + ' (0~300)') + num('scrollAgi', '주문서 민첩 (0~300)') + '</div>' +
       '<div class="pts" data-live="pts">' + ptsText() + '</div>' +
       '<div class="distbar"><span class="sub-h">스탯 분배</span><button class="btn sm" type="button" data-act="dist:reset">전체 초기화</button></div>' +
-      '<div class="scards">' + distInput('str', SL('str')) + distInput('agi', '민첩') + distInput('life', '생명') + distInput('int', SL('int')) + '</div>' +
+      '<div class="scards">' + distInput('str', SL('str')) + distInput('agi', SL('agi')) + distInput('life', SL('life')) + distInput('int', SL('int')) + '</div>' +
       '<div class="note">보이는 스탯은 마을 스탯입니다.</div>' + (subMain() ? '<div class="info">' + KK().short + ' 공격력은 힘 × 0.4로 오릅니다. 힘 분배·장비의 힘은 공격력에만 쓰입니다.</div>' : '') +
       traitPanel() +
       help('stats', (noBurn() ? '' : '') + mtx('렙은 1~260입니다. 레벨스탯은 렙에 맞춰 자동 계산됩니다. [모두]는 다른 스탯 값은 두고 남은 포인트를 전부 그 스탯에 넣습니다. 힘에서 [모두]를 누르거나 칸을 비우면 \'자동\'이 되어 남은 포인트가 늘 힘에 들어갑니다. 주문서는 힘·민첩 각각 최대 300입니다. 치명타는 민첩 1000마다 2%라, 민첩 1000·2000에 맞춰 찍는 게 이득이면 결과창에 \'민첩 분배 비교\'가 나타납니다. 힘 합계는 결과창 \'상세 내역\'에서 볼 수 있습니다. 민첩 1000당 치명타 2%.') + ' 특성 포인트는 렙에 맞춰 자동으로 주어지고(1렙 1포, 20렙마다 1포 · 200렙 11포, 이후 10렙마다 1포 · 260렙 17포), 각 특성은 5레벨까지입니다. 두 번째 특성(' + KK().trees.map(function (t) { return t.traits[1].name; }).join('·') + ')은 1레벨에 2포인트가 들고, 앞 특성을 1레벨 이상 찍어야 효과가 납니다. 대상 수는 ' + (isDamun() ? '전심' : '경안') + ' 계산에 쓰입니다(1명당 값 × ' + (isDamun() ? '(11 − 대상 수)' : '대상 수, 최대 10명') + ' · 검증 필요).');
@@ -2059,7 +2162,7 @@ function explainGoal(front, goalPct, budget) {
   /* 본캐·천왕 별자리 성흔(명왕은 명왕 카드에서) */
   function starBox() {
     return '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">' + starLvSel('char', '본캐 별자리 성흔') + starLvSel('king', '천왕 별자리 성흔') + '</div>' +
-      '<div class="note">성흔 1레벨 ' + svc('starOpen') + '억 · 2레벨 ' + svc('starHon') + '억은 되팔 수 없습니다. 별자리 100은 1레벨, 11강은 2레벨이 필요하고, 천왕·명왕 2레벨은 본캐 2레벨이 먼저입니다.</div>';
+'';
   }
   function stepGear() {
     var inner = '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">' +
@@ -2089,6 +2192,8 @@ function explainGoal(front, goalPct, budget) {
     var d3 = document.querySelector('details[data-n="3"] .sm');
     if (d3) d3.textContent = stepSum3(r);
     var pt = document.querySelector('[data-live="pts"]'); if (pt) pt.innerHTML = ptsText();
+    var cs = document.querySelector('[data-live="cutsrc"]'); if (cs) cs.innerHTML = cutSrcText(r);
+    var d2 = document.querySelector('details[data-n="2"] .sm'); if (d2) d2.textContent = '합계 ' + r.cut + ' · 남은 저항 ' + r.remain;
     ['str', 'agi', 'life', 'int'].forEach(function (k) {
       var el = document.getElementById('f_dist_' + k);
       var dv = k === 'str' ? r.dS : (k === 'agi' ? r.dA : k === 'life' ? r.dL : r.dI);
@@ -2118,56 +2223,77 @@ function explainGoal(front, goalPct, budget) {
     return '각성 후(250렙): 보너스스탯 ' + fmt(mm.bonus) + ' · 총 ' + MAIN() + ' ' + fmt(c.total) + ' → 이전 +' + fmt(Math.floor(c.total * c.ratio)) + (c.tSp ? ' · 속성 이전 +' + c.tSp : '') + ' · 비용 ' + fmt(cost, 1) + '억 (각성 ' + svc('gakAwk') + '억 + 새 장비 차액, 못 쓰는 장비는 되판 값 반영)' +
       ' · <b>딜 변화 ' + dealName('base') + ' ' + pctTxt((c1.baseX / c0.baseX - 1) * 100) + (noBurn() ? '' : ' / 화상딜 ' + pctTxt((c1.burnX / c0.burnX - 1) * 100)) + '</b> (치명타 기댓값 기준)';
   }
-  var TYPE_NAMES = { '': '사용 안 함', dochul: '고용도철 (항삼세 이전 단계)', dochulAw: '각성도철 (항삼세 이전 단계)', aira: '아이라바타', budong: '부동명왕', hang: '항삼세명왕', gakhang: '각성 항삼세명왕 (각삼세)', other: '타속성 명왕', otherAw: '각성 타속성 명왕' };
+  var TYPE_NAMES = { '': '사용 안 함', dochul: '고용 도철 (흉수)', dochulAw: '각성 도철 (흉수)', aira: '아이라바타', budong: '부동명왕', hang: '항삼세명왕', gakhang: '각성 항삼세명왕', other: '명왕', otherAw: '각성 명왕' };
   function typeNames() {
-    if (KK().id === 'jiguk') return TYPE_NAMES;
     var N = mwNames(S.king);
-    return Object.assign({}, TYPE_NAMES, { dochul: '고용 ' + N.pre + ' (' + N.hangShort + ' 이전 단계)', dochulAw: '각성 ' + N.pre + ' (' + N.hangShort + ' 이전 단계)', hang: N.hang, gakhang: N.gak + ' (' + N.gakShort + ')' });
+    return Object.assign({}, TYPE_NAMES, { dochul: '고용 ' + N.pre + ' (흉수)', dochulAw: '각성 ' + N.pre + ' (흉수)', hang: N.hang, gakhang: N.gak });
   }
-  /* 각성 명왕 특성: 레벨 카드(Lv.1~5) — 1번 특성(이전 %)과 천왕 딜에 영향 주는 특성 */
+  /* 각성 명왕 특성 4개(1번 → 2번, 3번 → 4번 스킬트리, 2·4번 1렙 2포). 레벨 카드 0~5, 포인트는 명왕 레벨 기준 */
   function mwTraitHtml(m, i, mt) {
-    var tr = m.tr || {}, NM = { jiguk: '파괴', damun: '신비', jeungjang: '신속', gwangmok: '끈기' }[S.king] || '1번 특성';
-    var lvOf = function (k, d) { var v = tr[k] === undefined ? d : tr[k]; return Math.round(Math.min(5, Math.max(0, Number(v) || 0))); };
-    var base = Math.round(10 + 0), r = Math.round(mwCalc(m, null, S.king).ratio * 100);
-    function cards(key, cur, vals, fmtv, perm, caption) {
-      var bt = [1, 2, 3, 4, 5].map(function (n) {
-        return '<button type="button" data-mwtr="' + i + ':' + key + ':' + n + '" aria-pressed="' + (cur === n) + '" aria-label="' + n + '레벨">' + (perm && n === 5 ? '<span class="mbadge">권능</span>' : '') + '<small>' + n + '</small><b>' + fmtv(vals[n - 1]) + '</b></button>';
+    var T = mwTr(m), NMS = mt.trNames || ['1번 특성', '2번 특성', '3번 특성', '4번 특성'], slot3 = !!mt.slot3;
+    var r = Math.round(mwCalc(m, null, S.king).ratio * 100), eqw = (m.eq || {}).weap;
+    function cards(key, cur, vals, fmtv, perm) {
+      var bt = [0, 1, 2, 3, 4, 5].map(function (n) {
+        return '<button type="button" data-mwtr="' + i + ':' + key + ':' + n + '" aria-pressed="' + (cur === n) + '" aria-label="' + NMS[Number(key[1]) - 1] + ' ' + n + '레벨">' + (perm && n === 5 ? '<span class="mbadge">권능</span>' : '') + '<small>' + n + '</small><b>' + (n ? fmtv(vals[n - 1]) : '0') + '</b></button>';
       }).join('');
-      return '<div class="mtl">' + bt + '</div>' + (caption ? '<div class="note">' + caption + '</div>' : '');
+      return '<div class="mtl mtl6">' + bt + '</div>';
     }
-    var h = '<div class="mtr"><div class="tn">' + NM + ' <span class="info">총 스탯의 ' + (10) + '% + 레벨별 이전량 증가</span></div>' +
-      cards('t1', lvOf('t1', 5), mt.tr1, function (v) { return '+' + v + '%'; }, false, (lvOf('t1', 5) ? 'Lv.' + lvOf('t1', 5) : '0레벨') + ' → 이전 <b>' + r + '%</b>') + '</div>';
+    function row(key, info, body, note) {
+      var lock = (key === 't2' && T.L.t2 && !T.L.t1) || (key === 't4' && T.L.t4 && !T.L.t3);
+      return '<div class="mtr"><div class="tn">' + NMS[Number(key[1]) - 1] + ' <span class="info">' + info + (MW_TR_COST[key] === 2 ? ' · 1렙 2포' : '') + '</span></div>' + body +
+        (note ? '<div class="note">' + note + '</div>' : '') + (lock ? '<div class="warn">앞 특성(' + NMS[Number(key[1]) - 2] + ')을 1 이상 찍어야 효과가 납니다</div>' : '') + '</div>';
+    }
+    var dash = function () { return '-'; };
+    var h = '<div class="note"' + (T.over ? ' style="color:var(--bad,#c0392b)"' : '') + '>특성 포인트 <b>' + T.used + ' / ' + T.pts + '</b> (명왕 ' + (Number(m.lv) || 250) + '렙)' + (T.over ? ' · 포인트 초과' : ' · 남은 ' + T.left) + '</div>';
+    var tr1v = mt.tr1 || mt.tr1Names || [0, 0, 0, 0, 0];
+    h += row('t1', slot3 ? '이전량 증가 · 3번 자리라 천왕에게 이전 없음' : '총 스탯의 10% + 레벨별 이전량 증가', cards('t1', T.L.t1, tr1v, function (v) { return '+' + v + '%'; }, false), slot3 ? '' : 'Lv.' + T.L.t1 + ' → 이전 <b>' + r + '%</b>');
     var eff = [];
     if (mt.tr2) {
-      var l2 = lvOf('t2', 0), perm2 = !!mt.tr2.dmg && m.eq.weap === mt.tr2.pWeap;
-      var v2 = mt.tr2.dmg ? (l2 === 5 && perm2 ? mt.tr2.dmgP : (l2 ? mt.tr2.dmg[l2 - 1] : 0)) : (l2 ? mt.tr2.cut[l2 - 1] : 0);
-      h += '<div class="mtr"><div class="tn">' + mt.tr2.name + ' <span class="info">' + (mt.tr2.dmg ? '아군 피해 증가' : '타격저항 감소') + '</span></div>' +
-        cards('t2', l2, mt.tr2.dmg || mt.tr2.cut, function (v) { return mt.tr2.dmg ? '+' + v + '%' : '-' + v; }, perm2, perm2 ? '5레벨은 권능 +' + mt.tr2.dmgP + '%' : '') + '</div>';
-      if (v2) eff.push(mt.tr2.name + ' 적용 중: ' + (mt.tr2.dmg ? '피해 +' + v2 + '%' + (v2 === mt.tr2.dmgP ? ' (권능)' : '') : '타격저항 감소 ' + v2));
-    }
+      var l2 = T.L.t2, perm2 = !!mt.tr2.dmg && eqw === mt.tr2.pWeap, v2 = mt.tr2.dmg ? (l2 === 5 && perm2 ? mt.tr2.dmgP : (l2 ? mt.tr2.dmg[l2 - 1] : 0)) : (l2 ? mt.tr2.cut[l2 - 1] : 0);
+      h += row('t2', mt.tr2.dmg ? '아군 피해 증가' : '타격저항 감소', cards('t2', l2, mt.tr2.dmg || mt.tr2.cut, function (v) { return mt.tr2.dmg ? '+' + v + '%' : '-' + v; }, perm2), perm2 ? '5레벨은 권능 +' + mt.tr2.dmgP + '%' : '');
+      if (v2 && T.eff.t2 && (mt.tr2.dmg || cutOk('gp', KK()))) eff.push(mt.tr2.name + ' 적용 중: ' + (mt.tr2.dmg ? '피해 +' + v2 + '%' + (v2 === mt.tr2.dmgP ? ' (권능)' : '') : '타격저항 감소 ' + v2));
+    } else h += row('t2', '천왕 딜과 무관', cards('t2', T.L.t2, [], dash, false));
+    h += row('t3', mt.tr4 ? NMS[3] + '의 앞 특성 · 천왕 딜과 무관' : '천왕 딜과 무관', cards('t3', T.L.t3, [], dash, false));
     if (mt.tr4) {
-      var l4 = lvOf('t4', 0), perm4 = m.eq.weap === mt.tr4.pWeap, vv = perm4 ? mt.tr4.sp5P : mt.tr4.sp5;
-      h += '<div class="mtr"><div class="tn">' + mt.tr4.name + ' <span class="info">5레벨에서만 적 속성값 −' + vv + (perm4 ? ' (권능)' : '') + '</span></div>' +
-        cards('t4', l4, [0, 0, 0, 0, vv], function (v) { return v ? '−' + v : '-'; }, perm4, '') + '</div>';
-      if (l4 === 5) eff.push(mt.tr4.name + ' 적용 중: 적 속성값 −' + vv + (perm4 ? ' (권능)' : ''));
-    }
+      var l4 = T.L.t4, perm4 = eqw === mt.tr4.pWeap, vv = perm4 ? mt.tr4.sp5P : mt.tr4.sp5;
+      h += row('t4', '5레벨에서만 적 속성값 −' + vv + (perm4 ? ' (권능)' : ''), cards('t4', l4, [0, 0, 0, 0, vv], function (v) { return v ? '−' + v : '-'; }, perm4));
+      if (l4 === 5 && T.eff.t4) eff.push(mt.tr4.name + ' 적용 중: 적 속성값 −' + vv + (perm4 ? ' (권능)' : ''));
+    } else h += row('t4', '천왕 딜과 무관', cards('t4', T.L.t4, [], dash, false));
     return h + (eff.length ? '<div class="gapply">' + eff.map(esc).join(' · ') + '</div>' : '');
   }
+  /* 명왕 칸이 천왕 기본값 그대로인지(입력을 잊은 칸 표시용) */
+  function mwIsDefault(i) {
+    var m = S.mw[i], d = defaultState(S.king).mw[i];
+    if (!m || !m.type || !d || m.type !== d.type) return false;
+    var pick = function (x) { return JSON.stringify([x.type, Number(x.lv) || 0, Number(x.bonus) || 0, Number(x.scroll) || 0, x.eq || {}]); };
+    return pick(m) === pick(d);
+  }
+  /* 명왕 3번 자리: 짝명왕이 아닌 나머지 셋을 분류로, 일반·각성을 고름 */
+  function mw3Sel(m) {
+    var cur = m.type === 'other' || m.type === 'otherAw' ? m.type + ':' + mwKindOf(m, S.king) : '';
+    var out = '<option value=""' + (cur ? '' : ' selected') + '>사용 안 함</option>';
+    mwOtherKinds(S.king).forEach(function (kd) {
+      out += '<optgroup label="' + esc(MW_TYPES[kd].name) + '">' + [['other', MW_TYPES[kd].name], ['otherAw', MW_TYPES[MW_KIND_GAK[kd]].name]].map(function (o) { var v = o[0] + ':' + kd; return '<option value="' + v + '"' + (v === cur ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</optgroup>';
+    });
+    return '<label class="f"><span>명왕 3 · 남은 명왕</span><select id="f_mw3" data-mw3="1">' + out + '</select></label>';
+  }
   function stepMw() {
-    var SLOT_NAMES = ['명왕 1 · 부동 자리', '명왕 2 · ' + mwNames(S.king).hangShort + ' 자리 (짝명왕)', '명왕 3 · 타속성 명왕'], TYPE_NAMES = typeNames(), MNk = mwNames(S.king), MS = MAIN(), W3 = { jiguk: ['고명검', '명왕장'], damun: ['고명갑', '명왕갑'], jeungjang: ['고명궁', '명왕궁'], gwangmok: ['고명극', '명왕혼겸'] }[S.king] || ['고명검', '명왕장'];
+    var MNk = mwNames(S.king), SLOT_NAMES = ['명왕 1 · 부동 자리', '명왕 2 · 짝명왕 (' + MNk.hangShort + ')', '명왕 3 · 남은 명왕'], TYPE_NAMES = typeNames(), MS = MAIN(), W3 = { jiguk: ['고명검', '명왕장'], damun: ['고명갑', '명왕갑'], jeungjang: ['고명궁', '명왕궁'], gwangmok: ['고명극', '명왕혼겸'] }[S.king] || ['고명검', '명왕장'];
     var cards = S.mw.map(function (m, i) {
-      var head = i === 0 ? slot0Sel('f_slot0_mw', SLOT_NAMES[0]) : sel('mw.' + i + '.type', SLOT_NAMES[i], MW_SLOT_TYPES[i].map(function (ty) { return { v: ty, t: TYPE_NAMES[ty] }; }));
+      var head = i === 0 ? slot0Sel('f_slot0_mw', SLOT_NAMES[0]) : i === 2 ? mw3Sel(m) : sel('mw.' + i + '.type', SLOT_NAMES[i], MW_SLOT_TYPES[i].map(function (ty) { return { v: ty, t: TYPE_NAMES[ty] }; }));
       var desc = '';
+      var mt = mwTypeOf(m.type, S.king, m.kind);
       if (m.type === 'aira') desc = '상아를 착용했을 때만 저항 감소 15. 부동명왕으로 합체하면 대체됩니다.';
       if (m.type === 'budong') desc = '저항 감소 20 · 명왕월 착용 시 총 스탯의 10%(고급 15%) 이전, 저항 감소 +5.';
-      var mt = mwTypeOf(m.type, S.king);
-      if (m.type === 'hang') desc = '기본 ' + MS + ' ' + fmt(mt.baseStr) + ' · 총 ' + MS + '의 25%가 이전됩니다 (' + W3[0] + ' 착용 시 35%).' + (mt.cut && cutOk(mt.cutOn, KK()) ? ' 저항 감소 ' + mt.cut + '.' : '');
-      if (m.type === 'gakhang') desc = '총 ' + MS + '의 ' + Math.round(mwCalc(m, null, S.king).ratio * 100) + '% 이전 · 속성값 +5 · ' + W3[1] + ' 착용 시 명왕 속성값의 20~25% 이전.' + (mt.cut && cutOk(mt.cutOn, KK()) ? ' 저항 감소 ' + mt.cut + '.' : '');
+      if (m.type === 'hang') desc = '기본 ' + MS + ' ' + fmt(mt.baseStr) + ' · 총 ' + MS + '의 ' + Math.round(mt.ratio * 100) + '%가 이전됩니다 (특성 10렙 고정, ' + W3[0] + ' 착용 시 +10%).' + (mt.cut && cutOk(mt.cutOn, KK()) ? ' 저항 감소 ' + mt.cut + '.' : '');
+      if (m.type === 'gakhang') desc = '총 ' + MS + '의 ' + Math.round(mwCalc(m, null, S.king).ratio * 100) + '% 이전 (기본 10% + 1번 특성) · 속성값 +5 · ' + W3[1] + ' 착용 시 명왕 속성값의 20~25% 이전.' + (mt.cut && cutOk(mt.cutOn, KK()) ? ' 저항 감소 ' + mt.cut + '.' : '');
       if (m.type === 'dochul' || m.type === 'dochulAw') desc = '딜 효과는 없고, ' + MNk.hang + ' 고용 비용에서 이미 거친 단계만큼 빠집니다.';
-      if (m.type === 'other') desc = '각성하지 않은 타속성 명왕은 계산에 반영되는 효과가 없습니다.';
-      if (m.type === 'otherAw') desc = '각성 효과로 사천왕 속성값 +5만 반영합니다.';
+      if (m.type === 'other') desc = '3번 자리 명왕은 천왕에게 스탯을 이전하지 않습니다. 각성하지 않으면 ' + (mt.cut && cutOk(mt.cutOn, KK()) ? '저항 감소 ' + mt.cut + '만 반영합니다.' : '계산에 반영되는 효과가 없습니다.');
+      if (m.type === 'otherAw') desc = '3번 자리 명왕은 천왕에게 스탯을 이전하지 않습니다. 각성 효과(속성값 +5)와 천왕 딜에 들어가는 특성만 반영합니다.' + (mt.cut && cutOk(mt.cutOn, KK()) ? ' 저항 감소 ' + mt.cut + '.' : '');
       var body = '';
-      if (m.type === 'aira' || m.type === 'other' || m.type === 'otherAw' || m.type === 'dochul' || m.type === 'dochulAw') {
+      if (m.type === 'otherAw') {
+        body = '<div class="info">' + desc + '</div><div class="grid">' + num('mw.' + i + '.lv', '레벨') + '</div>' + mwTraitHtml(m, i, mt);
+      } else if (m.type === 'aira' || m.type === 'other' || m.type === 'dochul' || m.type === 'dochulAw') {
         body = '<div class="info">' + desc + '</div>';
       } else if (m.type) {
         var p = 'mw.' + i + '.eq.';
@@ -2192,13 +2318,15 @@ function explainGoal(front, goalPct, budget) {
       }
       return '<div class="box mwpane" data-mwpane="' + i + '"' + (i === ui.mwTab ? '' : ' hidden') + '>' + head + body + '</div>';
     });
-    var SHORT = { '': '비어 있음', dochul: '고용도철', dochulAw: '각성도철', aira: '아이라바타', budong: '부동명왕', hang: MNk.hangShort, gakhang: MNk.gakShort, other: '타속성', otherAw: '각성 타속성' };
+    var SHORT = { '': '비어 있음', dochul: '고용 ' + MNk.pre, dochulAw: '각성 ' + MNk.pre, aira: '아이라바타', budong: '부동명왕', hang: MNk.hangShort, gakhang: MNk.gakShort };
+    var shortOf = function (m) { if (m.type === 'other' || m.type === 'otherAw') { var kd = mwKindOf(m, S.king), nm = MW_TYPES[kd].name.replace('명왕', ''); return m.type === 'otherAw' ? '각' + nm : nm; } return SHORT[m.type || '']; };
     var tabs = '<div class="seg mwtabs" role="tablist" aria-label="명왕 칸">' + S.mw.map(function (m, i) {
-      return '<button type="button" role="tab" data-mwtab="' + i + '" aria-selected="' + (i === ui.mwTab) + '" aria-pressed="' + (i === ui.mwTab) + '">' + (i + 1) + ' · ' + SHORT[m.type || ''] + '</button>';
+      var dflt = mwIsDefault(i);
+      return '<button type="button" role="tab" data-mwtab="' + i + '" aria-selected="' + (i === ui.mwTab) + '" aria-pressed="' + (i === ui.mwTab) + '"' + (dflt ? ' class="mwdef" title="기본값 그대로입니다. 내 명왕 세팅을 입력하세요."' : '') + '>' + (i + 1) + ' · ' + esc(shortOf(m)) + (dflt ? ' <span class="dbadge">기본값</span>' : '') + '</button>';
     }).join('') + '</div>';
     var mwUsed = S.mw.filter(function (m) { return m.type && m.type !== 'dochul' && m.type !== 'dochulAw'; }).length;
     return step(5, '명왕', mwUsed + '/3 사용', tabs + cards.join('') +
-      help('mw', '1 = 부동 자리, 2 = ' + MNk.hangShort + ' 자리, 3 = 타속성 명왕. 명왕 장비 스탯은 이전 비율만큼만 천왕 ' + MAIN() + '에 더해집니다(부동명왕은 총 스탯이 천왕 주스탯으로). 빈 칸은 고용·합체 후보로 나옵니다. 렙은 1~260입니다.'));
+      help('mw', '1 = 부동 자리, 2 = 짝명왕(' + MNk.hangShort + ') 자리, 3 = 남은 명왕(짝명왕이 아닌 셋 중 하나, 천왕에게 스탯 이전 없음). 일반 명왕 이전률은 특성 10렙 고정(항삼세 25% · 야차 15% · 군다리 35% · 대위덕 20%, 고명류 +10%)이고, 각성 명왕은 기본 10% + 1번 특성입니다. 명왕 장비 스탯은 이전 비율만큼만 천왕 ' + MAIN() + '에 더해집니다(부동명왕은 총 스탯이 천왕 주스탯으로). 빈 칸은 고용·합체 후보로 나옵니다. 렙은 1~260입니다.'));
   }
   /* 전설장수 전용장비: 고르는 칸에는 조건을 적고, 아래에 지금 실제로 적용 중인 효과와 빠진 이유를 보여 줌 */
   /* 장수 속성 순서: 화 → 수 → 토 → 풍 → 없음 (같은 속성은 데이터 순서) */
@@ -2252,7 +2380,7 @@ function explainGoal(front, goalPct, budget) {
     var body = '';
     var lvPart = '';
     if (g.maxExt) lvPart += sel('gen.' + g.id + '.lv', '용병 레벨', [{ v: 250, t: '250렙' }, { v: 260, t: '260렙' }]).replace('data-t="str"', 'data-t="int"');
-    if (g.id === 'regina') lvPart += '<label class="f"><span>특성 (0~10) · 스킬뎀증 ' + g.traitDmg[Math.floor(Math.min(10, Math.max(0, Number(S.reginaTrait) || 0)))] + '%</span><input id="f_reginaTrait" type="number" step="1" min="0" max="10" data-k="reginaTrait" data-t="num" value="' + S.reginaTrait + '"></label>';
+    if (g.id === 'regina') lvPart += '<label class="f"><span>지주 (0~10) · ' + (KK().air ? '공중' : '지상') + ' 피해 ' + (KK().air && g.traitDmgAir ? g.traitDmgAir : g.traitDmg)[Math.floor(Math.min(10, Math.max(0, Number(S.reginaTrait) || 0)))] + '%</span><input id="f_reginaTrait" type="number" step="1" min="0" max="10" data-k="reginaTrait" data-t="num" value="' + S.reginaTrait + '"></label>';
     if (g.id === 'nobu') lvPart += '<label class="f"><span>특성 (0~10) · 공격력 +' + (g.atkBase + g.traitAtk * Math.min(10, Math.max(0, Number(S.nobuTrait) || 0)) + (Number(st.lv) === 260 ? g.lv260Atk : 0)) + '</span><input id="f_nobuTrait" type="number" step="1" min="0" max="10" data-k="nobuTrait" data-t="num" value="' + S.nobuTrait + '"></label>';
     if (g.traitCut && g.traitDmg) {
       var TN = g.traitNames || ['저깍', '스뎀'], cc = Math.round(Math.min(10, Math.max(0, Number(S[g.cutKey]) || 0))), ct = Math.round(Math.min(10, Math.max(0, Number(S[g.traitKey]) || 0)));
@@ -2260,12 +2388,11 @@ function explainGoal(front, goalPct, budget) {
         '<label class="f"><span>' + TN[1] + ' (0~10) · 스킬뎀증 ' + (!elOff(g, KK().el) ? g.traitDmg[ct] + '%' : '0%') + '</span><input id="f_' + g.traitKey + '" type="number" step="1" min="0" max="10" data-k="' + g.traitKey + '" data-t="num" value="' + S[g.traitKey] + '"></label>';
     }
     if (lvPart) body += '<div class="sub-h">특성</div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin-top:6px">' + lvPart + '</div>';
-    if (g.id === 'chiyome' && g.traitDmg) {
-      var cPts = traitPoints(Number(st.lv) === 260 ? 260 : 250), cUsed = Math.round(Math.min(10, Math.max(0, Number(S.chiyomeCut) || 0))) + Math.round(Math.min(10, Math.max(0, Number(S.chiyomeTrait) || 0)));
-      body += '<div class="note"' + (cUsed > cPts ? ' style="color:var(--bad,#c0392b)"' : '') + '>특성 포인트 ' + cUsed + ' / ' + cPts + (cUsed > cPts ? ' (초과)' : '') + (elOff(g, KK().el) ? ' · 수주는 수속성 천왕만' : '') + '</div>';
+    if (g.traitCut && g.traitDmg) {
+      var cPts = genPts(g, st), cUsed = Math.round(Math.min(10, Math.max(0, Number(S[g.cutKey]) || 0))) + Math.round(Math.min(10, Math.max(0, Number(S[g.traitKey]) || 0)));
+      body += '<div class="note"' + (cUsed > cPts ? ' style="color:var(--bad,#c0392b)"' : '') + '>특성 포인트 ' + cUsed + ' / ' + cPts + (cUsed > cPts ? ' (초과)' : '') + (elOff(g, KK().el) ? ' · ' + (g.traitNames || [])[1] + '은(는) ' + g.el + '속성 천왕만' : '') + (g.cutMax ? ' · 여포 무쌍과 치요메 현성은 저항 감소가 겹쳐 큰 값 하나만 들어갑니다' : '') + '</div>';
     }
-    if (g.id === 'manseonya' && elOff(g, KK().el)) body += '<div class="note">뇌주는 뇌속성 천왕만</div>';
-    if (g.cutOn && g.cutOn !== 'all' && !cutOk(g.cutOn, KK())) body += '<div class="note">저항 감소는 ' + { gm: '지상 마법저항', am: '공중 마법저항', gp: '지상 타격저항' }[g.cutOn] + '에만 들어가 ' + KK().short + '에는 0</div>';
+    if (g.cutOn && g.cutOn !== 'all' && !cutOk(g.cutOn, KK())) body += '<div class="note">저항 감소는 ' + { gm: '지상 마법저항', am: '공중 마법저항', gp: '지상 타격저항', m: '마법저항' }[g.cutOn] + '에만 들어가 ' + KK().short + '에는 0</div>';
     if (g.groundOnly && KK().air) body += '<div class="note">지상 몬스터에게만 효과가 있어 ' + KK().short + '에는 0</div>';
     if (g.succ) body += '<label class="ck" style="min-height:36px"><input type="checkbox" id="' + id('gen.' + g.id + '.succ') + '" data-k="gen.' + g.id + '.succ" data-t="bool"' + (st.succ ? ' checked' : '') + '><span class="grow">' + g.succ.name + ' <span class="info">스킬뎀증 +' + g.succ.e.dmg + '%</span></span></label>';
     var info = genOptInfo(g), wa = genWA(g, st), n3 = info.w.length, out = '';
@@ -2279,13 +2406,15 @@ function explainGoal(front, goalPct, budget) {
       body += '<div class="sub-h">전설장비</div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin-top:6px">' + out + '</div>' +
         (ap.has ? '<div class="gapply">적용 중: ' + esc(ap.text) + ap.why.map(function (x) { return '<span class="why">· ' + esc(x) + '</span>'; }).join('') + '</div>' : '');
     }
-    var bl = bondLv(st), bOn = inBond(st), bFull = !bOn && bondUsed(S) >= bondSlots(S);
-    var bondHtml = '<div class="sub-h">인연</div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));align-items:end;margin-top:6px">' +
+    var bl = bondLv(st), bOn = inBond(st), bFull = !bOn && bondUsed(S) >= bondSlots(S), bOk = bondOk(g, KK());
+    var bSum = (bl >= 2 ? '인연 ' + bl + '단계' + (bOn ? ' · 인연칸' : '') : '인연 없음') + ' · 보유 어주 ' + fmt(Number(st.eoju) || 0) + '개';
+    var bondHtml = !bOk ? '' : '<details class="sub" data-bond="' + g.id + '"' + (ui.bondOpen && ui.bondOpen[g.id] ? ' open' : '') + '><summary>인연 <span class="info">' + bSum + '</span></summary><div class="inner"><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));align-items:end;margin-top:6px">' +
       '<label class="f"><span>인연 단계</span><select id="' + id('gen.' + g.id + '.bond') + '" data-k="gen.' + g.id + '.bond" data-t="int">' + [1, 2, 3].map(function (b) { return '<option value="' + b + '"' + (bl === b ? ' selected' : '') + '>인연 ' + b + '단계</option>'; }).join('') + '</select></label>' +
-      '<label class="ck' + (bl < 2 || bFull ? ' off' : '') + '" style="min-height:40px"><input type="checkbox" id="' + id('gen.' + g.id + '.slot') + '" data-k="gen.' + g.id + '.slot" data-t="bool"' + (bOn ? ' checked' : '') + (bl < 2 || bFull ? ' disabled' : '') + '><span class="grow">인연칸 등록' + (bl < 2 ? ' <span class="info">2단계부터</span>' : bFull ? ' <span class="info">빈 인연칸 없음</span>' : '') + '</span></label></div>';
+      '<label class="ck' + (bl < 2 || bFull ? ' off' : '') + '" style="min-height:40px"><input type="checkbox" id="' + id('gen.' + g.id + '.slot') + '" data-k="gen.' + g.id + '.slot" data-t="bool"' + (bOn ? ' checked' : '') + (bl < 2 || bFull ? ' disabled' : '') + '><span class="grow">인연칸 등록' + (bl < 2 ? ' <span class="info">2단계부터</span>' : bFull ? ' <span class="info">빈 인연칸 없음</span>' : '') + '</span></label>' + num('gen.' + g.id + '.eoju', '보유 어주 (이 장수)') + '</div>' +
+      '<div class="note">2단계 = 기본 효과만 유지하고 장수 칸 하나를 비웁니다(전용장비 효과 없음). 3단계 = 전용장비 효과도 들어가고, 10강 7셋 추가타가 천왕 스탯 기준이 됩니다. 승급할 때 이 장수의 보유 어주를 먼저 씁니다.</div></div></details>';
     body += bondHtml;
     body += help('genset', (genShape(g).s3.length ? '무기 효과는 3셋 효과의 절반, 세트 효과(나머지 절반)는 무기·방어구 중 낮은 강화 기준이고, 7셋 추가 효과는 무기 10강 + 방어구 10강 6부위일 때 붙습니다. ' : '') +
-      '인연 2단계부터 인연칸에 등록할 수 있습니다. 등록하면 장수 칸에서 빠지고 전설장수 효과만 남으며, 전설장비는 낮은 강화의 세트 효과 하나로 계산합니다(2단계는 5강 3셋까지, 3단계는 10강 7셋까지).');
+      (bOk ? '인연은 천왕과 같은 속성 전설장수만 계산합니다. 인연 2단계부터 인연칸에 등록할 수 있고, 등록하면 장수 칸에서 빠집니다.' : '인연은 천왕과 같은 속성 전설장수만 계산합니다.'));
     return '<div class="ginline" id="gmodal"><div class="info">' + esc(g.desc) + '</div>' + body + '</div>';
   }
   function stepGen() {
@@ -2311,10 +2440,16 @@ function explainGoal(front, goalPct, budget) {
     var P = partyInfo(S), x = compute(S).xhit, left = BOND.slot2Eoju - (Number(S.eojuUsed) || 0);
     return '<div class="box" style="margin-bottom:8px">' +
       '<div class="info">용병창 <b>' + P.total + '/' + MAX_PARTY + '</b> (천왕 1 · 명왕 ' + P.mw + ' · 장수 ' + P.gen + ' · 저항 감소 용병 ' + P.cutM + ') · 인연칸 <b>' + P.bondUsed + '/' + P.bondSlots + '</b></div>' +
-      '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">' + num('eojuUsed', '계정 총 사용 어주') + num('eojuHave', '보유 어주 (전 장수 합)') + '</div>' + '<div class="note">승급할 때 보유 어주를 먼저 쓰고 모자란 만큼만 시세로 계산합니다.</div>' +
+      '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">' + num('eojuUsed', '계정 총 사용 어주') + '</div>' + '<div class="note">장수마다 보유 어주는 장수 [설정] → 인연에서 넣습니다.</div>' +
       (P.bondSlots < 2 ? '<div class="note">인연칸 2칸째까지 어주 ' + fmt(left) + '개</div>' : '') +
       chk('extraHit', '10강 7셋 추가타 예측 반영', x.on && x.list.length ? '× ' + fmt(x.factor, 3) : '') +
       help('xhit', '토속성을 뺀 전설장수는 전용장비 10강 7셋에 추가타가 붙습니다(같은 속성 천왕만). 천왕 최종 딜 × (1 + 비율 × 땅속성 배율)로 계산하고, 결과창 기본딜·화상딜(한 방)에는 넣지 않고 점수·순위에만 반영합니다.<br>· 비율: 일반 ' + XHIT.normal + ' (장수 자기 스탯으로 때림), 인연칸 ' + XHIT.bond + ' (천왕 스탯으로 때림)<br>· 땅속성(바지라오·악바르·레지나) 10강 7셋 1개면 추가타 ×' + XHIT.land[1] + ', 2개 이상 ×' + XHIT.land[2] + '<br>· 근거: ' + esc(XHIT.source) + '<br>· 실측은 최무선뿐이고 다른 장수는 같은 비율을 쓴 추정치입니다. 일반 비율은 극엔드 각지국 기준이라 스펙이 낮으면 실제보다 작게 나올 수 있습니다.') + '</div>';
+  }
+  /* 본캐 무기·무기공명: 고른 항목의 효과 한 줄 */
+  function wpnFx() {
+    var w = { sain: '사인검: 전투 중 속성값 +20', second: '2차 전직 무기: 저항 감소 10', jongri: '종리권의 인형: 전투 시 공격력 +1000 · 속성값 +3' }[S.weapon] || '';
+    var gg = (S.weapon === 'sain' || S.weapon === 'second') && S.gong ? '무기공명 ' + S.gong + '레벨: 스킬뎀증 ' + ({ 20: 2, 30: 4 }[S.gong] || 0) + '%' : '';
+    return [w, gg].filter(Boolean).join(' · ');
   }
   function stepEtc() {
     var spOpts = [{ v: '', t: '없음' }].concat(SPIRITS.map(function (s) { return { v: s.id, t: s.name }; }));
@@ -2326,9 +2461,10 @@ function explainGoal(front, goalPct, budget) {
       '<p class="sub-h">옵션 (가격 없음, 적용 중인지 체크)</p><div>' +
       TOGGLES.map(function (t) { return chk('tog.' + t.key, t.name, t.desc); }).join('') + '</div>' +
       '<p class="sub-h">본캐 무기 · 무기공명</p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">' +
-      sel('weapon', '본캐 무기', [{ v: '', t: '없음' }, { v: 'sain', t: '사인검 · 전투 중 속성값 +20' }, { v: 'second', t: '2차 전직 무기' }, { v: 'jongri', t: '종리권의 인형 · 공격력 +1000 · 속성값 +3' }]) +
-      sel('gong', '무기공명 (사인검·2차 무기)', [{ v: 0, t: '없음' }, { v: 20, t: '20레벨 · 스킬뎀증 2%' }, { v: 30, t: '30레벨 · 스킬뎀증 4%' }], S.weapon !== 'sain' && S.weapon !== 'second').replace('data-t="str"', 'data-t="int"') + '</div>' +
-      help('wpn2', '본캐 2차 무기 저깍은 2차 무기를 쓸 때만 적용되어, 사인검·종리권으로 바꾸면 자동으로 꺼집니다. 종리권은 무기공명도 없습니다.') +
+      sel('weapon', '본캐 무기', [{ v: '', t: '없음' }, { v: 'sain', t: '사인검' }, { v: 'second', t: '2차 전직 무기' }, { v: 'jongri', t: '종리권의 인형' }]) +
+      sel('gong', '무기공명 (사인검·2차 무기)', [{ v: 0, t: '없음' }, { v: 20, t: '20레벨' }, { v: 30, t: '30레벨' }], S.weapon !== 'sain' && S.weapon !== 'second').replace('data-t="str"', 'data-t="int"') + '</div>' +
+      '<div class="note" data-live="wpnfx">' + wpnFx() + '</div>' +
+      help('wpn2', '사인검: 전투 중 속성값 +20 · 2차 전직 무기: 저항 감소 10 · 종리권의 인형: 전투 시 공격력 +1000, 속성값 +3 · 무기공명 20레벨: 스킬뎀증 2%, 30레벨: 스킬뎀증 4%.<br>본캐 2차 무기 저깍은 2차 무기를 쓸 때만 적용되어, 사인검·종리권으로 바꾸면 자동으로 꺼집니다. 종리권은 무기공명도 없습니다.') +
       '<p class="sub-h">정령 (최대 2개, 속성 중복 불가)</p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">' +
       sel('spirits.0', '정령 1', spOpts) + sel('spirits.1', '정령 2', spOpts) + '</div>' +
       ((s0 && s1 && s0.el === s1.el) ? '<div class="warn">같은 속성 정령이 두 개 선택되어 있습니다.</div>' : '') +
@@ -2340,6 +2476,7 @@ function explainGoal(front, goalPct, budget) {
   function renderSetup() {
     document.querySelectorAll('#setup details.help').forEach(function (d) { ui.help[d.getAttribute('data-help')] = d.open; });
     document.querySelectorAll('#setup details.step').forEach(function (d) { ui.open[d.getAttribute('data-n')] = d.open; });
+    ui.bondOpen = ui.bondOpen || {}; document.querySelectorAll('#setup details[data-bond]').forEach(function (d) { ui.bondOpen[d.getAttribute('data-bond')] = d.open; });
     fixTrack();
     var kt = document.getElementById('kingtag'); if (kt) kt.textContent = KK().short + ' · 정속성';
     var sy = window.scrollY;
@@ -3175,12 +3312,27 @@ function explainGoal(front, goalPct, budget) {
   setup.addEventListener('change', function (ev) {
     var el = ev.target;
     if (el.hasAttribute && el.hasAttribute('data-slot0')) { var snap0 = JSON.stringify(S); setSlot0(el.value); if (partyBlock(snap0)) return; full(); return; }
+    if (el.hasAttribute && el.hasAttribute('data-mw3')) {
+      var snap3 = JSON.stringify(S), v3 = el.value.split(':'), m3 = S.mw[2];
+      if (!v3[0]) S.mw[2] = newMw('', 0);
+      else if (m3.type !== v3[0] || mwKindOf(m3, S.king) !== v3[1]) {
+        var keepLv = m3.type === 'otherAw' && Number(m3.lv) > 0 ? Number(m3.lv) : 250;
+        S.mw[2] = Object.assign(newMw(v3[0], v3[0] === 'otherAw' ? keepLv : 0), { kind: v3[1], tr: mwDefTr(v3[1], true) });
+      }
+      if (partyBlock(snap3)) return; full(); return;
+    }
     if (el.hasAttribute && el.hasAttribute('data-bless')) { return; }
     if (el.hasAttribute && el.hasAttribute('data-myp')) {
       var mpath = el.getAttribute('data-myp'), mv = parseFloat(el.value);
       S.myPrice = S.myPrice || {};
-      if (el.value === '' || isNaN(mv) || mv < 0) delete S.myPrice[mpath]; else S.myPrice[mpath] = { id: get(mpath), p: mv };
+      if (el.value === '' || isNaN(mv) || mv < 0) S.myPrice[mpath] = { id: get(mpath), on: true }; else S.myPrice[mpath] = { id: get(mpath), p: mv, on: true };
       save(); renderResults(); return;
+    }
+    if (el.hasAttribute && el.hasAttribute('data-mypon')) {
+      var opath = el.getAttribute('data-mypon');
+      S.myPrice = S.myPrice || {};
+      if (el.checked) S.myPrice[opath] = { id: get(opath), on: true }; else delete S.myPrice[opath];
+      full(); return;
     }
     if (el.hasAttribute && el.hasAttribute('data-woptp')) {
       var wpv = parseFloat(el.value), wid = optWid(S);
@@ -3201,9 +3353,15 @@ function explainGoal(front, goalPct, budget) {
     }
     var k = el.getAttribute && el.getAttribute('data-k');
     if (!k || el.type === 'text' || (el.hasAttribute && el.hasAttribute('data-dist'))) return;
-    if (el.getAttribute('data-t') === 'num') { set(k, readVal(el)); if (el.classList.contains('inv') && el.tagName === 'INPUT') { el.value = get(k); markRange(el, null, 0, 0, 0); } if (k === 'nobuTrait' || k === 'reginaTrait' || k === 'lv' || k === 'targets' || k === 'eojuUsed' || k === 'eojuHave' || k === 'wopt.val' || /\.tr\.t\d$/.test(k)) { full(); return; } liveUpdate(); renderResults(); save(); return; }
+    if (el.getAttribute('data-t') === 'num') { set(k, readVal(el)); if (el.classList.contains('inv') && el.tagName === 'INPUT') { el.value = get(k); markRange(el, null, 0, 0, 0); }
+      /* 3세대 전설 특성: 두 특성 합이 특성 포인트(250렙 16 · 260렙 17)를 넘지 않게 지금 고친 칸을 줄임 */
+      var tg = GENS.filter(function (g) { return g.traitCut && g.traitDmg && (g.cutKey === k || g.traitKey === k); })[0];
+      if (tg) { var other = k === tg.cutKey ? tg.traitKey : tg.cutKey, pt = genPts(tg, S.gen[tg.id]); S[k] = Math.max(0, Math.min(Math.round(Number(S[k]) || 0), pt - Math.round(Number(S[other]) || 0), 10)); full(); return; }
+      if (k === 'nobuTrait' || k === 'reginaTrait' || k === 'lv' || k === 'targets' || k === 'eojuUsed' || /^gen\.\w+\.eoju$/.test(k) || k === 'wopt.val' || /\.tr\.t\d$/.test(k) || /^mw\.\d\.(lv|bonus|scroll)$/.test(k)) { full(); return; } liveUpdate(); renderResults(); save(); return; }
     var snap = JSON.stringify(S);
     set(k, readVal(el));
+    var cg = /^f_cut_(\w+)_own$/.exec(el.id || '');
+    if (cg && el.checked) { var gx = GENS.filter(function (g) { return g.id === cg[1]; })[0]; if (gx && gx.traitCut && gx.traitDmg) setAlloc(S, gx, genAlloc(gx, genPts(gx, S.gen[gx.id]), true)); }
     if (/(^items\.star$|^mw\.\d\.(eq\.star|type)$)/.test(k)) starPersist(S);
     var mk = /^mw\.(\d)\.type$/.exec(k);
     if (mk) { var mm2 = S.mw[Number(mk[1])]; if ((mm2.type === 'hang' || mm2.type === 'gakhang') && !(mm2.lv > 0)) mm2.lv = 250; }
@@ -3264,7 +3422,7 @@ function explainGoal(front, goalPct, budget) {
     var mtb = ev.target.closest && ev.target.closest('[data-mwtr]');
     if (mtb) {
       var mq = mtb.getAttribute('data-mwtr').split(':'), mm = S.mw[Number(mq[0])];
-      if (mm) { mm.tr = mm.tr || { t1: 5, t2: 5, t4: 0 }; mm.tr[mq[1]] = Number(mq[2]); var my = mtb.getBoundingClientRect().top; full(); var mb2 = document.querySelector('[data-mwtr="' + mtb.getAttribute('data-mwtr') + '"]'); if (mb2) { window.scrollBy(0, mb2.getBoundingClientRect().top - my); mb2.focus(); } }
+      if (mm) { mm.tr = mm.tr || { t1: 5, t2: 5, t3: 0, t4: 0 }; var TI = mwTr(mm), rest = TI.used - TI.L[mq[1]] * MW_TR_COST[mq[1]]; mm.tr[mq[1]] = Math.max(0, Math.min(Number(mq[2]), Math.floor((TI.pts - rest) / MW_TR_COST[mq[1]]))); if (mm.tr[mq[1]] < Number(mq[2])) toast('특성 포인트가 모자라 ' + mm.tr[mq[1]] + '레벨까지만 찍었습니다.'); var my = mtb.getBoundingClientRect().top; full(); var mb2 = document.querySelector('[data-mwtr="' + mtb.getAttribute('data-mwtr') + '"]'); if (mb2) { window.scrollBy(0, mb2.getBoundingClientRect().top - my); mb2.focus(); } }
       return;
     }
     var tbn = ev.target.closest && ev.target.closest('[data-trait]');
