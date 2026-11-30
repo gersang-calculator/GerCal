@@ -4,6 +4,8 @@
 
 ## ⬇ [최신 버전 바로 다운로드](https://github.com/gersang-calculator/GerCal/releases/latest/download/GerCal.html)
 
+파일 없이 **웹에서 바로 열기**: https://gersang-calculator.github.io/GerCal/ (폰에서도 이 주소로 열면 됩니다)
+
 누르면 바로 `GerCal.html`이 내려받아집니다. 받은 파일을 PC 브라우저(크롬·엣지 등)로 열면 됩니다.
 
 > **천왕별 완성도** — 각지국은 완성이고, 각증장·각광목은 아직 개발 중입니다. 개발 중인 천왕의 수치는 참고용으로 봐 주세요.
